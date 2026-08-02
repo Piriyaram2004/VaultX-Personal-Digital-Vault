@@ -1,0 +1,471 @@
+/* ==============================
+   GENERAL SETTINGS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f7f5ff;
+    color: #25223a;
+}
+
+/* ==============================
+   MAIN LOGIN CONTAINER
+================================ */
+
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ==============================
+   LEFT PANEL
+================================ */
+
+.left-panel {
+    width: 55%;
+    min-height: 100vh;
+    padding: 45px 70px;
+    background: linear-gradient(135deg, #eee9ff, #d9ccff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background circle decoration */
+
+.left-panel::before {
+    content: "";
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background-color: rgba(126, 87, 255, 0.12);
+    position: absolute;
+    top: -120px;
+    right: -100px;
+}
+
+.left-panel::after {
+    content: "";
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.35);
+    position: absolute;
+    bottom: -100px;
+    left: -80px;
+}
+
+/* Logo */
+
+.logo {
+    position: absolute;
+    top: 35px;
+    left: 55px;
+    z-index: 2;
+}
+
+.logo h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #332c56;
+}
+
+.logo h1 span {
+    color: #7357e8;
+}
+
+/* Login illustration */
+
+.login-image {
+    width: 75%;
+    max-width: 500px;
+    margin: 20px auto 25px;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left title */
+
+.left-panel h2 {
+    font-size: 29px;
+    line-height: 1.4;
+    color: #332c56;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Feature list */
+
+.left-panel ul {
+    list-style: none;
+    position: relative;
+    z-index: 2;
+}
+
+.left-panel ul li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #514b70;
+}
+
+.left-panel ul li i {
+    color: #7357e8;
+    margin-right: 9px;
+}
+
+/* ==============================
+   RIGHT PANEL
+================================ */
+
+.right-panel {
+    width: 45%;
+    min-height: 100vh;
+    padding: 40px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login card */
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+    border-radius: 22px;
+    background-color: #ffffff;
+    box-shadow: 0 15px 45px rgba(67, 47, 130, 0.12);
+}
+
+.login-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #29253d;
+    margin-bottom: 5px;
+}
+
+.login-card > p {
+    color: #8b879a;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* ==============================
+   FORM ELEMENTS
+================================ */
+
+form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #484359;
+    margin-bottom: 8px;
+}
+
+/* Input container */
+
+.input-box {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd8ed;
+    border-radius: 12px;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    background-color: #fbfaff;
+    transition: 0.3s;
+}
+
+.input-box:focus-within {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+.input-box i {
+    color: #8c80bd;
+    font-size: 15px;
+    margin-right: 12px;
+}
+
+/* Input field */
+
+.input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    color: #29253d;
+}
+
+.input-box input::placeholder {
+    color: #aaa5b7;
+}
+
+/* Password eye icon */
+
+.input-box .eye-icon {
+    margin-right: 0;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-box .eye-icon:hover {
+    color: #7357e8;
+}
+
+/* ==============================
+   REMEMBER AND FORGOT PASSWORD
+================================ */
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-top: -4px;
+    margin-bottom: 22px;
+}
+
+.remember div {
+    display: flex;
+    align-items: center;
+    color: #666173;
+}
+
+.remember input {
+    margin-right: 7px;
+    accent-color: #7357e8;
+}
+
+.remember a {
+    text-decoration: none;
+    color: #7357e8;
+    font-weight: 500;
+}
+
+.remember a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   LOGIN BUTTON
+================================ */
+
+.login-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7658e8, #9676f4);
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(115, 87, 232, 0.25);
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(115, 87, 232, 0.35);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   OR DIVIDER
+================================ */
+
+.or {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #aaa5b5;
+    font-size: 12px;
+}
+
+.or::before,
+.or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #e6e2ee;
+}
+
+.or span {
+    margin: 0 15px;
+}
+
+/* ==============================
+   GOOGLE BUTTON
+================================ */
+
+.google-btn {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #ddd8e9;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #4c4759;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.google-btn i {
+    margin-right: 10px;
+    color: #db4437;
+}
+
+.google-btn:hover {
+    background-color: #f8f6ff;
+    border-color: #bcb0e5;
+}
+
+/* ==============================
+   REGISTER LINK
+================================ */
+
+.login-card .register {
+    text-align: center;
+    margin-top: 23px;
+    margin-bottom: 0;
+    font-size: 13px;
+    color: #777181;
+}
+
+.register a {
+    text-decoration: none;
+    color: #7357e8;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media screen and (max-width: 950px) {
+
+    .left-panel {
+        width: 48%;
+        padding: 40px;
+    }
+
+    .right-panel {
+        width: 52%;
+        padding: 25px;
+    }
+
+    .left-panel h2 {
+        font-size: 24px;
+    }
+
+    .login-image {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 750px) {
+
+    .login-container {
+        display: block;
+    }
+
+    .left-panel {
+        display: none;
+    }
+
+    .right-panel {
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .login-card {
+        max-width: 450px;
+        padding: 30px 24px;
+    }
+}
+
+@media screen and (max-width: 420px) {
+
+    .login-card {
+        padding: 26px 18px;
+        box-shadow: none;
+    }
+
+    .login-card h2 {
+        font-size: 26px;
+    }
+
+    .remember {
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+
+
+
+
+/* ==============================
+   REGISTER PAGE
+================================ */
+
+.register-card {
+    max-width: 460px;
+}
+
+.register-card .input-box {
+    margin-bottom: 16px;
+}
+
+.terms-box {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: #666173;
+}
+
+.terms-box input {
+    margin-top: 3px;
+    margin-right: 9px;
+    accent-color: #7357e8;
+}
+
+.terms-box label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+}
