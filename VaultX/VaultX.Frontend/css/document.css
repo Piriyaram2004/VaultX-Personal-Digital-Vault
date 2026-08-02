@@ -1,0 +1,461 @@
+/* ==============================
+   DOCUMENT PAGE
+================================ */
+
+.document-page {
+    padding: 30px 32px 40px;
+}
+
+/* ==============================
+   PAGE HEADER
+================================ */
+
+.document-page-header {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.document-page-header h1 {
+    margin-bottom: 5px;
+    color: #29243d;
+    font-size: 26px;
+}
+
+.document-page-header p {
+    color: #8f899b;
+    font-size: 13px;
+}
+
+/* ==============================
+   SUMMARY CARDS
+================================ */
+
+.document-summary-grid {
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.document-summary-card {
+    min-height: 110px;
+    padding: 20px;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+}
+
+.document-summary-card p {
+    margin-bottom: 5px;
+    color: #918b9e;
+    font-size: 12px;
+}
+
+.document-summary-card h2 {
+    color: #312b43;
+    font-size: 24px;
+}
+
+/* ==============================
+   TOOLBAR
+================================ */
+
+.document-toolbar {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.document-toolbar h3 {
+    margin-bottom: 3px;
+    color: #302a43;
+    font-size: 17px;
+}
+
+.document-toolbar p {
+    color: #9993a5;
+    font-size: 11px;
+}
+
+.document-filter-group {
+    display: flex;
+    gap: 10px;
+}
+
+.document-filter-group select {
+    min-width: 155px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd8ea;
+    border-radius: 10px;
+    outline: none;
+    background-color: #ffffff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+/* ==============================
+   DOCUMENT TABLE
+================================ */
+
+.document-table-card {
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+    overflow: hidden;
+}
+
+.document-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.document-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.document-table thead {
+    background-color: #faf9fd;
+}
+
+.document-table th {
+    padding: 15px 18px;
+    border-bottom: 1px solid #ebe8f3;
+    color: #777181;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.document-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0edf6;
+    color: #5e586b;
+    font-size: 11px;
+}
+
+.document-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.document-row {
+    transition: 0.25s;
+}
+
+.document-row:hover {
+    background-color: #fcfbff;
+}
+
+/* ==============================
+   DOCUMENT NAME
+================================ */
+
+.document-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.document-name > div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.document-name strong {
+    margin-bottom: 3px;
+    color: #332d46;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.document-name span {
+    color: #9a94a5;
+    font-size: 10px;
+}
+
+.document-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.pdf-document {
+    background-color: #fff0f1;
+    color: #e45b67;
+}
+
+.word-document {
+    background-color: #eaf2ff;
+    color: #3b82e6;
+}
+
+.image-document {
+    background-color: #eee9ff;
+    color: #7354e6;
+}
+
+/* ==============================
+   FOLDER BADGE
+================================ */
+
+.folder-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background-color: #f1edff;
+    color: #6c4de8;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* ==============================
+   ACTION BUTTONS
+================================ */
+
+.document-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f7f5fb;
+    color: #817b8d;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.view-button:hover {
+    background-color: #eee9ff;
+    color: #6c4de8;
+}
+
+.download-button:hover {
+    background-color: #e7f2ff;
+    color: #347edc;
+}
+
+.rename-button:hover {
+    background-color: #fff0dc;
+    color: #dc8c1d;
+}
+
+.delete-button:hover {
+    background-color: #fff0f1;
+    color: #df5060;
+}
+
+/* ==============================
+   EMPTY MESSAGE
+================================ */
+
+.empty-document-message {
+    padding: 60px 20px;
+    text-align: center;
+    display: none;
+}
+
+.empty-document-message i {
+    margin-bottom: 15px;
+    color: #c2bbd3;
+    font-size: 48px;
+}
+
+.empty-document-message h3 {
+    margin-bottom: 5px;
+    color: #4c455d;
+    font-size: 18px;
+}
+
+.empty-document-message p {
+    color: #9993a5;
+    font-size: 12px;
+}
+
+/* ==============================
+   MODAL
+================================ */
+
+.upload-modal {
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 18px 50px rgba(40, 30, 75, 0.2);
+}
+
+/* ==============================
+   FILE UPLOAD BOX
+================================ */
+
+.file-upload-box {
+    min-height: 145px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 2px dashed #d8d0ee;
+    border-radius: 14px;
+    background-color: #fbfaff;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+}
+
+.file-upload-box:hover {
+    border-color: #8b6ce9;
+    background-color: #f8f5ff;
+}
+
+.file-upload-box i {
+    margin-bottom: 10px;
+    color: #7658e8;
+    font-size: 34px;
+}
+
+.file-upload-box p {
+    color: #817a8e;
+    font-size: 12px;
+}
+
+.file-upload-box input {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* ==============================
+   MODAL SELECT
+================================ */
+
+.upload-modal select {
+    width: 100%;
+    height: 49px;
+    padding: 0 13px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    outline: none;
+    background-color: #fbfaff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+.upload-modal select:focus {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+/* ==============================
+   UPLOAD BUTTON
+================================ */
+
+.upload-document-button {
+    min-width: 145px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6948e6, #8d69f4);
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(104, 72, 230, 0.22);
+    transition: 0.3s;
+}
+
+.upload-document-button:hover {
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media screen and (max-width: 850px) {
+
+    .document-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .document-filter-group {
+        width: 100%;
+    }
+
+    .document-filter-group select {
+        flex: 1;
+    }
+}
+
+@media screen and (max-width: 650px) {
+
+    .document-page {
+        padding: 24px 18px 35px;
+    }
+
+    .document-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .document-page-header h1 {
+        font-size: 22px;
+    }
+
+    .document-page-header .primary-button {
+        width: 100%;
+    }
+
+    .document-filter-group {
+        flex-direction: column;
+    }
+
+    .document-filter-group select {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .upload-document-button {
+        width: 100%;
+    }
+}
