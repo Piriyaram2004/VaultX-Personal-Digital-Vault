@@ -3,21 +3,34 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>VaultX | Dashboard</title>
 
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css">
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css">
+
+    <!-- Responsive CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/responsive.css">
 
     <!-- Google Font -->
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
+    <!-- Font Awesome -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -27,84 +40,171 @@
 
     <div class="dashboard-layout">
 
-        <!-- Sidebar -->
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
         <aside class="sidebar">
 
             <div class="sidebar-logo">
-                <div class="logo-icon">V</div>
-                <h2>Vault<span>X</span></h2>
+
+                <div class="logo-icon">
+                    V
+                </div>
+
+                <h2>
+                    Vault<span>X</span>
+                </h2>
+
             </div>
+
 
             <nav class="sidebar-menu">
 
-                <a href="dashboard.html" class="menu-link active">
+                <a
+                    href="dashboard.html"
+                    class="menu-link active">
+
                     <i class="fa-solid fa-house"></i>
+
                     <span>Dashboard</span>
+
                 </a>
 
-                <a href="folders.html" class="menu-link">
+
+                <a
+                    href="folders.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-folder"></i>
+
                     <span>Folders</span>
+
                 </a>
 
-                <a href="documents.html" class="menu-link">
+
+                <a
+                    href="documents.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-file-lines"></i>
+
                     <span>Documents</span>
+
                 </a>
 
-                <a href="credential-vault.html" class="menu-link">
+
+                <a
+                    href="credential-vault.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-lock"></i>
+
                     <span>Credentials</span>
+
                 </a>
 
-                <a href="profile.html" class="menu-link">
+
+                <a
+                    href="profile.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-user"></i>
+
                     <span>Profile</span>
+
                 </a>
 
-                <a href="#" class="menu-link">
+
+                <a
+                    href="settings.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-gear"></i>
+
                     <span>Settings</span>
+
                 </a>
 
             </nav>
 
-            <a href="login.html" class="logout-link">
+
+            <a
+                href="login.html"
+                class="logout-link">
+
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
                 <span>Logout</span>
+
             </a>
 
         </aside>
 
-        <!-- Main Content -->
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
         <main class="main-content">
 
-            <!-- Top Bar -->
+            <!-- =====================================
+                 TOP BAR
+            ====================================== -->
+
             <header class="topbar">
 
-                <button class="menu-button" id="menuButton">
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton">
+
                     <i class="fa-solid fa-bars"></i>
+
                 </button>
 
+
                 <div class="search-box">
+
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Search anything...">
+
+                    <input
+                        type="text"
+                        id="dashboardSearch"
+                        placeholder="Search anything...">
+
                 </div>
+
 
                 <div class="topbar-right">
 
-                    <button class="notification-button">
+                    <button
+                        type="button"
+                        class="notification-button">
+
                         <i class="fa-regular fa-bell"></i>
+
                         <span class="notification-dot"></span>
+
                     </button>
+
 
                     <div class="user-info">
 
-                        <div class="user-avatar">JD</div>
+                        <div class="user-avatar">
+                            JD
+                        </div>
 
                         <div class="user-details">
-                            <strong>John Doe</strong>
-                            <span>User</span>
+
+                            <strong>
+                                John Doe
+                            </strong>
+
+                            <span>
+                                User
+                            </span>
+
                         </div>
 
                     </div>
@@ -113,168 +213,352 @@
 
             </header>
 
-            <!-- Dashboard Content -->
+
+            <!-- =====================================
+                 DASHBOARD CONTENT
+            ====================================== -->
+
             <section class="dashboard-content">
 
-                <!-- Welcome Section -->
+                <!-- =====================================
+                     WELCOME SECTION
+                ====================================== -->
+
                 <div class="welcome-section">
 
                     <div>
-                        <h1>Welcome back, John! 👋</h1>
-                        <p>Here is an overview of your personal digital vault.</p>
+
+                        <h1>
+                            Welcome back, John! 👋
+                        </h1>
+
+                        <p>
+                            Here is an overview of your personal digital vault.
+                        </p>
+
                     </div>
 
-                    <button class="primary-button">
-                        <i class="fa-solid fa-plus"></i>
-                        New Folder
-                    </button>
+
+                    <!-- Changed General Dashboard Button -->
+
+                    <a
+                        href="folders.html"
+                        class="primary-button dashboard-main-action">
+
+                        <i class="fa-solid fa-box-archive"></i>
+
+                        Open My Vault
+
+                    </a>
 
                 </div>
 
-                <!-- Statistics Cards -->
+
+                <!-- =====================================
+                     STATISTICS CARDS
+                ====================================== -->
+
                 <div class="stats-grid">
 
-                    <div class="stat-card">
+                    <!-- Total Folders -->
+
+                    <a
+                        href="folders.html"
+                        class="stat-card stat-card-link">
 
                         <div>
-                            <p>Total Folders</p>
-                            <h2>12</h2>
-                            <span>View all folders</span>
+
+                            <p>
+                                Total Folders
+                            </p>
+
+                            <h2>
+                                12
+                            </h2>
+
+                            <span>
+                                View all folders
+                            </span>
+
                         </div>
+
 
                         <div class="stat-icon purple-icon">
+
                             <i class="fa-regular fa-folder"></i>
+
                         </div>
 
-                    </div>
+                    </a>
 
-                    <div class="stat-card">
+
+                    <!-- Total Documents -->
+
+                    <a
+                        href="documents.html"
+                        class="stat-card stat-card-link">
 
                         <div>
-                            <p>Total Documents</p>
-                            <h2>48</h2>
-                            <span>View all documents</span>
+
+                            <p>
+                                Total Documents
+                            </p>
+
+                            <h2>
+                                48
+                            </h2>
+
+                            <span>
+                                View all documents
+                            </span>
+
                         </div>
+
 
                         <div class="stat-icon blue-icon">
+
                             <i class="fa-regular fa-file-lines"></i>
+
                         </div>
 
-                    </div>
+                    </a>
 
-                    <div class="stat-card">
+
+                    <!-- Saved Credentials -->
+
+                    <a
+                        href="credential-vault.html"
+                        class="stat-card stat-card-link">
 
                         <div>
-                            <p>Saved Credentials</p>
-                            <h2>23</h2>
-                            <span>View credentials</span>
+
+                            <p>
+                                Saved Credentials
+                            </p>
+
+                            <h2>
+                                23
+                            </h2>
+
+                            <span>
+                                View credentials
+                            </span>
+
                         </div>
+
 
                         <div class="stat-icon orange-icon">
+
                             <i class="fa-solid fa-key"></i>
+
                         </div>
 
-                    </div>
+                    </a>
+
+
+                    <!-- Storage Used -->
 
                     <div class="stat-card">
 
                         <div>
-                            <p>Storage Used</p>
-                            <h2>2.4 GB</h2>
-                            <span>Out of 10 GB</span>
+
+                            <p>
+                                Storage Used
+                            </p>
+
+                            <h2>
+                                2.4 GB
+                            </h2>
+
+                            <span>
+                                Out of 10 GB
+                            </span>
+
                         </div>
 
+
                         <div class="stat-icon green-icon">
+
                             <i class="fa-solid fa-database"></i>
+
                         </div>
 
                     </div>
 
                 </div>
 
-                <!-- Dashboard Grid -->
+
+                <!-- =====================================
+                     MAIN DASHBOARD GRID
+                ====================================== -->
+
                 <div class="dashboard-grid">
 
-                    <!-- Recent Activity -->
+                    <!-- =====================================
+                         RECENT ACTIVITY
+                    ====================================== -->
+
                     <div class="content-card recent-card">
 
                         <div class="card-header">
 
                             <div>
-                                <h3>Recent Activity</h3>
-                                <p>Your latest files and updates</p>
+
+                                <h3>
+                                    Recent Activity
+                                </h3>
+
+                                <p>
+                                    Your latest files and updates
+                                </p>
+
                             </div>
 
-                            <a href="documents.html">View All</a>
+
+                            <a href="documents.html">
+                                View All
+                            </a>
 
                         </div>
 
+
                         <div class="activity-list">
+
+                            <!-- Activity 1 -->
 
                             <div class="activity-item">
 
                                 <div class="file-icon pdf-icon">
+
                                     <i class="fa-regular fa-file-pdf"></i>
+
                                 </div>
+
 
                                 <div class="activity-details">
-                                    <strong>Project Proposal.pdf</strong>
-                                    <span>Uploaded 2 hours ago</span>
+
+                                    <strong>
+                                        Project Proposal.pdf
+                                    </strong>
+
+                                    <span>
+                                        Uploaded 2 hours ago
+                                    </span>
+
                                 </div>
 
-                                <button class="more-button">
+
+                                <button
+                                    type="button"
+                                    class="more-button">
+
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
+
                                 </button>
 
                             </div>
+
+
+                            <!-- Activity 2 -->
 
                             <div class="activity-item">
 
                                 <div class="file-icon doc-icon">
+
                                     <i class="fa-regular fa-file-word"></i>
+
                                 </div>
+
 
                                 <div class="activity-details">
-                                    <strong>Resume_John.docx</strong>
-                                    <span>Updated yesterday</span>
+
+                                    <strong>
+                                        Resume_John.docx
+                                    </strong>
+
+                                    <span>
+                                        Updated yesterday
+                                    </span>
+
                                 </div>
 
-                                <button class="more-button">
+
+                                <button
+                                    type="button"
+                                    class="more-button">
+
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
+
                                 </button>
 
                             </div>
+
+
+                            <!-- Activity 3 -->
 
                             <div class="activity-item">
 
                                 <div class="file-icon image-icon">
+
                                     <i class="fa-regular fa-file-image"></i>
+
                                 </div>
+
 
                                 <div class="activity-details">
-                                    <strong>ID Proof.png</strong>
-                                    <span>Uploaded 2 days ago</span>
+
+                                    <strong>
+                                        ID Proof.png
+                                    </strong>
+
+                                    <span>
+                                        Uploaded 2 days ago
+                                    </span>
+
                                 </div>
 
-                                <button class="more-button">
+
+                                <button
+                                    type="button"
+                                    class="more-button">
+
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
+
                                 </button>
 
                             </div>
 
+
+                            <!-- Activity 4 -->
+
                             <div class="activity-item">
 
                                 <div class="file-icon folder-icon">
+
                                     <i class="fa-regular fa-folder"></i>
+
                                 </div>
+
 
                                 <div class="activity-details">
-                                    <strong>Personal Folder</strong>
-                                    <span>Created 3 days ago</span>
+
+                                    <strong>
+                                        Personal Folder
+                                    </strong>
+
+                                    <span>
+                                        Created 3 days ago
+                                    </span>
+
                                 </div>
 
-                                <button class="more-button">
+
+                                <button
+                                    type="button"
+                                    class="more-button">
+
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
+
                                 </button>
 
                             </div>
@@ -283,61 +567,104 @@
 
                     </div>
 
-                    <!-- Storage Overview -->
+
+                    <!-- =====================================
+                         STORAGE OVERVIEW
+                    ====================================== -->
+
                     <div class="content-card storage-card">
 
                         <div class="card-header">
 
                             <div>
-                                <h3>Storage Overview</h3>
-                                <p>Your storage usage</p>
+
+                                <h3>
+                                    Storage Overview
+                                </h3>
+
+                                <p>
+                                    Your storage usage
+                                </p>
+
                             </div>
 
                         </div>
+
 
                         <div class="storage-content">
 
                             <div class="storage-circle">
 
                                 <div class="storage-inner">
-                                    <strong>2.4 GB</strong>
-                                    <span>Used</span>
+
+                                    <strong>
+                                        2.4 GB
+                                    </strong>
+
+                                    <span>
+                                        Used
+                                    </span>
+
                                 </div>
 
                             </div>
+
 
                             <div class="storage-details">
 
                                 <div class="storage-row">
 
                                     <div>
-                                        <span class="color-dot documents-dot"></span>
+
+                                        <span
+                                            class="color-dot documents-dot">
+                                        </span>
+
                                         Documents
+
                                     </div>
 
-                                    <strong>1.6 GB</strong>
+                                    <strong>
+                                        1.6 GB
+                                    </strong>
 
                                 </div>
+
 
                                 <div class="storage-row">
 
                                     <div>
-                                        <span class="color-dot credentials-dot"></span>
+
+                                        <span
+                                            class="color-dot credentials-dot">
+                                        </span>
+
                                         Credentials
+
                                     </div>
 
-                                    <strong>0.6 GB</strong>
+                                    <strong>
+                                        0.6 GB
+                                    </strong>
 
                                 </div>
+
 
                                 <div class="storage-row">
 
                                     <div>
-                                        <span class="color-dot others-dot"></span>
+
+                                        <span
+                                            class="color-dot others-dot">
+                                        </span>
+
                                         Others
+
                                     </div>
 
-                                    <strong>0.2 GB</strong>
+                                    <strong>
+                                        0.2 GB
+                                    </strong>
 
                                 </div>
 
@@ -347,58 +674,143 @@
 
                     </div>
 
-                    <!-- Quick Actions -->
+
+                    <!-- =====================================
+                         QUICK ACTIONS
+                    ====================================== -->
+
                     <div class="content-card quick-actions-card">
 
                         <div class="card-header">
 
                             <div>
-                                <h3>Quick Actions</h3>
-                                <p>Manage your vault quickly</p>
+
+                                <h3>
+                                    Quick Actions
+                                </h3>
+
+                                <p>
+                                    Manage your vault quickly
+                                </p>
+
                             </div>
 
                         </div>
 
+
                         <div class="quick-actions">
 
-                            <a href="folders.html" class="quick-action">
+                            <!-- Folders -->
+
+                            <a
+                                href="folders.html"
+                                class="quick-action">
 
                                 <div class="quick-action-icon purple-action">
-                                    <i class="fa-solid fa-folder-plus"></i>
+
+                                    <i class="fa-solid fa-folder-open"></i>
+
                                 </div>
 
+
                                 <div>
-                                    <strong>Create New Folder</strong>
-                                    <span>Organize your files</span>
+
+                                    <strong>
+                                        Manage Folders
+                                    </strong>
+
+                                    <span>
+                                        Organize your files
+                                    </span>
+
                                 </div>
 
                             </a>
 
-                            <a href="documents.html" class="quick-action">
+
+                            <!-- Documents -->
+
+                            <a
+                                href="documents.html"
+                                class="quick-action">
 
                                 <div class="quick-action-icon blue-action">
+
                                     <i class="fa-solid fa-cloud-arrow-up"></i>
+
                                 </div>
 
+
                                 <div>
-                                    <strong>Upload Document</strong>
-                                    <span>Add a new file</span>
+
+                                    <strong>
+                                        Upload Document
+                                    </strong>
+
+                                    <span>
+                                        Add a new file
+                                    </span>
+
                                 </div>
 
                             </a>
 
-                            <a href="credential-vault.html" class="quick-action">
+
+                            <!-- Credentials -->
+
+                            <a
+                                href="credential-vault.html"
+                                class="quick-action">
 
                                 <div class="quick-action-icon orange-action">
+
                                     <i class="fa-solid fa-key"></i>
+
                                 </div>
 
+
                                 <div>
-                                    <strong>Add Credential</strong>
-                                    <span>Save account details</span>
+
+                                    <strong>
+                                        Manage Credentials
+                                    </strong>
+
+                                    <span>
+                                        Secure your login details
+                                    </span>
+
                                 </div>
 
                             </a>
+
+
+                            <!-- Profile -->
+
+                            <a
+                                href="profile.html"
+                                class="quick-action">
+
+                                <div class="quick-action-icon green-action">
+
+                                    <i class="fa-regular fa-user"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        View Profile
+                                    </strong>
+
+                                    <span>
+                                        Manage your account
+                                    </span>
+
+                                </div>
+
+                            </a>
+
 
                         </div>
 
@@ -411,6 +823,9 @@
         </main>
 
     </div>
+
+
+    <!-- Dashboard JavaScript -->
 
     <script src="../js/dashboard.js"></script>
 

@@ -3,15 +3,32 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>VaultX | Folder Management</title>
 
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/folder.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css">
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css">
+
+    <!-- Folder CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/folder.css">
+
+    <!-- Responsive CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/responsive.css">
 
     <!-- Google Font -->
     <link
@@ -28,88 +45,154 @@
 
     <div class="dashboard-layout">
 
-        <!-- Sidebar -->
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
         <aside class="sidebar">
 
             <div class="sidebar-logo">
-                <div class="logo-icon">V</div>
-                <h2>Vault<span>X</span></h2>
+
+                <div class="logo-icon">
+                    V
+                </div>
+
+                <h2>
+                    Vault<span>X</span>
+                </h2>
+
             </div>
 
             <nav class="sidebar-menu">
 
-                <a href="dashboard.html" class="menu-link">
+                <a
+                    href="dashboard.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-house"></i>
+
                     <span>Dashboard</span>
+
                 </a>
 
-                <a href="folders.html" class="menu-link active">
+                <a
+                    href="folders.html"
+                    class="menu-link active">
+
                     <i class="fa-regular fa-folder"></i>
+
                     <span>Folders</span>
+
                 </a>
 
-                <a href="documents.html" class="menu-link">
+                <a
+                    href="documents.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-file-lines"></i>
+
                     <span>Documents</span>
+
                 </a>
 
-                <a href="credential-vault.html" class="menu-link">
+                <a
+                    href="credential-vault.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-lock"></i>
+
                     <span>Credentials</span>
+
                 </a>
 
-                <a href="profile.html" class="menu-link">
+                <a
+                    href="profile.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-user"></i>
+
                     <span>Profile</span>
+
                 </a>
 
-                <a href="#" class="menu-link">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </a>
+<a
+    href="settings.html"
+    class="menu-link">
+
+    <i class="fa-solid fa-gear"></i>
+
+    <span>Settings</span>
+
+</a>
 
             </nav>
 
-            <a href="login.html" class="logout-link">
+            <a
+                href="login.html"
+                class="logout-link">
+
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
                 <span>Logout</span>
+
             </a>
 
         </aside>
 
-        <!-- Main Content -->
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
         <main class="main-content">
 
             <!-- Top Bar -->
             <header class="topbar">
 
-                <button class="menu-button" id="menuButton">
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton">
+
                     <i class="fa-solid fa-bars"></i>
+
                 </button>
 
                 <div class="search-box">
+
                     <i class="fa-solid fa-magnifying-glass"></i>
 
                     <input
                         type="text"
                         id="folderSearch"
                         placeholder="Search folders...">
+
                 </div>
 
                 <div class="topbar-right">
 
-                    <button class="notification-button">
+                    <button
+                        type="button"
+                        class="notification-button">
+
                         <i class="fa-regular fa-bell"></i>
+
                         <span class="notification-dot"></span>
+
                     </button>
 
                     <div class="user-info">
 
-                        <div class="user-avatar">JD</div>
+                        <div class="user-avatar">
+                            JD
+                        </div>
 
                         <div class="user-details">
+
                             <strong>John Doe</strong>
+
                             <span>User</span>
+
                         </div>
 
                     </div>
@@ -118,256 +201,489 @@
 
             </header>
 
-            <!-- Folder Content -->
+
+            <!-- =================================
+                 FOLDER PAGE
+            ================================== -->
+
             <section class="folder-page">
 
-                <!-- Header -->
+                <!-- Page Header -->
                 <div class="folder-page-header">
 
                     <div>
-                        <h1>Folder Management</h1>
-                        <p>Create and organize your private folders.</p>
+
+                        <h1>
+                            Folder Management
+                        </h1>
+
+                        <p>
+                            Create and organize your private folders.
+                        </p>
+
                     </div>
 
-                    <button class="primary-button" id="openFolderModal">
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="openFolderModal">
+
                         <i class="fa-solid fa-folder-plus"></i>
+
                         New Folder
+
                     </button>
 
                 </div>
 
-                <!-- Folder Summary -->
+
+                <!-- =================================
+                     SUMMARY CARDS
+                ================================== -->
+
                 <div class="folder-summary-grid">
 
                     <div class="folder-summary-card">
+
                         <div class="summary-icon purple-summary">
+
                             <i class="fa-regular fa-folder"></i>
+
                         </div>
 
                         <div>
+
                             <p>Total Folders</p>
-                            <h2 id="totalFolders">6</h2>
+
+                            <h2 id="totalFolders">
+                                6
+                            </h2>
+
                         </div>
+
                     </div>
 
+
                     <div class="folder-summary-card">
+
                         <div class="summary-icon blue-summary">
+
                             <i class="fa-regular fa-file-lines"></i>
+
                         </div>
 
                         <div>
+
                             <p>Total Files</p>
-                            <h2>34</h2>
+
+                            <h2>
+                                34
+                            </h2>
+
                         </div>
+
                     </div>
 
+
                     <div class="folder-summary-card">
+
                         <div class="summary-icon orange-summary">
+
                             <i class="fa-regular fa-clock"></i>
+
                         </div>
 
                         <div>
+
                             <p>Recently Updated</p>
-                            <h2>4</h2>
+
+                            <h2>
+                                4
+                            </h2>
+
                         </div>
+
                     </div>
 
                 </div>
 
-                <!-- Folder Controls -->
+
+                <!-- =================================
+                     FOLDER TOOLBAR
+                ================================== -->
+
                 <div class="folder-toolbar">
 
                     <div>
-                        <h3>My Folders</h3>
-                        <p>Your personal folder collection</p>
+
+                        <h3>
+                            My Folders
+                        </h3>
+
+                        <p>
+                            Your personal folder collection
+                        </p>
+
                     </div>
 
                     <select id="folderSort">
-                        <option value="name">Sort by Name</option>
-                        <option value="newest">Newest First</option>
-                        <option value="files">Most Files</option>
+
+                        <option value="name">
+                            Sort by Name
+                        </option>
+
+                        <option value="newest">
+                            Newest First
+                        </option>
+
+                        <option value="files">
+                            Most Files
+                        </option>
+
                     </select>
 
                 </div>
 
-                <!-- Folder Cards -->
-                <div class="folder-grid" id="folderGrid">
+
+                <!-- =================================
+                     FOLDER GRID
+                ================================== -->
+
+                <div
+                    class="folder-grid"
+                    id="folderGrid">
+
 
                     <!-- Folder 1 -->
-                    <div class="folder-card" data-name="Personal Documents">
+                    <div
+                        class="folder-card"
+                        data-name="personal documents"
+                        data-created="1"
+                        data-files="8">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box purple-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Personal Documents</h3>
-                        <p>8 files</p>
+                        <h3>
+                            Personal Documents
+                        </h3>
+
+                        <p>
+                            8 files
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated today</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated today
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
+
                     <!-- Folder 2 -->
-                    <div class="folder-card" data-name="Education">
+                    <div
+                        class="folder-card"
+                        data-name="education"
+                        data-created="2"
+                        data-files="10">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box blue-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Education</h3>
-                        <p>10 files</p>
+                        <h3>
+                            Education
+                        </h3>
+
+                        <p>
+                            10 files
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated yesterday</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated yesterday
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
+
                     <!-- Folder 3 -->
-                    <div class="folder-card" data-name="Financial Records">
+                    <div
+                        class="folder-card"
+                        data-name="financial records"
+                        data-created="3"
+                        data-files="6">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box green-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Financial Records</h3>
-                        <p>6 files</p>
+                        <h3>
+                            Financial Records
+                        </h3>
+
+                        <p>
+                            6 files
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated 2 days ago</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated 2 days ago
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
+
                     <!-- Folder 4 -->
-                    <div class="folder-card" data-name="Identity Documents">
+                    <div
+                        class="folder-card"
+                        data-name="identity documents"
+                        data-created="4"
+                        data-files="4">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box orange-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Identity Documents</h3>
-                        <p>4 files</p>
+                        <h3>
+                            Identity Documents
+                        </h3>
+
+                        <p>
+                            4 files
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated 4 days ago</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated 4 days ago
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
+
                     <!-- Folder 5 -->
-                    <div class="folder-card" data-name="Work Files">
+                    <div
+                        class="folder-card"
+                        data-name="work files"
+                        data-created="5"
+                        data-files="5">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box pink-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Work Files</h3>
-                        <p>5 files</p>
+                        <h3>
+                            Work Files
+                        </h3>
+
+                        <p>
+                            5 files
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated last week</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated last week
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
+
                     <!-- Folder 6 -->
-                    <div class="folder-card" data-name="Medical Records">
+                    <div
+                        class="folder-card"
+                        data-name="medical records"
+                        data-created="6"
+                        data-files="1">
 
                         <div class="folder-card-top">
 
                             <div class="folder-icon-box teal-folder">
+
                                 <i class="fa-solid fa-folder"></i>
+
                             </div>
 
-                            <button class="folder-menu-button">
+                            <button
+                                type="button"
+                                class="folder-menu-button">
+
                                 <i class="fa-solid fa-ellipsis-vertical"></i>
+
                             </button>
 
                         </div>
 
-                        <h3>Medical Records</h3>
-                        <p>1 file</p>
+                        <h3>
+                            Medical Records
+                        </h3>
+
+                        <p>
+                            1 file
+                        </p>
 
                         <div class="folder-footer">
-                            <span>Updated 2 weeks ago</span>
 
-                            <button class="open-folder-button">
+                            <span>
+                                Updated 2 weeks ago
+                            </span>
+
+                            <button
+                                type="button"
+                                class="open-folder-button">
+
                                 Open
+
                             </button>
+
                         </div>
 
                     </div>
 
                 </div>
 
-                <!-- No Search Result -->
-                <div class="empty-folder-message" id="emptyFolderMessage">
+
+                <!-- No Folder Message -->
+                <div
+                    class="empty-folder-message"
+                    id="emptyFolderMessage"
+                    style="display: none;">
+
                     <i class="fa-regular fa-folder-open"></i>
-                    <h3>No folders found</h3>
-                    <p>Try another search keyword.</p>
+
+                    <h3>
+                        No folders found
+                    </h3>
+
+                    <p>
+                        Try another search keyword.
+                    </p>
+
                 </div>
 
             </section>
@@ -376,41 +692,71 @@
 
     </div>
 
-    <!-- Create Folder Modal -->
-    <div class="modal-overlay" id="folderModal">
+
+    <!-- =================================
+         CREATE FOLDER MODAL
+    ================================== -->
+
+    <div
+        class="modal-overlay"
+        id="folderModal">
 
         <div class="folder-modal">
 
             <div class="modal-header">
+
                 <div>
-                    <h2>Create New Folder</h2>
-                    <p>Add a new folder to organize your files.</p>
+
+                    <h2>
+                        Create New Folder
+                    </h2>
+
+                    <p>
+                        Add a new folder to organize your files.
+                    </p>
+
                 </div>
 
-                <button id="closeFolderModal">
+                <button
+                    type="button"
+                    id="closeFolderModal"
+                    aria-label="Close modal">
+
                     <i class="fa-solid fa-xmark"></i>
+
                 </button>
+
             </div>
+
 
             <form id="folderForm">
 
-                <label for="folderName">Folder Name</label>
+                <label for="folderName">
+                    Folder Name
+                </label>
 
                 <div class="modal-input-box">
+
                     <i class="fa-regular fa-folder"></i>
 
                     <input
                         type="text"
                         id="folderName"
                         placeholder="Enter folder name"
+                        autocomplete="off"
                         required>
+
                 </div>
 
-                <label for="folderDescription">Description</label>
+
+                <label for="folderDescription">
+                    Description
+                </label>
 
                 <textarea
                     id="folderDescription"
                     placeholder="Enter a short description"></textarea>
+
 
                 <div class="modal-buttons">
 
@@ -418,13 +764,17 @@
                         type="button"
                         class="cancel-button"
                         id="cancelFolderButton">
+
                         Cancel
+
                     </button>
 
                     <button
                         type="submit"
                         class="create-folder-button">
+
                         Create Folder
+
                     </button>
 
                 </div>
@@ -435,6 +785,8 @@
 
     </div>
 
+
+    <!-- JavaScript Files -->
     <script src="../js/dashboard.js"></script>
     <script src="../js/folders.js"></script>
 

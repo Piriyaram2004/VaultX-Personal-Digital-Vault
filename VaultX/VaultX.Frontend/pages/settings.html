@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>VaultX | Settings</title>
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css">
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css">
+
+    <!-- Settings CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/settings.css">
+
+    <!-- Responsive CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/responsive.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="logo-icon">
+                    V
+                </div>
+
+                <h2>
+                    Vault<span>X</span>
+                </h2>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <a
+                    href="dashboard.html"
+                    class="menu-link">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a
+                    href="folders.html"
+                    class="menu-link">
+
+                    <i class="fa-regular fa-folder"></i>
+
+                    <span>Folders</span>
+
+                </a>
+
+
+                <a
+                    href="documents.html"
+                    class="menu-link">
+
+                    <i class="fa-regular fa-file-lines"></i>
+
+                    <span>Documents</span>
+
+                </a>
+
+
+                <a
+                    href="credential-vault.html"
+                    class="menu-link">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <span>Credentials</span>
+
+                </a>
+
+
+                <a
+                    href="profile.html"
+                    class="menu-link">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>Profile</span>
+
+                </a>
+
+
+                <a
+                    href="settings.html"
+                    class="menu-link active">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </a>
+
+            </nav>
+
+
+            <a
+                href="login.html"
+                class="logout-link">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+            <!-- =====================================
+                 TOP BAR
+            ====================================== -->
+
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search settings...">
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button
+                        type="button"
+                        class="notification-button">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <div class="user-info">
+
+                        <div class="user-avatar">
+                            JD
+                        </div>
+
+
+                        <div class="user-details">
+
+                            <strong>
+                                John Doe
+                            </strong>
+
+                            <span>
+                                User
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 SETTINGS PAGE
+            ====================================== -->
+
+            <section class="settings-page">
+
+                <!-- Page Header -->
+
+                <div class="settings-page-header">
+
+                    <div>
+
+                        <h1>
+                            Settings
+                        </h1>
+
+                        <p>
+                            Manage your account preferences and security settings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     SETTINGS LAYOUT
+                ====================================== -->
+
+                <div class="settings-layout">
+
+
+                    <!-- =====================================
+                         GENERAL SETTINGS
+                    ====================================== -->
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-header-icon purple-settings-icon">
+
+                                <i class="fa-solid fa-sliders"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2>
+                                    General Settings
+                                </h2>
+
+                                <p>
+                                    Customize your VaultX experience.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="settings-list">
+
+
+                            <!-- Dark Mode -->
+
+                            <div class="settings-item">
+
+                                <div class="settings-item-info">
+
+                                    <div class="settings-item-icon">
+
+                                        <i class="fa-solid fa-moon"></i>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <h3>
+                                            Dark Mode
+                                        </h3>
+
+                                        <p>
+                                            Switch between light and dark theme.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="darkModeToggle">
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Notifications -->
+
+                            <div class="settings-item">
+
+                                <div class="settings-item-info">
+
+                                    <div class="settings-item-icon">
+
+                                        <i class="fa-regular fa-bell"></i>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <h3>
+                                            Notifications
+                                        </h3>
+
+                                        <p>
+                                            Receive vault activity notifications.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="notificationToggle"
+                                        checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Login Alerts -->
+
+                            <div class="settings-item">
+
+                                <div class="settings-item-info">
+
+                                    <div class="settings-item-icon">
+
+                                        <i class="fa-solid fa-shield-halved"></i>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <h3>
+                                            Login Alerts
+                                        </h3>
+
+                                        <p>
+                                            Receive alerts for new device logins.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="loginAlertToggle"
+                                        checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         SECURITY SETTINGS
+                    ====================================== -->
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-header-icon blue-settings-icon">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2>
+                                    Security Settings
+                                </h2>
+
+                                <p>
+                                    Control your account security preferences.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="settings-form">
+
+
+                            <!-- Auto Logout -->
+
+                            <div class="settings-form-group">
+
+                                <label for="autoLogout">
+
+                                    Auto Logout Time
+
+                                </label>
+
+
+                                <select id="autoLogout">
+
+                                    <option value="5">
+                                        After 5 minutes
+                                    </option>
+
+                                    <option value="10">
+                                        After 10 minutes
+                                    </option>
+
+                                    <option
+                                        value="15"
+                                        selected>
+
+                                        After 15 minutes
+
+                                    </option>
+
+                                    <option value="30">
+                                        After 30 minutes
+                                    </option>
+
+                                    <option value="60">
+                                        After 1 hour
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Two Factor Authentication -->
+
+                            <div class="settings-item security-setting-item">
+
+                                <div class="settings-item-info">
+
+                                    <div class="settings-item-icon">
+
+                                        <i class="fa-solid fa-mobile-screen"></i>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <h3>
+                                            Two-Factor Authentication
+                                        </h3>
+
+                                        <p>
+                                            Add an extra security layer to your account.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="twoFactorToggle">
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Change Password -->
+
+                            <a
+                                href="profile.html"
+                                class="settings-action-button">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                Change Password
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         STORAGE INFORMATION
+                    ====================================== -->
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-header-icon orange-settings-icon">
+
+                                <i class="fa-solid fa-database"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2>
+                                    Storage Information
+                                </h2>
+
+                                <p>
+                                    View your current vault storage usage.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="storage-settings-content">
+
+                            <div class="storage-settings-top">
+
+                                <div>
+
+                                    <strong>
+                                        2.4 GB Used
+                                    </strong>
+
+                                    <span>
+                                        Out of 10 GB
+                                    </span>
+
+                                </div>
+
+
+                                <strong class="storage-percentage">
+                                    24%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="storage-progress">
+
+                                <div
+                                    class="storage-progress-bar"
+                                    style="width: 24%;">
+                                </div>
+
+                            </div>
+
+
+                            <div class="storage-category-list">
+
+                                <div class="storage-category-item">
+
+                                    <span>
+
+                                        <i class="fa-regular fa-file-lines"></i>
+
+                                        Documents
+
+                                    </span>
+
+                                    <strong>
+                                        1.6 GB
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="storage-category-item">
+
+                                    <span>
+
+                                        <i class="fa-solid fa-key"></i>
+
+                                        Credentials
+
+                                    </span>
+
+                                    <strong>
+                                        0.6 GB
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="storage-category-item">
+
+                                    <span>
+
+                                        <i class="fa-solid fa-box-archive"></i>
+
+                                        Other Files
+
+                                    </span>
+
+                                    <strong>
+                                        0.2 GB
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         DANGER ZONE
+                    ====================================== -->
+
+                    <div class="settings-card danger-card">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-header-icon red-settings-icon">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2>
+                                    Danger Zone
+                                </h2>
+
+                                <p>
+                                    These actions may permanently affect your account.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="danger-action">
+
+                            <div>
+
+                                <h3>
+                                    Delete Account
+                                </h3>
+
+                                <p>
+                                    Permanently delete your account and all stored data.
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="delete-account-button"
+                                id="deleteAccountButton">
+
+                                <i class="fa-regular fa-trash-can"></i>
+
+                                Delete Account
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     SAVE BUTTON
+                ====================================== -->
+
+                <div class="settings-save-section">
+
+                    <button
+                        type="button"
+                        class="save-settings-button"
+                        id="saveSettingsButton">
+
+                        <i class="fa-regular fa-floppy-disk"></i>
+
+                        Save Settings
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../js/dashboard.js"></script>
+
+    <script src="../js/settings.js"></script>
+
+</body>
+
+</html>

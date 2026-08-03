@@ -1,6 +1,6 @@
-// ==============================
+// =================================
 // GET ELEMENTS
-// ==============================
+// =================================
 
 var uploadModal = document.getElementById("uploadModal");
 var openUploadModal = document.getElementById("openUploadModal");
@@ -18,75 +18,84 @@ var emptyDocumentMessage =
     document.getElementById("emptyDocumentMessage");
 
 
-// ==============================
-// OPEN UPLOAD MODAL
-// ==============================
+// =================================
+// OPEN MODAL
+// =================================
 
 if (openUploadModal) {
-
     openUploadModal.addEventListener("click", function () {
-
         uploadModal.classList.add("show-modal");
-
+        document.body.style.overflow = "hidden";
     });
-
 }
 
 
-// ==============================
-// CLOSE UPLOAD MODAL
-// ==============================
+// =================================
+// CLOSE MODAL
+// =================================
 
 function closeDocumentModal() {
-
     uploadModal.classList.remove("show-modal");
-
+    document.body.style.overflow = "auto";
 }
 
 if (closeUploadModal) {
-
-    closeUploadModal.addEventListener(
-        "click",
-        closeDocumentModal
-    );
-
+    closeUploadModal.addEventListener("click", closeDocumentModal);
 }
 
 if (cancelUploadButton) {
-
-    cancelUploadButton.addEventListener(
-        "click",
-        closeDocumentModal
-    );
-
+    cancelUploadButton.addEventListener("click", closeDocumentModal);
 }
 
 
 // Close modal when clicking outside
 
 window.addEventListener("click", function (event) {
-
     if (event.target === uploadModal) {
-
         closeDocumentModal();
-
     }
-
 });
 
 
-// ==============================
+// Close modal using Escape key
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeDocumentModal();
+    }
+});
+
+
+// =================================
+// SHOW SELECTED FILE NAME
+// =================================
+
+var documentFile = document.getElementById("documentFile");
+var fileUploadText = document.querySelector(".file-upload-box p");
+
+if (documentFile && fileUploadText) {
+    documentFile.addEventListener("change", function () {
+
+        if (documentFile.files.length > 0) {
+            fileUploadText.innerText =
+                "Selected: " + documentFile.files[0].name;
+        } else {
+            fileUploadText.innerText =
+                "Click here to select a file from your computer";
+        }
+
+    });
+}
+
+
+// =================================
 // UPLOAD DOCUMENT
-// ==============================
+// =================================
 
 if (uploadForm) {
-
     uploadForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
-
-        var documentFile =
-            document.getElementById("documentFile");
 
         var documentName =
             document.getElementById("documentName").value.trim();
@@ -95,27 +104,18 @@ if (uploadForm) {
             document.getElementById("documentFolder").value;
 
         if (documentFile.files.length === 0) {
-
             alert("Please choose a document.");
-
             return;
-
         }
 
         if (documentName === "") {
-
             alert("Please enter document name.");
-
             return;
-
         }
 
         if (documentFolder === "") {
-
             alert("Please select a folder.");
-
             return;
-
         }
 
         var selectedFile = documentFile.files[0];
@@ -128,17 +128,17 @@ if (uploadForm) {
         var fileSize =
             convertFileSize(selectedFile.size);
 
-        var fileType = getFileType(fileExtension);
+        var fileType =
+            getFileType(fileExtension);
 
-        var iconClass = getDocumentIcon(fileType);
+        var iconClass =
+            getDocumentIcon(fileType);
 
-        var iconColourClass =
+        var colourClass =
             getDocumentColour(fileType);
 
         var folderValue =
-            documentFolder
-                .toLowerCase()
-                .replaceAll(" ", "");
+            getFolderFilterValue(documentFolder);
 
         var newRow = document.createElement("tr");
 
@@ -160,12 +160,10 @@ if (uploadForm) {
         );
 
         newRow.innerHTML = `
-
             <td>
-
                 <div class="document-name">
 
-                    <div class="document-icon ${iconColourClass}">
+                    <div class="document-icon ${colourClass}">
                         <i class="${iconClass}"></i>
                     </div>
 
@@ -175,15 +173,12 @@ if (uploadForm) {
                     </div>
 
                 </div>
-
             </td>
 
             <td>
-
                 <span class="folder-badge">
                     ${documentFolder}
                 </span>
-
             </td>
 
             <td>${fileSize}</td>
@@ -191,10 +186,10 @@ if (uploadForm) {
             <td>${getCurrentDate()}</td>
 
             <td>
-
                 <div class="document-actions">
 
                     <button
+                        type="button"
                         class="action-button view-button"
                         title="View">
 
@@ -203,6 +198,7 @@ if (uploadForm) {
                     </button>
 
                     <button
+                        type="button"
                         class="action-button download-button"
                         title="Download">
 
@@ -211,6 +207,7 @@ if (uploadForm) {
                     </button>
 
                     <button
+                        type="button"
                         class="action-button rename-button"
                         title="Rename">
 
@@ -219,6 +216,7 @@ if (uploadForm) {
                     </button>
 
                     <button
+                        type="button"
                         class="action-button delete-button"
                         title="Delete">
 
@@ -227,9 +225,7 @@ if (uploadForm) {
                     </button>
 
                 </div>
-
             </td>
-
         `;
 
         documentTableBody.prepend(newRow);
@@ -238,59 +234,52 @@ if (uploadForm) {
 
         uploadForm.reset();
 
+        fileUploadText.innerText =
+            "Click here to select a file from your computer";
+
         closeDocumentModal();
 
         alert("Document uploaded successfully!");
 
     });
-
 }
 
 
-// ==============================
+// =================================
 // CONVERT FILE SIZE
-// ==============================
+// =================================
 
 function convertFileSize(bytes) {
 
     if (bytes < 1024) {
-
         return bytes + " Bytes";
-
     }
 
     if (bytes < 1024 * 1024) {
-
         return (bytes / 1024).toFixed(1) + " KB";
-
     }
 
     return (
         bytes / (1024 * 1024)
     ).toFixed(1) + " MB";
-
 }
 
 
-// ==============================
+// =================================
 // GET FILE TYPE
-// ==============================
+// =================================
 
 function getFileType(extension) {
 
     if (extension === "pdf") {
-
         return "pdf";
-
     }
 
     if (
         extension === "doc" ||
         extension === "docx"
     ) {
-
         return "doc";
-
     }
 
     if (
@@ -298,106 +287,108 @@ function getFileType(extension) {
         extension === "jpeg" ||
         extension === "png"
     ) {
-
         return "image";
-
     }
 
     return "other";
-
 }
 
 
-// ==============================
+// =================================
 // GET ICON
-// ==============================
+// =================================
 
 function getDocumentIcon(fileType) {
 
     if (fileType === "pdf") {
-
         return "fa-regular fa-file-pdf";
-
     }
 
     if (fileType === "doc") {
-
         return "fa-regular fa-file-word";
-
     }
 
     if (fileType === "image") {
-
         return "fa-regular fa-file-image";
-
     }
 
     return "fa-regular fa-file-lines";
-
 }
 
 
-// ==============================
-// GET ICON COLOUR
-// ==============================
+// =================================
+// GET COLOUR
+// =================================
 
 function getDocumentColour(fileType) {
 
     if (fileType === "pdf") {
-
         return "pdf-document";
-
     }
 
     if (fileType === "doc") {
-
         return "word-document";
-
     }
 
     if (fileType === "image") {
-
         return "image-document";
-
     }
 
     return "word-document";
-
 }
 
 
-// ==============================
-// GET DOCUMENT LABEL
-// ==============================
+// =================================
+// GET LABEL
+// =================================
 
 function getDocumentLabel(fileType) {
 
     if (fileType === "pdf") {
-
         return "PDF Document";
-
     }
 
     if (fileType === "doc") {
-
         return "Word Document";
-
     }
 
     if (fileType === "image") {
-
         return "Image File";
-
     }
 
     return "Other File";
-
 }
 
 
-// ==============================
-// GET CURRENT DATE
-// ==============================
+// =================================
+// GET FOLDER FILTER VALUE
+// =================================
+
+function getFolderFilterValue(folderName) {
+
+    if (folderName === "Personal Documents") {
+        return "personal";
+    }
+
+    if (folderName === "Education") {
+        return "education";
+    }
+
+    if (folderName === "Financial Records") {
+        return "financial";
+    }
+
+    if (folderName === "Identity Documents") {
+        return "identity";
+    }
+
+    return "all";
+}
+
+
+// =================================
+// CURRENT DATE
+// =================================
 
 function getCurrentDate() {
 
@@ -405,7 +396,7 @@ function getCurrentDate() {
 
     var day = today.getDate();
 
-    var monthNames = [
+    var months = [
         "Jan",
         "Feb",
         "Mar",
@@ -420,18 +411,16 @@ function getCurrentDate() {
         "Dec"
     ];
 
-    var month = monthNames[today.getMonth()];
-
+    var month = months[today.getMonth()];
     var year = today.getFullYear();
 
     return day + " " + month + " " + year;
-
 }
 
 
-// ==============================
+// =================================
 // UPDATE DOCUMENT COUNT
-// ==============================
+// =================================
 
 function updateDocumentCount() {
 
@@ -442,18 +431,15 @@ function updateDocumentCount() {
         document.querySelectorAll(".document-row");
 
     if (totalDocuments) {
-
         totalDocuments.innerText =
             documentRows.length;
-
     }
-
 }
 
 
-// ==============================
+// =================================
 // SEARCH AND FILTER
-// ==============================
+// =================================
 
 function filterDocuments() {
 
@@ -463,18 +449,18 @@ function filterDocuments() {
     var selectedFolder =
         folderFilter.value;
 
-    var selectedFileType =
+    var selectedType =
         fileTypeFilter.value;
 
     var documentRows =
         document.querySelectorAll(".document-row");
 
-    var visibleDocuments = 0;
+    var visibleCount = 0;
 
     documentRows.forEach(function (row) {
 
         var documentName =
-            row.getAttribute("data-name").toLowerCase();
+            row.getAttribute("data-name");
 
         var documentFolder =
             row.getAttribute("data-folder");
@@ -489,72 +475,56 @@ function filterDocuments() {
             selectedFolder === "all" ||
             documentFolder === selectedFolder;
 
-        var matchesFileType =
-            selectedFileType === "all" ||
-            documentType === selectedFileType;
+        var matchesType =
+            selectedType === "all" ||
+            documentType === selectedType;
 
         if (
             matchesSearch &&
             matchesFolder &&
-            matchesFileType
+            matchesType
         ) {
-
             row.style.display = "table-row";
-
-            visibleDocuments++;
-
+            visibleCount++;
         } else {
-
             row.style.display = "none";
-
         }
 
     });
 
-    if (visibleDocuments === 0) {
-
+    if (visibleCount === 0) {
         emptyDocumentMessage.style.display = "block";
-
     } else {
-
         emptyDocumentMessage.style.display = "none";
-
     }
-
 }
 
 
 if (documentSearch) {
-
     documentSearch.addEventListener(
-        "keyup",
+        "input",
         filterDocuments
     );
-
 }
 
 if (folderFilter) {
-
     folderFilter.addEventListener(
         "change",
         filterDocuments
     );
-
 }
 
 if (fileTypeFilter) {
-
     fileTypeFilter.addEventListener(
         "change",
         filterDocuments
     );
-
 }
 
 
-// ==============================
-// DOCUMENT ACTION BUTTONS
-// ==============================
+// =================================
+// DOCUMENT ACTIONS
+// =================================
 
 document.addEventListener("click", function (event) {
 
@@ -562,9 +532,7 @@ document.addEventListener("click", function (event) {
         event.target.closest(".action-button");
 
     if (!actionButton) {
-
         return;
-
     }
 
     var documentRow =
@@ -576,46 +544,41 @@ document.addEventListener("click", function (event) {
         );
 
 
-    // View document
+    // View
 
     if (
         actionButton.classList.contains(
             "view-button"
         )
     ) {
-
         alert(
             "Previewing " +
             documentTitle.innerText
         );
-
     }
 
 
-    // Download document
+    // Download
 
     if (
         actionButton.classList.contains(
             "download-button"
         )
     ) {
-
         alert(
             documentTitle.innerText +
             " download started."
         );
-
     }
 
 
-    // Rename document
+    // Rename
 
     if (
         actionButton.classList.contains(
             "rename-button"
         )
     ) {
-
         var currentName =
             documentTitle.innerText;
 
@@ -629,7 +592,6 @@ document.addEventListener("click", function (event) {
             newName !== null &&
             newName.trim() !== ""
         ) {
-
             documentTitle.innerText =
                 newName.trim();
 
@@ -639,20 +601,17 @@ document.addEventListener("click", function (event) {
             );
 
             alert("Document renamed successfully!");
-
         }
-
     }
 
 
-    // Delete document
+    // Delete
 
     if (
         actionButton.classList.contains(
             "delete-button"
         )
     ) {
-
         var confirmDelete =
             confirm(
                 "Are you sure you want to delete " +
@@ -661,7 +620,6 @@ document.addEventListener("click", function (event) {
             );
 
         if (confirmDelete) {
-
             documentRow.remove();
 
             updateDocumentCount();
@@ -669,9 +627,7 @@ document.addEventListener("click", function (event) {
             filterDocuments();
 
             alert("Document deleted successfully!");
-
         }
-
     }
 
 });

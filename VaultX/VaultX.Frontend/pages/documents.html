@@ -3,15 +3,32 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>VaultX | Document Management</title>
 
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/document.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css">
+
+    <!-- Dashboard Common CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css">
+
+    <!-- Document Page CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/document.css">
+
+    <!-- Responsive CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/responsive.css">
 
     <!-- Google Font -->
     <link
@@ -28,88 +45,162 @@
 
     <div class="dashboard-layout">
 
-        <!-- Sidebar -->
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
         <aside class="sidebar">
 
+            <!-- Logo -->
             <div class="sidebar-logo">
-                <div class="logo-icon">V</div>
-                <h2>Vault<span>X</span></h2>
+
+                <div class="logo-icon">
+                    V
+                </div>
+
+                <h2>
+                    Vault<span>X</span>
+                </h2>
+
             </div>
 
+            <!-- Navigation Menu -->
             <nav class="sidebar-menu">
 
-                <a href="dashboard.html" class="menu-link">
+                <a
+                    href="dashboard.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-house"></i>
+
                     <span>Dashboard</span>
+
                 </a>
 
-                <a href="folders.html" class="menu-link">
+                <a
+                    href="folders.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-folder"></i>
+
                     <span>Folders</span>
+
                 </a>
 
-                <a href="documents.html" class="menu-link active">
+                <a
+                    href="documents.html"
+                    class="menu-link active">
+
                     <i class="fa-regular fa-file-lines"></i>
+
                     <span>Documents</span>
+
                 </a>
 
-                <a href="credential-vault.html" class="menu-link">
+                <a
+                    href="credential-vault.html"
+                    class="menu-link">
+
                     <i class="fa-solid fa-lock"></i>
+
                     <span>Credentials</span>
+
                 </a>
 
-                <a href="profile.html" class="menu-link">
+                <a
+                    href="profile.html"
+                    class="menu-link">
+
                     <i class="fa-regular fa-user"></i>
+
                     <span>Profile</span>
+
                 </a>
 
-                <a href="#" class="menu-link">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </a>
+<a
+    href="settings.html"
+    class="menu-link">
+
+    <i class="fa-solid fa-gear"></i>
+
+    <span>Settings</span>
+
+</a>
 
             </nav>
 
-            <a href="login.html" class="logout-link">
+            <!-- Logout -->
+            <a
+                href="login.html"
+                class="logout-link">
+
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
                 <span>Logout</span>
+
             </a>
 
         </aside>
 
-        <!-- Main Content -->
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
         <main class="main-content">
 
-            <!-- Top Bar -->
+            <!-- Top Navigation Bar -->
             <header class="topbar">
 
-                <button class="menu-button" id="menuButton">
+                <!-- Mobile Menu Button -->
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton">
+
                     <i class="fa-solid fa-bars"></i>
+
                 </button>
 
+                <!-- Search Box -->
                 <div class="search-box">
+
                     <i class="fa-solid fa-magnifying-glass"></i>
 
                     <input
                         type="text"
                         id="documentSearch"
                         placeholder="Search documents...">
+
                 </div>
 
+                <!-- Right Side -->
                 <div class="topbar-right">
 
-                    <button class="notification-button">
+                    <!-- Notification -->
+                    <button
+                        type="button"
+                        class="notification-button">
+
                         <i class="fa-regular fa-bell"></i>
+
                         <span class="notification-dot"></span>
+
                     </button>
 
+                    <!-- User Details -->
                     <div class="user-info">
 
-                        <div class="user-avatar">JD</div>
+                        <div class="user-avatar">
+                            JD
+                        </div>
 
                         <div class="user-details">
+
                             <strong>John Doe</strong>
+
                             <span>User</span>
+
                         </div>
 
                     </div>
@@ -118,98 +209,183 @@
 
             </header>
 
-            <!-- Document Page -->
+
+            <!-- =================================
+                 DOCUMENT PAGE
+            ================================== -->
+
             <section class="document-page">
 
                 <!-- Page Header -->
                 <div class="document-page-header">
 
                     <div>
-                        <h1>Document Management</h1>
-                        <p>Upload, view, download, rename and delete your documents.</p>
+
+                        <h1>
+                            Document Management
+                        </h1>
+
+                        <p>
+                            Upload, view, download, rename and delete your documents.
+                        </p>
+
                     </div>
 
-                    <button class="primary-button" id="openUploadModal">
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="openUploadModal">
+
                         <i class="fa-solid fa-cloud-arrow-up"></i>
+
                         Upload Document
+
                     </button>
 
                 </div>
 
-                <!-- Summary Cards -->
+
+                <!-- =================================
+                     SUMMARY CARDS
+                ================================== -->
+
                 <div class="document-summary-grid">
 
+                    <!-- Total Documents -->
                     <div class="document-summary-card">
 
                         <div class="summary-icon purple-summary">
+
                             <i class="fa-regular fa-file-lines"></i>
+
                         </div>
 
                         <div>
+
                             <p>Total Documents</p>
-                            <h2 id="totalDocuments">6</h2>
+
+                            <h2 id="totalDocuments">
+                                6
+                            </h2>
+
                         </div>
 
                     </div>
 
+                    <!-- Monthly Uploads -->
                     <div class="document-summary-card">
 
                         <div class="summary-icon blue-summary">
+
                             <i class="fa-solid fa-cloud-arrow-up"></i>
+
                         </div>
 
                         <div>
+
                             <p>Uploaded This Month</p>
+
                             <h2>4</h2>
+
                         </div>
 
                     </div>
 
+                    <!-- Storage -->
                     <div class="document-summary-card">
 
                         <div class="summary-icon orange-summary">
+
                             <i class="fa-solid fa-database"></i>
+
                         </div>
 
                         <div>
+
                             <p>Storage Used</p>
+
                             <h2>1.6 GB</h2>
+
                         </div>
 
                     </div>
 
                 </div>
 
-                <!-- Toolbar -->
+
+                <!-- =================================
+                     DOCUMENT TOOLBAR
+                ================================== -->
+
                 <div class="document-toolbar">
 
                     <div>
+
                         <h3>My Documents</h3>
-                        <p>Your private document collection</p>
+
+                        <p>
+                            Your private document collection
+                        </p>
+
                     </div>
 
                     <div class="document-filter-group">
 
+                        <!-- Folder Filter -->
                         <select id="folderFilter">
-                            <option value="all">All Folders</option>
-                            <option value="personal">Personal Documents</option>
-                            <option value="education">Education</option>
-                            <option value="financial">Financial Records</option>
-                            <option value="identity">Identity Documents</option>
+
+                            <option value="all">
+                                All Folders
+                            </option>
+
+                            <option value="personal">
+                                Personal Documents
+                            </option>
+
+                            <option value="education">
+                                Education
+                            </option>
+
+                            <option value="financial">
+                                Financial Records
+                            </option>
+
+                            <option value="identity">
+                                Identity Documents
+                            </option>
+
                         </select>
 
+                        <!-- File Type Filter -->
                         <select id="fileTypeFilter">
-                            <option value="all">All File Types</option>
-                            <option value="pdf">PDF</option>
-                            <option value="doc">Document</option>
-                            <option value="image">Image</option>
+
+                            <option value="all">
+                                All File Types
+                            </option>
+
+                            <option value="pdf">
+                                PDF
+                            </option>
+
+                            <option value="doc">
+                                Document
+                            </option>
+
+                            <option value="image">
+                                Image
+                            </option>
+
                         </select>
 
                     </div>
 
                 </div>
 
-                <!-- Document Table -->
+
+                <!-- =================================
+                     DOCUMENT TABLE
+                ================================== -->
+
                 <div class="document-table-card">
 
                     <div class="document-table-wrapper">
@@ -217,21 +393,32 @@
                         <table class="document-table">
 
                             <thead>
+
                                 <tr>
+
                                     <th>Document</th>
+
                                     <th>Folder</th>
+
                                     <th>Size</th>
+
                                     <th>Uploaded Date</th>
+
                                     <th>Actions</th>
+
                                 </tr>
+
                             </thead>
 
                             <tbody id="documentTableBody">
 
-                                <!-- Document 1 -->
+                                <!-- =====================
+                                     DOCUMENT 1
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="Project Proposal"
+                                    data-name="project proposal"
                                     data-type="pdf"
                                     data-folder="education">
 
@@ -240,12 +427,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon pdf-document">
+
                                                 <i class="fa-regular fa-file-pdf"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>Project Proposal.pdf</strong>
-                                                <span>PDF Document</span>
+
+                                                <strong>
+                                                    Project Proposal.pdf
+                                                </strong>
+
+                                                <span>
+                                                    PDF Document
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -253,41 +449,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Education
                                         </span>
+
                                     </td>
 
-                                    <td>2.4 MB</td>
+                                    <td>
+                                        2.4 MB
+                                    </td>
 
-                                    <td>02 Aug 2026</td>
+                                    <td>
+                                        02 Aug 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
                                             <button
+                                                type="button"
                                                 class="action-button view-button"
                                                 title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
                                             <button
+                                                type="button"
                                                 class="action-button download-button"
                                                 title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
                                             <button
+                                                type="button"
                                                 class="action-button rename-button"
                                                 title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
                                             <button
+                                                type="button"
                                                 class="action-button delete-button"
                                                 title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -296,10 +510,14 @@
 
                                 </tr>
 
-                                <!-- Document 2 -->
+
+                                <!-- =====================
+                                     DOCUMENT 2
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="Resume John"
+                                    data-name="resume john"
                                     data-type="doc"
                                     data-folder="personal">
 
@@ -308,12 +526,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon word-document">
+
                                                 <i class="fa-regular fa-file-word"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>Resume_John.docx</strong>
-                                                <span>Word Document</span>
+
+                                                <strong>
+                                                    Resume_John.docx
+                                                </strong>
+
+                                                <span>
+                                                    Word Document
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -321,33 +548,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Personal Documents
                                         </span>
+
                                     </td>
 
-                                    <td>1.2 MB</td>
+                                    <td>
+                                        1.2 MB
+                                    </td>
 
-                                    <td>01 Aug 2026</td>
+                                    <td>
+                                        01 Aug 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
-                                            <button class="action-button view-button" title="View">
+                                            <button
+                                                type="button"
+                                                class="action-button view-button"
+                                                title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
-                                            <button class="action-button download-button" title="Download">
+                                            <button
+                                                type="button"
+                                                class="action-button download-button"
+                                                title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
-                                            <button class="action-button rename-button" title="Rename">
+                                            <button
+                                                type="button"
+                                                class="action-button rename-button"
+                                                title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
-                                            <button class="action-button delete-button" title="Delete">
+                                            <button
+                                                type="button"
+                                                class="action-button delete-button"
+                                                title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -356,10 +609,14 @@
 
                                 </tr>
 
-                                <!-- Document 3 -->
+
+                                <!-- =====================
+                                     DOCUMENT 3
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="ID Proof"
+                                    data-name="id proof"
                                     data-type="image"
                                     data-folder="identity">
 
@@ -368,12 +625,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon image-document">
+
                                                 <i class="fa-regular fa-file-image"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>ID Proof.png</strong>
-                                                <span>Image File</span>
+
+                                                <strong>
+                                                    ID Proof.png
+                                                </strong>
+
+                                                <span>
+                                                    Image File
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -381,33 +647,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Identity Documents
                                         </span>
+
                                     </td>
 
-                                    <td>3.8 MB</td>
+                                    <td>
+                                        3.8 MB
+                                    </td>
 
-                                    <td>30 Jul 2026</td>
+                                    <td>
+                                        30 Jul 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
-                                            <button class="action-button view-button" title="View">
+                                            <button
+                                                type="button"
+                                                class="action-button view-button"
+                                                title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
-                                            <button class="action-button download-button" title="Download">
+                                            <button
+                                                type="button"
+                                                class="action-button download-button"
+                                                title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
-                                            <button class="action-button rename-button" title="Rename">
+                                            <button
+                                                type="button"
+                                                class="action-button rename-button"
+                                                title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
-                                            <button class="action-button delete-button" title="Delete">
+                                            <button
+                                                type="button"
+                                                class="action-button delete-button"
+                                                title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -416,10 +708,14 @@
 
                                 </tr>
 
-                                <!-- Document 4 -->
+
+                                <!-- =====================
+                                     DOCUMENT 4
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="Bank Statement"
+                                    data-name="bank statement"
                                     data-type="pdf"
                                     data-folder="financial">
 
@@ -428,12 +724,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon pdf-document">
+
                                                 <i class="fa-regular fa-file-pdf"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>Bank Statement.pdf</strong>
-                                                <span>PDF Document</span>
+
+                                                <strong>
+                                                    Bank Statement.pdf
+                                                </strong>
+
+                                                <span>
+                                                    PDF Document
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -441,33 +746,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Financial Records
                                         </span>
+
                                     </td>
 
-                                    <td>4.6 MB</td>
+                                    <td>
+                                        4.6 MB
+                                    </td>
 
-                                    <td>28 Jul 2026</td>
+                                    <td>
+                                        28 Jul 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
-                                            <button class="action-button view-button" title="View">
+                                            <button
+                                                type="button"
+                                                class="action-button view-button"
+                                                title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
-                                            <button class="action-button download-button" title="Download">
+                                            <button
+                                                type="button"
+                                                class="action-button download-button"
+                                                title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
-                                            <button class="action-button rename-button" title="Rename">
+                                            <button
+                                                type="button"
+                                                class="action-button rename-button"
+                                                title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
-                                            <button class="action-button delete-button" title="Delete">
+                                            <button
+                                                type="button"
+                                                class="action-button delete-button"
+                                                title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -476,10 +807,14 @@
 
                                 </tr>
 
-                                <!-- Document 5 -->
+
+                                <!-- =====================
+                                     DOCUMENT 5
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="Certificate"
+                                    data-name="certificate"
                                     data-type="image"
                                     data-folder="education">
 
@@ -488,12 +823,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon image-document">
+
                                                 <i class="fa-regular fa-file-image"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>Certificate.jpg</strong>
-                                                <span>Image File</span>
+
+                                                <strong>
+                                                    Certificate.jpg
+                                                </strong>
+
+                                                <span>
+                                                    Image File
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -501,33 +845,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Education
                                         </span>
+
                                     </td>
 
-                                    <td>2.9 MB</td>
+                                    <td>
+                                        2.9 MB
+                                    </td>
 
-                                    <td>25 Jul 2026</td>
+                                    <td>
+                                        25 Jul 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
-                                            <button class="action-button view-button" title="View">
+                                            <button
+                                                type="button"
+                                                class="action-button view-button"
+                                                title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
-                                            <button class="action-button download-button" title="Download">
+                                            <button
+                                                type="button"
+                                                class="action-button download-button"
+                                                title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
-                                            <button class="action-button rename-button" title="Rename">
+                                            <button
+                                                type="button"
+                                                class="action-button rename-button"
+                                                title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
-                                            <button class="action-button delete-button" title="Delete">
+                                            <button
+                                                type="button"
+                                                class="action-button delete-button"
+                                                title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -536,10 +906,14 @@
 
                                 </tr>
 
-                                <!-- Document 6 -->
+
+                                <!-- =====================
+                                     DOCUMENT 6
+                                ====================== -->
+
                                 <tr
                                     class="document-row"
-                                    data-name="Passport Copy"
+                                    data-name="passport copy"
                                     data-type="pdf"
                                     data-folder="identity">
 
@@ -548,12 +922,21 @@
                                         <div class="document-name">
 
                                             <div class="document-icon pdf-document">
+
                                                 <i class="fa-regular fa-file-pdf"></i>
+
                                             </div>
 
                                             <div>
-                                                <strong>Passport Copy.pdf</strong>
-                                                <span>PDF Document</span>
+
+                                                <strong>
+                                                    Passport Copy.pdf
+                                                </strong>
+
+                                                <span>
+                                                    PDF Document
+                                                </span>
+
                                             </div>
 
                                         </div>
@@ -561,33 +944,59 @@
                                     </td>
 
                                     <td>
+
                                         <span class="folder-badge">
                                             Identity Documents
                                         </span>
+
                                     </td>
 
-                                    <td>5.1 MB</td>
+                                    <td>
+                                        5.1 MB
+                                    </td>
 
-                                    <td>20 Jul 2026</td>
+                                    <td>
+                                        20 Jul 2026
+                                    </td>
 
                                     <td>
 
                                         <div class="document-actions">
 
-                                            <button class="action-button view-button" title="View">
+                                            <button
+                                                type="button"
+                                                class="action-button view-button"
+                                                title="View">
+
                                                 <i class="fa-regular fa-eye"></i>
+
                                             </button>
 
-                                            <button class="action-button download-button" title="Download">
+                                            <button
+                                                type="button"
+                                                class="action-button download-button"
+                                                title="Download">
+
                                                 <i class="fa-solid fa-download"></i>
+
                                             </button>
 
-                                            <button class="action-button rename-button" title="Rename">
+                                            <button
+                                                type="button"
+                                                class="action-button rename-button"
+                                                title="Rename">
+
                                                 <i class="fa-regular fa-pen-to-square"></i>
+
                                             </button>
 
-                                            <button class="action-button delete-button" title="Delete">
+                                            <button
+                                                type="button"
+                                                class="action-button delete-button"
+                                                title="Delete">
+
                                                 <i class="fa-regular fa-trash-can"></i>
+
                                             </button>
 
                                         </div>
@@ -602,14 +1011,21 @@
 
                     </div>
 
-                    <!-- Empty Message -->
-                    <div class="empty-document-message" id="emptyDocumentMessage">
+
+                    <!-- Empty Result Message -->
+                    <div
+                        class="empty-document-message"
+                        id="emptyDocumentMessage">
 
                         <i class="fa-regular fa-file-circle-xmark"></i>
 
-                        <h3>No documents found</h3>
+                        <h3>
+                            No documents found
+                        </h3>
 
-                        <p>Try another search or filter option.</p>
+                        <p>
+                            Try another search or filter option.
+                        </p>
 
                     </div>
 
@@ -621,42 +1037,73 @@
 
     </div>
 
-    <!-- Upload Document Modal -->
-    <div class="modal-overlay" id="uploadModal">
+
+    <!-- =================================
+         UPLOAD DOCUMENT MODAL
+         Main layout வெளியே இருக்கு
+    ================================== -->
+
+    <div
+        class="modal-overlay"
+        id="uploadModal">
 
         <div class="upload-modal">
 
+            <!-- Modal Header -->
             <div class="modal-header">
 
                 <div>
-                    <h2>Upload Document</h2>
-                    <p>Add a document to your private vault.</p>
+
+                    <h2>
+                        Upload Document
+                    </h2>
+
+                    <p>
+                        Add a document to your private vault.
+                    </p>
+
                 </div>
 
-                <button id="closeUploadModal">
+                <button
+                    type="button"
+                    id="closeUploadModal">
+
                     <i class="fa-solid fa-xmark"></i>
+
                 </button>
 
             </div>
 
+
+            <!-- Upload Form -->
             <form id="uploadForm">
 
-                <label for="documentFile">Choose File</label>
+                <!-- File -->
+                <label for="documentFile">
+                    Choose File
+                </label>
 
                 <div class="file-upload-box">
 
                     <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                    <p>Select a file from your computer</p>
+                    <p>
+                        Click here to select a file from your computer
+                    </p>
 
                     <input
                         type="file"
                         id="documentFile"
+                        accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                         required>
 
                 </div>
 
-                <label for="documentName">Document Name</label>
+
+                <!-- Document Name -->
+                <label for="documentName">
+                    Document Name
+                </label>
 
                 <div class="modal-input-box">
 
@@ -670,29 +1117,57 @@
 
                 </div>
 
-                <label for="documentFolder">Select Folder</label>
 
-                <select id="documentFolder" required>
-                    <option value="">Choose a folder</option>
-                    <option value="Personal Documents">Personal Documents</option>
-                    <option value="Education">Education</option>
-                    <option value="Financial Records">Financial Records</option>
-                    <option value="Identity Documents">Identity Documents</option>
+                <!-- Folder -->
+                <label for="documentFolder">
+                    Select Folder
+                </label>
+
+                <select
+                    id="documentFolder"
+                    required>
+
+                    <option value="">
+                        Choose a folder
+                    </option>
+
+                    <option value="Personal Documents">
+                        Personal Documents
+                    </option>
+
+                    <option value="Education">
+                        Education
+                    </option>
+
+                    <option value="Financial Records">
+                        Financial Records
+                    </option>
+
+                    <option value="Identity Documents">
+                        Identity Documents
+                    </option>
+
                 </select>
 
+
+                <!-- Buttons -->
                 <div class="modal-buttons">
 
                     <button
                         type="button"
                         class="cancel-button"
                         id="cancelUploadButton">
+
                         Cancel
+
                     </button>
 
                     <button
                         type="submit"
                         class="upload-document-button">
+
                         Upload Document
+
                     </button>
 
                 </div>
@@ -703,8 +1178,11 @@
 
     </div>
 
-    <!-- JavaScript -->
+
+    <!-- JavaScript Files -->
+
     <script src="../js/dashboard.js"></script>
+
     <script src="../js/documents.js"></script>
 
 </body>

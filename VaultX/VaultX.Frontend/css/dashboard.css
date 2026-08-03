@@ -86,9 +86,15 @@ a {
 /* Sidebar menu */
 
 .sidebar-menu {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* Move Profile and Settings near Logout */
+.sidebar-menu .menu-link:nth-last-child(2) {
+    margin-top: auto;
 }
 
 .menu-link {
@@ -121,7 +127,7 @@ a {
 }
 
 .logout-link {
-    margin-top: auto;
+    margin-top: 8px;
     min-height: 48px;
     padding: 12px 15px;
     border-radius: 11px;
@@ -287,44 +293,57 @@ a {
 /* Welcome section */
 
 .welcome-section {
-    margin-bottom: 26px;
+    margin-bottom: 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
 }
 
 .welcome-section h1 {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     color: #28233c;
-    font-size: 26px;
+    font-size: 32px;
+    font-weight: 700;
 }
 
 .welcome-section p {
     color: #8d879b;
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .primary-button {
-    min-height: 44px;
-    padding: 0 19px;
+    height: 52px;
+    min-width: 220px;
+    padding: 0 28px;
     border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #6948e6, #8d69f4);
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #6948e6, #8d69f4);
     color: #ffffff;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 7px 18px rgba(104, 72, 230, 0.22);
+    box-shadow: 0 12px 25px rgba(104, 72, 230, 0.25);
     transition: 0.3s;
 }
 
 .primary-button i {
-    margin-right: 7px;
+    margin-right: 0;
+    font-size: 16px;
 }
 
 .primary-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(104, 72, 230, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(104, 72, 230, 0.32);
+}
+
+.dashboard-main-action {
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
 

@@ -1,248 +1,790 @@
-// ==============================
-// Get Elements
-// ==============================
+// ===============================================
+// VaultX - Folder Management
+// folders.js
+// ===============================================
 
-var folderModal = document.getElementById("folderModal");
-var openFolderModal = document.getElementById("openFolderModal");
-var closeFolderModal = document.getElementById("closeFolderModal");
-var cancelFolderButton = document.getElementById("cancelFolderButton");
+document.addEventListener("DOMContentLoaded", function () {
 
-var folderForm = document.getElementById("folderForm");
-var folderGrid = document.getElementById("folderGrid");
+    // ===============================================
+    // HTML Elements
+    // ===============================================
 
-var folderSearch = document.getElementById("folderSearch");
-var emptyFolderMessage = document.getElementById("emptyFolderMessage");
+    const openFolderModalButton =
+        document.getElementById("openFolderModal");
 
+    const folderModal =
+        document.getElementById("folderModal");
 
-// ==============================
-// Open Modal
-// ==============================
+    const folderModalBox =
+        document.querySelector(".folder-modal");
 
-if (openFolderModal) {
+    const closeFolderModalButton =
+        document.getElementById("closeFolderModal");
 
-    openFolderModal.onclick = function () {
+    const cancelFolderButton =
+        document.getElementById("cancelFolderButton");
 
-        folderModal.classList.add("show-modal");
+    const folderForm =
+        document.getElementById("folderForm");
 
-    };
+    const folderNameInput =
+        document.getElementById("folderName");
 
-}
+    const folderDescriptionInput =
+        document.getElementById("folderDescription");
 
+    const folderGrid =
+        document.getElementById("folderGrid");
 
-// ==============================
-// Close Modal
-// ==============================
+    const totalFolders =
+        document.getElementById("totalFolders");
 
-function closeModal() {
+    const folderSearch =
+        document.getElementById("folderSearch");
 
-    folderModal.classList.remove("show-modal");
+    const folderSort =
+        document.getElementById("folderSort");
 
-}
-
-if (closeFolderModal) {
-
-    closeFolderModal.onclick = closeModal;
-
-}
-
-if (cancelFolderButton) {
-
-    cancelFolderButton.onclick = closeModal;
-
-}
+    const emptyFolderMessage =
+        document.getElementById("emptyFolderMessage");
 
 
-// Close when clicking outside
+    // ===============================================
+    // Local Storage Key
+    // ===============================================
 
-window.onclick = function (event) {
+    const STORAGE_KEY = "vaultxCreatedFolders";
 
-    if (event.target == folderModal) {
 
-        closeModal();
+    // ===============================================
+    // Open Folder Modal
+    // ===============================================
 
+    if (openFolderModalButton && folderModal) {
+
+        openFolderModalButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                folderModal.classList.add("active");
+
+                document.body.style.overflow = "hidden";
+
+                setTimeout(function () {
+
+                    if (folderNameInput) {
+                        folderNameInput.focus();
+                    }
+
+                }, 100);
+            }
+        );
     }
 
-};
 
+    // ===============================================
+    // Close Folder Modal
+    // ===============================================
 
-// ==============================
-// Create Folder
-// ==============================
+    function closeFolderModal() {
 
-if (folderForm) {
-
-    folderForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        var folderName =
-            document.getElementById("folderName").value;
-
-        var folderDescription =
-            document.getElementById("folderDescription").value;
-
-        if (folderName == "") {
-
-            alert("Please enter folder name.");
-
+        if (!folderModal) {
             return;
-
         }
 
-        // Create Card
+        folderModal.classList.remove("active");
 
-        var folderCard = document.createElement("div");
+        document.body.style.overflow = "";
+
+        if (folderForm) {
+            folderForm.reset();
+        }
+    }
+
+
+    // ===============================================
+    // Prevent Modal Box From Closing
+    // ===============================================
+
+    if (folderModalBox) {
+
+        folderModalBox.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Close Button
+    // ===============================================
+
+    if (closeFolderModalButton) {
+
+        closeFolderModalButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                closeFolderModal();
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Cancel Button
+    // ===============================================
+
+    if (cancelFolderButton) {
+
+        cancelFolderButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                closeFolderModal();
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Close When Clicking Overlay
+    // ===============================================
+
+    if (folderModal) {
+
+        folderModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (event.target === folderModal) {
+                    closeFolderModal();
+                }
+
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Close With Escape Key
+    // ===============================================
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                folderModal &&
+                folderModal.classList.contains("active")
+            ) {
+                closeFolderModal();
+            }
+
+        }
+    );
+
+
+    // ===============================================
+    // Get Saved Folders
+    // ===============================================
+
+    function getSavedFolders() {
+
+        const savedData =
+            localStorage.getItem(STORAGE_KEY);
+
+        if (!savedData) {
+            return [];
+        }
+
+        try {
+
+            const folders = JSON.parse(savedData);
+
+            if (Array.isArray(folders)) {
+                return folders;
+            }
+
+            return [];
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load folders:",
+                error
+            );
+
+            return [];
+        }
+    }
+
+
+    // ===============================================
+    // Save Folders
+    // ===============================================
+
+    function saveFolders(folders) {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(folders)
+        );
+    }
+
+
+    // ===============================================
+    // Protect HTML
+    // ===============================================
+
+    function escapeHtml(value) {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent = value;
+
+        return div.innerHTML;
+    }
+
+
+    // ===============================================
+    // Update Folder Count
+    // ===============================================
+
+    function updateFolderCount() {
+
+        if (!folderGrid || !totalFolders) {
+            return;
+        }
+
+        const allFolderCards =
+            folderGrid.querySelectorAll(".folder-card");
+
+        totalFolders.textContent =
+            allFolderCards.length;
+    }
+
+
+    // ===============================================
+    // Create Folder Card
+    // ===============================================
+
+    function createFolderCard(
+        folder,
+        addToBeginning = true
+    ) {
+
+        if (!folderGrid) {
+            return;
+        }
+
+        const folderCard =
+            document.createElement("div");
 
         folderCard.className = "folder-card";
 
-        folderCard.setAttribute(
-            "data-name",
-            folderName.toLowerCase()
-        );
+        folderCard.dataset.id = folder.id;
+
+        folderCard.dataset.name =
+            folder.name.toLowerCase();
+
+        folderCard.dataset.created =
+            folder.createdAt || Date.now();
+
+        folderCard.dataset.files = "0";
+
 
         folderCard.innerHTML = `
 
-        <div class="folder-card-top">
+            <div class="folder-card-top">
 
-            <div class="folder-icon-box purple-folder">
+                <div class="folder-icon-box purple-folder">
 
-                <i class="fa-solid fa-folder"></i>
+                    <i class="fa-solid fa-folder"></i>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="folder-menu-button"
+                    title="Folder options">
+
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+
+                </button>
 
             </div>
 
-            <button class="folder-menu-button">
+            <h3>
+                ${escapeHtml(folder.name)}
+            </h3>
 
-                <i class="fa-solid fa-ellipsis-vertical"></i>
+            <p>
+                0 files
+            </p>
 
-            </button>
+            <div class="folder-footer">
 
-        </div>
+                <span>
+                    Created today
+                </span>
 
-        <h3>${folderName}</h3>
+                <button
+                    type="button"
+                    class="open-folder-button">
 
-        <p>0 files</p>
+                    Open
 
-        <div class="folder-footer">
+                </button>
 
-            <span>Just now</span>
-
-            <button class="open-folder-button">
-
-                Open
-
-            </button>
-
-        </div>
-
+            </div>
         `;
 
-        folderGrid.prepend(folderCard);
 
-        // Update Total
+        if (addToBeginning) {
 
-        var totalFolders =
-            document.getElementById("totalFolders");
+            folderGrid.prepend(folderCard);
 
-        totalFolders.innerText =
-            folderGrid.children.length;
+        } else {
 
-        // Reset Form
-
-        folderForm.reset();
-
-        closeModal();
-
-        alert("Folder created successfully!");
-
-    });
-
-}
-
-
-// ==============================
-// Search Folder
-// ==============================
-
-if (folderSearch) {
-
-    folderSearch.addEventListener("keyup", function () {
-
-        var value =
-            folderSearch.value.toLowerCase();
-
-        var cards =
-            document.querySelectorAll(".folder-card");
-
-        var visible = 0;
-
-        cards.forEach(function (card) {
-
-            var folderName =
-                card.getAttribute("data-name").toLowerCase();
-
-            if (folderName.includes(value)) {
-
-                card.style.display = "block";
-
-                visible++;
-
-            }
-
-            else {
-
-                card.style.display = "none";
-
-            }
-
-        });
-
-        if (visible == 0) {
-
-            emptyFolderMessage.style.display = "block";
-
+            folderGrid.appendChild(folderCard);
         }
 
-        else {
-
-            emptyFolderMessage.style.display = "none";
-
-        }
-
-    });
-
-}
-
-
-// ==============================
-// Open Folder
-// ==============================
-
-document.addEventListener("click", function (event) {
-
-    if (event.target.classList.contains("open-folder-button")) {
-
-        alert("Folder page will open here.");
-
+        updateFolderCount();
     }
 
-});
 
+    // ===============================================
+    // Load Saved Folders
+    // ===============================================
 
-// ==============================
-// Sort Dropdown (Dummy)
-// ==============================
+    function loadSavedFolders() {
 
-var folderSort =
-    document.getElementById("folderSort");
+        const savedFolders =
+            getSavedFolders();
 
-if (folderSort) {
+        savedFolders.forEach(
+            function (folder) {
 
-    folderSort.addEventListener("change", function () {
+                createFolderCard(
+                    folder,
+                    false
+                );
 
-        alert(
-            "Sorting feature will be connected later."
+            }
         );
 
-    });
+        updateFolderCount();
+    }
 
-}
+
+    loadSavedFolders();
+
+
+    // ===============================================
+    // Create New Folder
+    // ===============================================
+
+    if (folderForm) {
+
+        folderForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                const folderName =
+                    folderNameInput.value.trim();
+
+                const folderDescription =
+                    folderDescriptionInput
+                        ? folderDescriptionInput.value.trim()
+                        : "";
+
+
+                // Empty Folder Name
+                if (folderName === "") {
+
+                    alert("Please enter a folder name.");
+
+                    folderNameInput.focus();
+
+                    return;
+                }
+
+
+                const savedFolders =
+                    getSavedFolders();
+
+
+                // Check Duplicate Folder
+                const duplicateFolder =
+                    savedFolders.some(
+                        function (folder) {
+
+                            return (
+                                folder.name
+                                    .toLowerCase() ===
+                                folderName
+                                    .toLowerCase()
+                            );
+
+                        }
+                    );
+
+
+                if (duplicateFolder) {
+
+                    alert(
+                        "A folder with this name already exists."
+                    );
+
+                    folderNameInput.focus();
+
+                    return;
+                }
+
+
+                // New Folder Object
+                const newFolder = {
+
+                    id: Date.now().toString(),
+
+                    name: folderName,
+
+                    description:
+                        folderDescription,
+
+                    createdAt:
+                        Date.now()
+                };
+
+
+                // Save to Local Storage
+                savedFolders.unshift(
+                    newFolder
+                );
+
+                saveFolders(
+                    savedFolders
+                );
+
+
+                // Add Folder Card
+                createFolderCard(
+                    newFolder,
+                    true
+                );
+
+
+                // Close Modal
+                closeFolderModal();
+
+
+                // Apply Search
+                applyFolderSearch();
+
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Search Folders
+    // ===============================================
+
+    function applyFolderSearch() {
+
+        if (!folderGrid) {
+            return;
+        }
+
+        const searchValue =
+            folderSearch
+                ? folderSearch.value
+                    .trim()
+                    .toLowerCase()
+                : "";
+
+        const folderCards =
+            folderGrid.querySelectorAll(
+                ".folder-card"
+            );
+
+        let visibleFolders = 0;
+
+
+        folderCards.forEach(
+            function (folderCard) {
+
+                const folderName =
+                    folderCard.dataset.name || "";
+
+                const isVisible =
+                    folderName.includes(
+                        searchValue
+                    );
+
+
+                if (isVisible) {
+
+                    folderCard.style.display = "";
+
+                    visibleFolders++;
+
+                } else {
+
+                    folderCard.style.display =
+                        "none";
+                }
+
+            }
+        );
+
+
+        if (emptyFolderMessage) {
+
+            emptyFolderMessage.style.display =
+                visibleFolders === 0
+                    ? "block"
+                    : "none";
+        }
+    }
+
+
+    if (folderSearch) {
+
+        folderSearch.addEventListener(
+            "input",
+            applyFolderSearch
+        );
+    }
+
+
+    // ===============================================
+    // Sort Folders
+    // ===============================================
+
+    function sortFolders() {
+
+        if (!folderGrid || !folderSort) {
+            return;
+        }
+
+        const folderCards =
+            Array.from(
+                folderGrid.querySelectorAll(
+                    ".folder-card"
+                )
+            );
+
+        const sortValue =
+            folderSort.value;
+
+
+        folderCards.sort(
+            function (firstCard, secondCard) {
+
+                if (sortValue === "name") {
+
+                    return firstCard.dataset.name
+                        .localeCompare(
+                            secondCard.dataset.name
+                        );
+                }
+
+
+                if (sortValue === "newest") {
+
+                    return (
+                        Number(
+                            secondCard.dataset.created || 0
+                        ) -
+                        Number(
+                            firstCard.dataset.created || 0
+                        )
+                    );
+                }
+
+
+                if (sortValue === "files") {
+
+                    return (
+                        Number(
+                            secondCard.dataset.files || 0
+                        ) -
+                        Number(
+                            firstCard.dataset.files || 0
+                        )
+                    );
+                }
+
+
+                return 0;
+            }
+        );
+
+
+        folderCards.forEach(
+            function (folderCard) {
+
+                folderGrid.appendChild(
+                    folderCard
+                );
+
+            }
+        );
+    }
+
+
+    if (folderSort) {
+
+        folderSort.addEventListener(
+            "change",
+            sortFolders
+        );
+    }
+
+
+    // ===============================================
+    // Folder Card Buttons
+    // ===============================================
+
+    if (folderGrid) {
+
+        folderGrid.addEventListener(
+            "click",
+            function (event) {
+
+                const openButton =
+                    event.target.closest(
+                        ".open-folder-button"
+                    );
+
+                const menuButton =
+                    event.target.closest(
+                        ".folder-menu-button"
+                    );
+
+
+                if (openButton) {
+
+                    const folderCard =
+                        openButton.closest(
+                            ".folder-card"
+                        );
+
+                    const folderName =
+                        folderCard
+                            .querySelector("h3")
+                            .textContent
+                            .trim();
+
+                    alert(
+                        folderName +
+                        " folder opened."
+                    );
+                }
+
+
+                if (menuButton) {
+
+                    event.preventDefault();
+
+                    const folderCard =
+                        menuButton.closest(
+                            ".folder-card"
+                        );
+
+                    const folderId =
+                        folderCard.dataset.id;
+
+                    if (!folderId) {
+
+                        alert(
+                            "Default folders cannot be deleted."
+                        );
+
+                        return;
+                    }
+
+
+                    const confirmDelete =
+                        confirm(
+                            "Do you want to delete this folder?"
+                        );
+
+
+                    if (confirmDelete) {
+
+                        deleteFolder(
+                            folderId,
+                            folderCard
+                        );
+                    }
+                }
+
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Delete Folder
+    // ===============================================
+
+    function deleteFolder(
+        folderId,
+        folderCard
+    ) {
+
+        const savedFolders =
+            getSavedFolders();
+
+        const updatedFolders =
+            savedFolders.filter(
+                function (folder) {
+
+                    return folder.id !== folderId;
+
+                }
+            );
+
+
+        saveFolders(
+            updatedFolders
+        );
+
+        folderCard.remove();
+
+        updateFolderCount();
+
+        applyFolderSearch();
+    }
+
+
+    // ===============================================
+    // Initial Updates
+    // ===============================================
+
+    updateFolderCount();
+
+    applyFolderSearch();
+
+});
