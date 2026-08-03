@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const deleteAccountButton =
         document.getElementById("deleteAccountButton");
 
-
     const SETTINGS_KEY = "vaultxSettings";
 
 
@@ -44,6 +43,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
+    // Common Notification Function
+    // ===============================================
+
+    function addSettingsNotification(
+        title,
+        message,
+        type
+    ) {
+        if (
+            window.VaultXNotifications &&
+            typeof window.VaultXNotifications.add === "function"
+        ) {
+            window.VaultXNotifications.add(
+                title,
+                message,
+                type
+            );
+        }
+    }
+
+
+    // ===============================================
     // Get Saved Settings
     // ===============================================
 
@@ -53,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.getItem(SETTINGS_KEY);
 
         if (!savedSettings) {
-            return defaultSettings;
+            return { ...defaultSettings };
         }
 
         try {
@@ -73,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 error
             );
 
-            return defaultSettings;
+            return { ...defaultSettings };
         }
     }
 
@@ -97,23 +118,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function applyDarkMode(isEnabled) {
 
-        if (isEnabled) {
-
-            document.body.classList.add(
-                "dark-mode"
-            );
-
-        } else {
-
-            document.body.classList.remove(
-                "dark-mode"
-            );
-        }
+        document.body.classList.toggle(
+            "dark-mode",
+            isEnabled
+        );
     }
 
 
     // ===============================================
-    // Load Settings Into Form
+    // Load Settings
     // ===============================================
 
     function loadSettings() {
@@ -156,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Live Dark Mode Preview
+    // Dark Mode Toggle
     // ===============================================
 
     if (darkModeToggle) {
@@ -165,8 +178,28 @@ document.addEventListener("DOMContentLoaded", function () {
             "change",
             function () {
 
+                const settings =
+                    getSavedSettings();
+
+                settings.darkMode =
+                    darkModeToggle.checked;
+
+                saveSettings(settings);
+
                 applyDarkMode(
                     darkModeToggle.checked
+                );
+
+                addSettingsNotification(
+                    darkModeToggle.checked
+                        ? "Dark Mode Enabled"
+                        : "Dark Mode Disabled",
+
+                    darkModeToggle.checked
+                        ? "Dark theme has been enabled."
+                        : "Light theme has been enabled.",
+
+                    "settings"
                 );
             }
         );
@@ -174,7 +207,145 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Save Settings Button
+    // Notifications Toggle
+    // ===============================================
+
+    if (notificationToggle) {
+
+        notificationToggle.addEventListener(
+            "change",
+            function () {
+
+                const settings =
+                    getSavedSettings();
+
+                settings.notifications =
+                    notificationToggle.checked;
+
+                saveSettings(settings);
+
+                addSettingsNotification(
+                    notificationToggle.checked
+                        ? "Notifications Enabled"
+                        : "Notifications Disabled",
+
+                    notificationToggle.checked
+                        ? "Vault activity notifications are now enabled."
+                        : "Vault activity notifications are now disabled.",
+
+                    "settings"
+                );
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Login Alerts Toggle
+    // ===============================================
+
+    if (loginAlertToggle) {
+
+        loginAlertToggle.addEventListener(
+            "change",
+            function () {
+
+                const settings =
+                    getSavedSettings();
+
+                settings.loginAlerts =
+                    loginAlertToggle.checked;
+
+                saveSettings(settings);
+
+                addSettingsNotification(
+                    loginAlertToggle.checked
+                        ? "Login Alerts Enabled"
+                        : "Login Alerts Disabled",
+
+                    loginAlertToggle.checked
+                        ? "You will receive alerts for new device logins."
+                        : "New device login alerts have been disabled.",
+
+                    "security"
+                );
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Two-Factor Authentication Toggle
+    // ===============================================
+
+    if (twoFactorToggle) {
+
+        twoFactorToggle.addEventListener(
+            "change",
+            function () {
+
+                const settings =
+                    getSavedSettings();
+
+                settings.twoFactor =
+                    twoFactorToggle.checked;
+
+                saveSettings(settings);
+
+                addSettingsNotification(
+                    twoFactorToggle.checked
+                        ? "Two-Factor Authentication Enabled"
+                        : "Two-Factor Authentication Disabled",
+
+                    twoFactorToggle.checked
+                        ? "Extra account security has been enabled."
+                        : "Two-factor authentication has been disabled.",
+
+                    "security"
+                );
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Auto Logout Change
+    // ===============================================
+
+    if (autoLogoutSelect) {
+
+        autoLogoutSelect.addEventListener(
+            "change",
+            function () {
+
+                const settings =
+                    getSavedSettings();
+
+                settings.autoLogout =
+                    autoLogoutSelect.value;
+
+                saveSettings(settings);
+
+                addSettingsNotification(
+                    "Auto Logout Updated",
+
+                    "Auto logout time changed to " +
+                    autoLogoutSelect.options[
+                        autoLogoutSelect.selectedIndex
+                    ].text +
+                    ".",
+
+                    "settings"
+                );
+
+                startAutoLogoutTimer();
+            }
+        );
+    }
+
+
+    // ===============================================
+    // Save All Settings
     // ===============================================
 
     if (saveSettingsButton) {
@@ -211,27 +382,28 @@ document.addEventListener("DOMContentLoaded", function () {
                             : "15"
                 };
 
+                saveSettings(settings);
 
-                saveSettings(
-                    settings
+                applyDarkMode(
+                    settings.darkMode
                 );
 
+                addSettingsNotification(
+                    "Settings Saved",
+                    "Your account settings were updated successfully.",
+                    "settings"
+                );
 
                 const originalContent =
                     saveSettingsButton.innerHTML;
 
-
                 saveSettingsButton.innerHTML = `
-
                     <i class="fa-solid fa-check"></i>
-
                     Settings Saved
                 `;
 
-
                 saveSettingsButton.disabled =
                     true;
-
 
                 setTimeout(function () {
 
@@ -242,7 +414,6 @@ document.addEventListener("DOMContentLoaded", function () {
                         false;
 
                 }, 1800);
-
             }
         );
     }
@@ -263,24 +434,19 @@ document.addEventListener("DOMContentLoaded", function () {
                         "Are you sure you want to delete your account?"
                     );
 
-
                 if (!firstConfirmation) {
                     return;
                 }
-
 
                 const secondConfirmation =
                     confirm(
                         "This action cannot be undone. Delete all account data?"
                     );
 
-
                 if (!secondConfirmation) {
                     return;
                 }
 
-
-                // Remove VaultX stored data
                 localStorage.removeItem(
                     SETTINGS_KEY
                 );
@@ -301,26 +467,27 @@ document.addEventListener("DOMContentLoaded", function () {
                     "vaultxCredentials"
                 );
 
+                localStorage.removeItem(
+                    "vaultxNotifications"
+                );
+
                 sessionStorage.removeItem(
                     "vaultxLoggedInUser"
                 );
-
 
                 alert(
                     "Your account data has been deleted."
                 );
 
-
                 window.location.href =
                     "login.html";
-
             }
         );
     }
 
 
     // ===============================================
-    // Auto Logout Demo
+    // Auto Logout
     // ===============================================
 
     let logoutTimer;
@@ -332,16 +499,13 @@ document.addEventListener("DOMContentLoaded", function () {
             logoutTimer
         );
 
-
         const savedSettings =
             getSavedSettings();
-
 
         const minutes =
             Number(
                 savedSettings.autoLogout
             );
-
 
         if (
             Number.isNaN(minutes) ||
@@ -350,7 +514,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-
         logoutTimer = setTimeout(
             function () {
 
@@ -358,11 +521,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     "vaultxLoggedInUser"
                 );
 
-
                 alert(
                     "You have been logged out due to inactivity."
                 );
-
 
                 window.location.href =
                     "login.html";
@@ -396,7 +557,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 resetAutoLogoutTimer,
                 { passive: true }
             );
-
         }
     );
 

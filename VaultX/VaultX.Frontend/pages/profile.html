@@ -170,15 +170,64 @@
 
                 <div class="topbar-right">
 
-                    <button
-                        type="button"
-                        class="notification-button">
+<div class="notification-wrapper">
 
-                        <i class="fa-regular fa-bell"></i>
+    <button
+        type="button"
+        class="notification-button"
+        id="notificationButton">
 
-                        <span class="notification-dot"></span>
+        <i class="fa-regular fa-bell"></i>
 
-                    </button>
+        <span
+            class="notification-dot"
+            id="notificationDot">
+        </span>
+
+    </button>
+
+    <div
+        class="notification-panel"
+        id="notificationPanel">
+
+        <div class="notification-panel-header">
+
+            <div>
+                <h3>Notifications</h3>
+                <p>Your latest vault activity</p>
+            </div>
+
+            <button
+                type="button"
+                id="markAllReadButton">
+
+                Mark all read
+
+            </button>
+
+        </div>
+
+        <div
+            class="notification-list"
+            id="notificationList">
+        </div>
+
+        <div class="notification-panel-footer">
+
+            <button
+                type="button"
+                id="clearNotificationsButton">
+
+                <i class="fa-regular fa-trash-can"></i>
+                Clear All
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
                     <div class="user-info">
 
@@ -713,9 +762,9 @@
     <!-- JavaScript -->
 
     <script src="../js/dashboard.js"></script>
-
+<script src="../js/notifications.js"></script>
     <script src="../js/profile.js"></script>
-
+<script src="../js/activity.js"></script>
 </body>
 
 </html>

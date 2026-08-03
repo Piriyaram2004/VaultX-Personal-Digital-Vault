@@ -721,3 +721,499 @@ a {
     color: #9f99a9;
     font-size: 9px;
 }
+
+/* ==========================================
+   GLOBAL DARK MODE
+========================================== */
+
+body.dark-mode {
+    background-color: #15121f;
+    color: #f4f1ff;
+}
+
+body.dark-mode .dashboard-layout,
+body.dark-mode .main-content,
+body.dark-mode .dashboard-content,
+body.dark-mode .folder-page,
+body.dark-mode .document-page,
+body.dark-mode .vault-page,
+body.dark-mode .profile-page,
+body.dark-mode .settings-page,
+body.dark-mode .admin-page {
+    background-color: #181522;
+}
+
+/* Sidebar and Topbar */
+
+body.dark-mode .sidebar,
+body.dark-mode .topbar {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+body.dark-mode .sidebar-logo h2,
+body.dark-mode .user-details strong {
+    color: #f6f3ff;
+}
+
+body.dark-mode .menu-link,
+body.dark-mode .logout-link {
+    color: #b9b2c8;
+}
+
+body.dark-mode .menu-link:hover,
+body.dark-mode .menu-link.active {
+    background: #302944;
+    color: #a88cff;
+}
+
+/* Search */
+
+body.dark-mode .search-box {
+    background-color: #292438;
+    border-color: #3d3650;
+}
+
+body.dark-mode .search-box input {
+    color: #f3efff;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #958da5;
+}
+
+/* Dashboard Cards */
+
+body.dark-mode .stat-card,
+body.dark-mode .content-card,
+body.dark-mode .activity-item,
+body.dark-mode .quick-action {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+body.dark-mode .welcome-section h1,
+body.dark-mode .stat-card h2,
+body.dark-mode .card-header h3,
+body.dark-mode .activity-details strong,
+body.dark-mode .quick-action strong {
+    color: #f5f2ff;
+}
+
+body.dark-mode .welcome-section p,
+body.dark-mode .stat-card p,
+body.dark-mode .stat-card span,
+body.dark-mode .card-header p,
+body.dark-mode .activity-details span,
+body.dark-mode .quick-action span {
+    color: #aaa2b8;
+}
+
+body.dark-mode .activity-item {
+    border-color: #373048;
+}
+
+body.dark-mode .activity-item:hover,
+body.dark-mode .quick-action:hover {
+    background-color: #2a2538;
+}
+
+/* Storage */
+
+body.dark-mode .storage-inner {
+    background-color: #211d2e;
+}
+
+body.dark-mode .storage-inner strong,
+body.dark-mode .storage-row strong {
+    color: #f5f2ff;
+}
+
+body.dark-mode .storage-inner span,
+body.dark-mode .storage-row {
+    color: #aaa2b8;
+}
+
+/* Folder Page */
+
+body.dark-mode .folder-page-header h1,
+body.dark-mode .folder-toolbar h3,
+body.dark-mode .folder-card h3 {
+    color: #f5f2ff;
+}
+
+body.dark-mode .folder-page-header p,
+body.dark-mode .folder-toolbar p,
+body.dark-mode .folder-card p,
+body.dark-mode .folder-footer span {
+    color: #aaa2b8;
+}
+
+body.dark-mode .folder-summary-card,
+body.dark-mode .folder-toolbar,
+body.dark-mode .folder-card {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+/* Document Page */
+
+body.dark-mode .document-page-header h1,
+body.dark-mode .document-toolbar h3,
+body.dark-mode .document-name strong {
+    color: #f5f2ff;
+}
+
+body.dark-mode .document-page-header p,
+body.dark-mode .document-toolbar p,
+body.dark-mode .document-name span,
+body.dark-mode .document-table td {
+    color: #aaa2b8;
+}
+
+body.dark-mode .document-summary-card,
+body.dark-mode .document-toolbar,
+body.dark-mode .document-table-card,
+body.dark-mode .document-table {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+body.dark-mode .document-table th {
+    background-color: #292438;
+    color: #d8d2e5;
+}
+
+body.dark-mode .document-table td,
+body.dark-mode .document-table th {
+    border-color: #373048;
+}
+
+/* Credential Page */
+
+body.dark-mode .vault-page-header h1,
+body.dark-mode .vault-toolbar h3,
+body.dark-mode .credential-title h3,
+body.dark-mode .credential-value-row {
+    color: #f5f2ff;
+}
+
+body.dark-mode .vault-page-header p,
+body.dark-mode .vault-toolbar p,
+body.dark-mode .credential-title span,
+body.dark-mode .credential-detail label,
+body.dark-mode .credential-card-footer span {
+    color: #aaa2b8;
+}
+
+body.dark-mode .vault-summary-card,
+body.dark-mode .vault-toolbar,
+body.dark-mode .credential-card {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+/* Profile Page */
+
+body.dark-mode .profile-page-header h1,
+body.dark-mode .profile-summary-card h2,
+body.dark-mode .profile-card-header h2,
+body.dark-mode .account-info-item strong {
+    color: #f5f2ff;
+}
+
+body.dark-mode .profile-page-header p,
+body.dark-mode .profile-summary-card p,
+body.dark-mode .profile-card-header p,
+body.dark-mode .account-info-item span {
+    color: #aaa2b8;
+}
+
+body.dark-mode .profile-summary-card,
+body.dark-mode .profile-form-card,
+body.dark-mode .profile-input-box,
+body.dark-mode .account-info-item {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+body.dark-mode .profile-input-box input {
+    color: #f5f2ff;
+}
+
+/* Select and Inputs */
+
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode input {
+    color: #f5f2ff;
+}
+
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #292438;
+    border-color: #3d3650;
+}
+
+/* Modal */
+
+body.dark-mode .folder-modal {
+    background-color: #211d2e;
+    color: #f5f2ff;
+}
+
+body.dark-mode .modal-header h2,
+body.dark-mode #folderForm label {
+    color: #f5f2ff;
+}
+
+body.dark-mode .modal-header p {
+    color: #aaa2b8;
+}
+
+body.dark-mode .modal-input-box,
+body.dark-mode #folderDescription {
+    background-color: #292438;
+    border-color: #3d3650;
+    color: #f5f2ff;
+}
+
+
+/* =================================
+   NOTIFICATION DROPDOWN
+================================= */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-panel {
+    width: 380px;
+    max-height: 500px;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    z-index: 9999;
+    display: none;
+    overflow: hidden;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 18px 45px rgba(45, 35, 80, 0.16);
+}
+
+.notification-panel.active {
+    display: block;
+}
+
+.notification-panel-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0edf6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification-panel-header h3 {
+    margin-bottom: 3px;
+    color: #302a43;
+    font-size: 16px;
+}
+
+.notification-panel-header p {
+    color: #9d97a8;
+    font-size: 10px;
+}
+
+.notification-panel-header button {
+    border: none;
+    background: transparent;
+    color: #6d4de6;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notification-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 15px 18px;
+    border-bottom: 1px solid #f2eff7;
+    display: flex;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.notification-item:hover {
+    background-color: #faf8ff;
+}
+
+.notification-item.unread {
+    background-color: #f8f5ff;
+}
+
+.notification-item-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+}
+
+.purple-notification {
+    background-color: #eee9ff;
+    color: #6f50e8;
+}
+
+.blue-notification {
+    background-color: #e8f2ff;
+    color: #3e82e8;
+}
+
+.green-notification {
+    background-color: #e5f8ec;
+    color: #33a462;
+}
+
+.orange-notification {
+    background-color: #fff1dd;
+    color: #e69526;
+}
+
+.notification-item-content {
+    flex: 1;
+}
+
+.notification-item-content strong {
+    color: #3a344b;
+    font-size: 12px;
+}
+
+.notification-item-content p {
+    margin: 3px 0 5px;
+    color: #8f899b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.notification-item-content span {
+    color: #aaa4b4;
+    font-size: 9px;
+}
+
+.notification-panel-footer {
+    padding: 12px 18px;
+    border-top: 1px solid #f0edf6;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.notification-panel-footer button {
+    border: none;
+    background: transparent;
+    color: #df4d65;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Dark Mode */
+
+body.dark-mode .notification-panel {
+    background-color: #211d2e;
+    border-color: #373048;
+}
+
+body.dark-mode .notification-panel-header,
+body.dark-mode .notification-item,
+body.dark-mode .notification-panel-footer {
+    border-color: #373048;
+}
+
+body.dark-mode .notification-panel-header h3,
+body.dark-mode .notification-item-content strong {
+    color: #f5f2ff;
+}
+
+body.dark-mode .notification-panel-header p,
+body.dark-mode .notification-item-content p,
+body.dark-mode .notification-item-content span {
+    color: #aaa2b8;
+}
+
+body.dark-mode .notification-item.unread {
+    background-color: #2a2538;
+}
+
+body.dark-mode .notification-item:hover {
+    background-color: #302944;
+}
+
+@media (max-width: 500px) {
+    .notification-panel {
+        width: 310px;
+        right: -65px;
+    }
+}
+
+/* =================================
+   RECENT ACTIVITY TYPES
+================================= */
+
+.credential-activity-icon {
+    background-color: #fff1dd;
+    color: #e69526;
+}
+
+.profile-activity-icon {
+    background-color: #e5f8ec;
+    color: #33a462;
+}
+
+.security-activity-icon {
+    background-color: #e8f2ff;
+    color: #3e82e8;
+}
+
+.settings-activity-icon {
+    background-color: #eee9ff;
+    color: #7050e9;
+}
+
+.delete-activity-icon {
+    background-color: #fff0f2;
+    color: #e14d65;
+}
+
+.empty-activity-message {
+    min-height: 220px;
+    padding: 30px;
+    color: #9d97a8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.empty-activity-message i {
+    font-size: 28px;
+}
+
+.empty-activity-message p {
+    font-size: 12px;
+}
+
+body.dark-mode .empty-activity-message {
+    color: #aaa2b8;
+}

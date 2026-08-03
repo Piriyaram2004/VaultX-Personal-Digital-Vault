@@ -15,7 +15,9 @@ var profileFormButtons =
     document.getElementById("profileFormButtons");
 
 var profileInputs =
-    profileForm.querySelectorAll("input");
+    profileForm
+        ? profileForm.querySelectorAll("input")
+        : [];
 
 var profileDisplayName =
     document.getElementById("profileDisplayName");
@@ -38,74 +40,149 @@ var profileImageInput =
 var changePhotoButton =
     document.getElementById("changePhotoButton");
 
+var passwordForm =
+    document.getElementById("passwordForm");
+
+
+// ======================================
+// COMMON NOTIFICATION FUNCTION
+// ======================================
+
+function addProfileNotification(
+    title,
+    message,
+    type
+) {
+    if (
+        window.VaultXNotifications &&
+        typeof window.VaultXNotifications.add === "function"
+    ) {
+        window.VaultXNotifications.add(
+            title,
+            message,
+            type
+        );
+    }
+}
+
 
 // ======================================
 // ENABLE EDIT MODE
 // ======================================
 
-editProfileButton.addEventListener("click", function () {
+if (
+    editProfileButton &&
+    profileFormButtons
+) {
+    editProfileButton.addEventListener(
+        "click",
+        function () {
 
-    profileInputs.forEach(function (input) {
+            profileInputs.forEach(
+                function (input) {
+                    input.disabled = false;
+                }
+            );
 
-        input.disabled = false;
+            profileFormButtons.classList.add(
+                "show-buttons"
+            );
 
-    });
-
-    profileFormButtons.classList.add("show-buttons");
-
-    editProfileButton.style.display = "none";
-
-});
+            editProfileButton.style.display =
+                "none";
+        }
+    );
+}
 
 
 // ======================================
 // CANCEL EDIT
 // ======================================
 
-cancelProfileButton.addEventListener("click", function () {
+if (
+    cancelProfileButton &&
+    profileFormButtons &&
+    editProfileButton
+) {
+    cancelProfileButton.addEventListener(
+        "click",
+        function () {
 
-    profileInputs.forEach(function (input) {
+            profileInputs.forEach(
+                function (input) {
+                    input.disabled = true;
+                }
+            );
 
-        input.disabled = true;
+            profileFormButtons.classList.remove(
+                "show-buttons"
+            );
 
-    });
-
-    profileFormButtons.classList.remove("show-buttons");
-
-    editProfileButton.style.display = "inline-block";
-
-});
+            editProfileButton.style.display =
+                "inline-block";
+        }
+    );
+}
 
 
 // ======================================
 // SAVE PROFILE
 // ======================================
 
-profileForm.addEventListener("submit", function (event) {
+if (profileForm) {
+    profileForm.addEventListener(
+        "submit",
+        function (event) {
 
-    event.preventDefault();
+            event.preventDefault();
 
-    profileInputs.forEach(function (input) {
+            profileInputs.forEach(
+                function (input) {
+                    input.disabled = true;
+                }
+            );
 
-        input.disabled = true;
+            if (
+                profileDisplayName &&
+                fullName
+            ) {
+                profileDisplayName.innerText =
+                    fullName.value;
+            }
 
-    });
+            if (
+                profileDisplayEmail &&
+                profileEmail
+            ) {
+                profileDisplayEmail.innerText =
+                    profileEmail.value;
+            }
 
-    profileDisplayName.innerText =
-        fullName.value;
+            updateAvatarLetters();
 
-    profileDisplayEmail.innerText =
-        profileEmail.value;
+            if (profileFormButtons) {
+                profileFormButtons.classList.remove(
+                    "show-buttons"
+                );
+            }
 
-    updateAvatarLetters();
+            if (editProfileButton) {
+                editProfileButton.style.display =
+                    "inline-block";
+            }
 
-    profileFormButtons.classList.remove("show-buttons");
+            addProfileNotification(
+                "Profile Updated",
+                "Your personal information was updated successfully.",
+                "profile"
+            );
 
-    editProfileButton.style.display = "inline-block";
-
-    alert("Profile updated successfully!");
-
-});
+            alert(
+                "Profile updated successfully!"
+            );
+        }
+    );
+}
 
 
 // ======================================
@@ -115,11 +192,16 @@ profileForm.addEventListener("submit", function (event) {
 function updateAvatarLetters() {
 
     if (
+        !profileAvatar ||
+        !fullName
+    ) {
+        return;
+    }
+
+    if (
         profileAvatar.querySelector("img")
     ) {
-
         return;
-
     }
 
     var names =
@@ -130,17 +212,13 @@ function updateAvatarLetters() {
     names.forEach(function (word) {
 
         if (word.length > 0) {
-
             initials +=
                 word.charAt(0).toUpperCase();
-
         }
-
     });
 
     profileAvatar.innerText =
         initials.substring(0, 2);
-
 }
 
 
@@ -148,38 +226,72 @@ function updateAvatarLetters() {
 // PROFILE IMAGE
 // ======================================
 
-changePhotoButton.addEventListener("click", function () {
-
-    profileImageInput.click();
-
-});
-
-profileImageInput.addEventListener("change", function () {
-
-    if (
-        profileImageInput.files.length === 0
-    ) {
-
-        return;
-
-    }
-
-    var reader = new FileReader();
-
-    reader.onload = function (event) {
-
-        profileAvatar.innerHTML =
-            "<img src='" +
-            event.target.result +
-            "'>";
-
-    };
-
-    reader.readAsDataURL(
-        profileImageInput.files[0]
+if (
+    changePhotoButton &&
+    profileImageInput
+) {
+    changePhotoButton.addEventListener(
+        "click",
+        function () {
+            profileImageInput.click();
+        }
     );
+}
 
-});
+if (
+    profileImageInput &&
+    profileAvatar
+) {
+    profileImageInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                profileImageInput.files.length === 0
+            ) {
+                return;
+            }
+
+            var selectedFile =
+                profileImageInput.files[0];
+
+            if (
+                !selectedFile.type.startsWith("image/")
+            ) {
+                alert(
+                    "Please select a valid image file."
+                );
+                return;
+            }
+
+            var reader =
+                new FileReader();
+
+            reader.onload =
+                function (event) {
+
+                    profileAvatar.innerHTML =
+                        "<img src='" +
+                        event.target.result +
+                        "' alt='Profile photo'>";
+
+                    addProfileNotification(
+                        "Profile Photo Updated",
+                        "Your profile photo was changed successfully.",
+                        "profile"
+                    );
+
+                    alert(
+                        "Profile photo updated successfully!"
+                    );
+                };
+
+            reader.readAsDataURL(
+                selectedFile
+            );
+        }
+    );
+}
 
 
 // ======================================
@@ -191,109 +303,132 @@ var passwordButtons =
         ".profile-password-toggle"
     );
 
-passwordButtons.forEach(function (button) {
+passwordButtons.forEach(
+    function (button) {
 
-    button.addEventListener("click", function () {
+        button.addEventListener(
+            "click",
+            function () {
 
-        var input =
-            document.getElementById(
-                button.dataset.target
-            );
+                var input =
+                    document.getElementById(
+                        button.dataset.target
+                    );
 
-        var icon =
-            button.querySelector("i");
+                var icon =
+                    button.querySelector("i");
 
-        if (input.type === "password") {
+                if (!input || !icon) {
+                    return;
+                }
 
-            input.type = "text";
+                if (
+                    input.type === "password"
+                ) {
+                    input.type = "text";
 
-            icon.classList.remove("fa-eye");
+                    icon.classList.remove(
+                        "fa-eye"
+                    );
 
-            icon.classList.add(
-                "fa-eye-slash"
-            );
+                    icon.classList.add(
+                        "fa-eye-slash"
+                    );
+                } else {
+                    input.type = "password";
 
-        }
+                    icon.classList.remove(
+                        "fa-eye-slash"
+                    );
 
-        else {
-
-            input.type = "password";
-
-            icon.classList.remove(
-                "fa-eye-slash"
-            );
-
-            icon.classList.add("fa-eye");
-
-        }
-
-    });
-
-});
+                    icon.classList.add(
+                        "fa-eye"
+                    );
+                }
+            }
+        );
+    }
+);
 
 
 // ======================================
 // CHANGE PASSWORD
 // ======================================
 
-var passwordForm =
-    document.getElementById("passwordForm");
+if (passwordForm) {
+    passwordForm.addEventListener(
+        "submit",
+        function (event) {
 
-passwordForm.addEventListener("submit", function (event) {
+            event.preventDefault();
 
-    event.preventDefault();
+            var currentPassword =
+                document.getElementById(
+                    "currentPassword"
+                );
 
-    var currentPassword =
-        document.getElementById("currentPassword");
+            var newPassword =
+                document.getElementById(
+                    "newPassword"
+                );
 
-    var newPassword =
-        document.getElementById("newPassword");
+            var confirmPassword =
+                document.getElementById(
+                    "confirmNewPassword"
+                );
 
-    var confirmPassword =
-        document.getElementById("confirmNewPassword");
+            if (
+                !currentPassword ||
+                !newPassword ||
+                !confirmPassword
+            ) {
+                return;
+            }
 
-    if (
-        currentPassword.value === "" ||
-        newPassword.value === "" ||
-        confirmPassword.value === ""
-    ) {
+            if (
+                currentPassword.value === "" ||
+                newPassword.value === "" ||
+                confirmPassword.value === ""
+            ) {
+                alert(
+                    "Please fill all password fields."
+                );
+                return;
+            }
 
-        alert("Please fill all password fields.");
+            if (
+                newPassword.value !==
+                confirmPassword.value
+            ) {
+                alert(
+                    "New passwords do not match."
+                );
+                return;
+            }
 
-        return;
+            if (
+                newPassword.value.length < 8
+            ) {
+                alert(
+                    "Password must contain at least 8 characters."
+                );
+                return;
+            }
 
-    }
+            addProfileNotification(
+                "Password Updated",
+                "Your account password was changed successfully.",
+                "security"
+            );
 
-    if (
-        newPassword.value !==
-        confirmPassword.value
-    ) {
+            alert(
+                "Password updated successfully!"
+            );
 
-        alert("New passwords do not match.");
-
-        return;
-
-    }
-
-    if (
-        newPassword.value.length < 8
-    ) {
-
-        alert(
-            "Password must contain at least 8 characters."
-        );
-
-        return;
-
-    }
-
-    alert(
-        "Password updated successfully!"
+            passwordForm.reset();
+        }
     );
-
-    passwordForm.reset();
-
-});
+}
 
 
 // ======================================

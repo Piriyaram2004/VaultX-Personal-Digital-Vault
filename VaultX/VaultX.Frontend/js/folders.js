@@ -214,7 +214,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            const folders = JSON.parse(savedData);
+            const folders =
+                JSON.parse(savedData);
 
             if (Array.isArray(folders)) {
                 return folders;
@@ -298,7 +299,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         folderCard.className = "folder-card";
 
-        folderCard.dataset.id = folder.id;
+        folderCard.dataset.id =
+            folder.id;
 
         folderCard.dataset.name =
             folder.name.toLowerCase();
@@ -421,7 +423,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Empty Folder Name
                 if (folderName === "") {
 
-                    alert("Please enter a folder name.");
+                    alert(
+                        "Please enter a folder name."
+                    );
 
                     folderNameInput.focus();
 
@@ -464,9 +468,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 // New Folder Object
                 const newFolder = {
 
-                    id: Date.now().toString(),
+                    id:
+                        Date.now().toString(),
 
-                    name: folderName,
+                    name:
+                        folderName,
 
                     description:
                         folderDescription,
@@ -491,6 +497,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     newFolder,
                     true
                 );
+
+
+                // Add Notification
+                if (
+                    window.VaultXNotifications &&
+                    typeof window.VaultXNotifications.add ===
+                    "function"
+                ) {
+
+                    window.VaultXNotifications.add(
+
+                        "Folder Created",
+
+                        newFolder.name +
+                        " folder was created successfully.",
+
+                        "folder"
+
+                    );
+                }
 
 
                 // Close Modal
@@ -544,7 +570,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (isVisible) {
 
-                    folderCard.style.display = "";
+                    folderCard.style.display =
+                        "";
 
                     visibleFolders++;
 
@@ -599,7 +626,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         folderCards.sort(
-            function (firstCard, secondCard) {
+            function (
+                firstCard,
+                secondCard
+            ) {
 
                 if (sortValue === "name") {
 
@@ -757,6 +787,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const savedFolders =
             getSavedFolders();
 
+        const folderNameElement =
+            folderCard.querySelector("h3");
+
+        const deletedFolderName =
+            folderNameElement
+                ? folderNameElement.textContent.trim()
+                : "Folder";
+
+
         const updatedFolders =
             savedFolders.filter(
                 function (folder) {
@@ -776,6 +815,26 @@ document.addEventListener("DOMContentLoaded", function () {
         updateFolderCount();
 
         applyFolderSearch();
+
+
+        // Delete Notification
+        if (
+            window.VaultXNotifications &&
+            typeof window.VaultXNotifications.add ===
+            "function"
+        ) {
+
+            window.VaultXNotifications.add(
+
+                "Folder Deleted",
+
+                deletedFolderName +
+                " folder was deleted.",
+
+                "folder"
+
+            );
+        }
     }
 
 

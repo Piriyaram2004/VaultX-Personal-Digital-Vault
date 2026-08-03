@@ -162,8 +162,6 @@
                     <i class="fa-solid fa-bars"></i>
 
                 </button>
-
-
                 <div class="search-box">
 
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -178,18 +176,130 @@
 
                 <div class="topbar-right">
 
-                    <button
-                        type="button"
-                        class="notification-button">
+                    <div class="notification-wrapper">
 
-                        <i class="fa-regular fa-bell"></i>
+                        <button
+                            type="button"
+                            class="notification-button"
+                            id="notificationButton">
 
-                        <span class="notification-dot"></span>
+                            <i class="fa-regular fa-bell"></i>
 
-                    </button>
+                            <span
+                                class="notification-dot"
+                                id="notificationDot">
+                            </span>
+
+                        </button>
+
+                        <div
+                            class="notification-panel"
+                            id="notificationPanel">
+
+                            <div class="notification-panel-header">
+
+                                <div>
+                                    <h3>Notifications</h3>
+                                    <p>Your latest vault activity</p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="markAllReadButton">
+
+                                    Mark all read
+
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="notification-list"
+                                id="notificationList">
+
+                                <div class="notification-item unread">
+
+                                    <div class="notification-item-icon purple-notification">
+                                        <i class="fa-solid fa-folder-plus"></i>
+                                    </div>
+
+                                    <div class="notification-item-content">
+
+                                        <strong>Folder Created</strong>
+
+                                        <p>
+                                            Personal Documents folder was created.
+                                        </p>
+
+                                        <span>2 minutes ago</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="notification-item unread">
+
+                                    <div class="notification-item-icon blue-notification">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    </div>
+
+                                    <div class="notification-item-content">
+
+                                        <strong>Document Uploaded</strong>
+
+                                        <p>
+                                            Project Proposal.pdf was uploaded.
+                                        </p>
+
+                                        <span>10 minutes ago</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="notification-item">
+
+                                    <div class="notification-item-icon green-notification">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </div>
+
+                                    <div class="notification-item-content">
+
+                                        <strong>Profile Updated</strong>
+
+                                        <p>
+                                            Your profile information was updated.
+                                        </p>
+
+                                        <span>Yesterday</span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="notification-panel-footer">
+
+                                <button
+                                    type="button"
+                                    id="clearNotificationsButton">
+
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    Clear All
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
 
-                    <div class="user-info">
+                    <a
+                        href="profile.html"
+                        class="user-info user-profile-link">
 
                         <div class="user-avatar">
                             JD
@@ -207,7 +317,7 @@
 
                         </div>
 
-                    </div>
+                    </a>
 
                 </div>
 
@@ -828,6 +938,8 @@
     <!-- Dashboard JavaScript -->
 
     <script src="../js/dashboard.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/activity.js"></script>
 
 </body>
 

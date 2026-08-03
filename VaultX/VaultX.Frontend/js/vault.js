@@ -1,4 +1,10 @@
 // ======================================
+// VaultX - Credential Vault
+// credential-vault.js / vault.js
+// ======================================
+
+
+// ======================================
 // GET ELEMENTS
 // ======================================
 
@@ -37,19 +43,52 @@ var credentialPassword =
 
 
 // ======================================
+// COMMON NOTIFICATION FUNCTION
+// ======================================
+
+function addVaultNotification(
+    title,
+    message,
+    type
+) {
+
+    if (
+        window.VaultXNotifications &&
+        typeof window.VaultXNotifications.add === "function"
+    ) {
+
+        window.VaultXNotifications.add(
+            title,
+            message,
+            type
+        );
+    }
+}
+
+
+// ======================================
 // OPEN MODAL
 // ======================================
 
-if (openCredentialModal) {
+if (
+    openCredentialModal &&
+    credentialModal
+) {
 
-    openCredentialModal.addEventListener("click", function () {
+    openCredentialModal.addEventListener(
+        "click",
+        function (event) {
 
-        credentialModal.classList.add("show-modal");
+            event.preventDefault();
 
-        document.body.style.overflow = "hidden";
+            credentialModal.classList.add(
+                "show-modal"
+            );
 
-    });
-
+            document.body.style.overflow =
+                "hidden";
+        }
+    );
 }
 
 
@@ -59,85 +98,118 @@ if (openCredentialModal) {
 
 function closeModal() {
 
-    credentialModal.classList.remove("show-modal");
+    if (!credentialModal) {
+        return;
+    }
 
-    document.body.style.overflow = "auto";
+    credentialModal.classList.remove(
+        "show-modal"
+    );
 
+    document.body.style.overflow =
+        "auto";
 }
+
 
 if (closeCredentialModal) {
 
     closeCredentialModal.addEventListener(
         "click",
-        closeModal
-    );
+        function (event) {
 
+            event.preventDefault();
+
+            closeModal();
+        }
+    );
 }
+
 
 if (cancelCredentialButton) {
 
     cancelCredentialButton.addEventListener(
         "click",
-        closeModal
-    );
+        function (event) {
 
+            event.preventDefault();
+
+            closeModal();
+        }
+    );
 }
 
 
-// Close outside
+// Close modal when clicking outside
 
-window.addEventListener("click", function (event) {
+window.addEventListener(
+    "click",
+    function (event) {
 
-    if (event.target === credentialModal) {
-
-        closeModal();
-
+        if (
+            credentialModal &&
+            event.target === credentialModal
+        ) {
+            closeModal();
+        }
     }
+);
 
-});
 
+// Close modal using Escape key
 
-// Escape key
+document.addEventListener(
+    "keydown",
+    function (event) {
 
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-
-        closeModal();
-
+        if (
+            event.key === "Escape" &&
+            credentialModal &&
+            credentialModal.classList.contains(
+                "show-modal"
+            )
+        ) {
+            closeModal();
+        }
     }
-
-});
+);
 
 
 // ======================================
-// SHOW / HIDE PASSWORD
+// SHOW / HIDE MODAL PASSWORD
 // ======================================
 
-if (modalPasswordButton) {
+if (
+    modalPasswordButton &&
+    credentialPassword
+) {
 
-    modalPasswordButton.addEventListener("click", function () {
+    modalPasswordButton.addEventListener(
+        "click",
+        function (event) {
 
-        if (credentialPassword.type === "password") {
+            event.preventDefault();
 
-            credentialPassword.type = "text";
+            if (
+                credentialPassword.type ===
+                "password"
+            ) {
 
-            modalPasswordButton.innerHTML =
-                '<i class="fa-regular fa-eye-slash"></i>';
+                credentialPassword.type =
+                    "text";
 
+                modalPasswordButton.innerHTML =
+                    '<i class="fa-regular fa-eye-slash"></i>';
+
+            } else {
+
+                credentialPassword.type =
+                    "password";
+
+                modalPasswordButton.innerHTML =
+                    '<i class="fa-regular fa-eye"></i>';
+            }
         }
-
-        else {
-
-            credentialPassword.type = "password";
-
-            modalPasswordButton.innerHTML =
-                '<i class="fa-regular fa-eye"></i>';
-
-        }
-
-    });
-
+    );
 }
 
 
@@ -147,61 +219,125 @@ if (modalPasswordButton) {
 
 if (credentialForm) {
 
-    credentialForm.addEventListener("submit", function (event) {
+    credentialForm.addEventListener(
+        "submit",
+        function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        var website =
-            document.getElementById("websiteName").value.trim();
+            var websiteInput =
+                document.getElementById(
+                    "websiteName"
+                );
 
-        var category =
-            document.getElementById("credentialCategory").value;
+            var categoryInput =
+                document.getElementById(
+                    "credentialCategory"
+                );
 
-        var username =
-            document.getElementById("credentialUsername").value.trim();
+            var usernameInput =
+                document.getElementById(
+                    "credentialUsername"
+                );
 
-        var password =
-            document.getElementById("credentialPassword").value.trim();
+            var passwordInput =
+                document.getElementById(
+                    "credentialPassword"
+                );
 
-        if (
-            website === "" ||
-            username === "" ||
-            password === ""
-        ) {
 
-            alert("Please fill all required fields.");
+            var website =
+                websiteInput
+                    ? websiteInput.value.trim()
+                    : "";
 
-            return;
+            var category =
+                categoryInput
+                    ? categoryInput.value
+                    : "";
 
+            var username =
+                usernameInput
+                    ? usernameInput.value.trim()
+                    : "";
+
+            var password =
+                passwordInput
+                    ? passwordInput.value.trim()
+                    : "";
+
+
+            if (
+                website === "" ||
+                category === "" ||
+                username === "" ||
+                password === ""
+            ) {
+
+                alert(
+                    "Please fill all required fields."
+                );
+
+                return;
+            }
+
+
+            createCredentialCard(
+                website,
+                category,
+                username,
+                password
+            );
+
+
+            credentialForm.reset();
+
+
+            if (credentialPassword) {
+
+                credentialPassword.type =
+                    "password";
+            }
+
+
+            if (modalPasswordButton) {
+
+                modalPasswordButton.innerHTML =
+                    '<i class="fa-regular fa-eye"></i>';
+            }
+
+
+            closeModal();
+
+            updateCredentialCount();
+
+            filterCredentials();
+
+
+            // Credential added notification
+
+            addVaultNotification(
+
+                "Credential Added",
+
+                website +
+                " credential was saved securely.",
+
+                "credential"
+
+            );
+
+
+            alert(
+                "Credential added successfully!"
+            );
         }
-
-        createCredentialCard(
-            website,
-            category,
-            username,
-            password
-        );
-
-        credentialForm.reset();
-
-        credentialPassword.type = "password";
-
-        modalPasswordButton.innerHTML =
-            '<i class="fa-regular fa-eye"></i>';
-
-        closeModal();
-
-        updateCredentialCount();
-
-        alert("Credential added successfully!");
-
-    });
-
+    );
 }
 
 
 // ======================================
-// CREATE CARD
+// CREATE CREDENTIAL CARD
 // ======================================
 
 function createCredentialCard(
@@ -211,9 +347,16 @@ function createCredentialCard(
     password
 ) {
 
-    var card = document.createElement("div");
+    if (!credentialGrid) {
+        return;
+    }
 
-    card.className = "credential-card";
+
+    var card =
+        document.createElement("div");
+
+    card.className =
+        "credential-card";
 
     card.setAttribute(
         "data-name",
@@ -223,144 +366,180 @@ function createCredentialCard(
     card.setAttribute(
         "data-category",
         category
+            .toLowerCase()
+            .replaceAll(" ", "")
     );
+
 
     card.innerHTML = `
 
-<div class="credential-card-header">
+        <div class="credential-card-header">
 
-    <div class="website-logo purple-summary">
+            <div class="website-logo purple-summary">
 
-        <i class="fa-solid fa-globe"></i>
+                <i class="fa-solid fa-globe"></i>
 
-    </div>
+            </div>
 
-    <div class="credential-title">
+            <div class="credential-title">
 
-        <h3>${website}</h3>
+                <h3>${escapeCredentialHtml(website)}</h3>
 
-        <span>${category}</span>
+                <span>${escapeCredentialHtml(category)}</span>
 
-    </div>
-
-    <button
-        class="credential-menu-button">
-
-        <i class="fa-solid fa-ellipsis-vertical"></i>
-
-    </button>
-
-</div>
-
-<div class="credential-detail">
-
-    <label>Username / Email</label>
-
-    <div class="credential-value-row">
-
-        <span class="username-value">
-
-            ${username}
-
-        </span>
-
-        <button
-            class="copy-username-button">
-
-            <i class="fa-regular fa-copy"></i>
-
-        </button>
-
-    </div>
-
-</div>
-
-<div class="credential-detail">
-
-    <label>Password</label>
-
-    <div class="credential-value-row">
-
-        <span
-            class="password-value"
-            data-password="${password}">
-
-            ••••••••••
-
-        </span>
-
-        <div class="credential-value-buttons">
+            </div>
 
             <button
-                class="show-password-button">
+                type="button"
+                class="credential-menu-button">
 
-                <i class="fa-regular fa-eye"></i>
-
-            </button>
-
-            <button
-                class="copy-password-button">
-
-                <i class="fa-regular fa-copy"></i>
+                <i class="fa-solid fa-ellipsis-vertical"></i>
 
             </button>
 
         </div>
 
-    </div>
 
-</div>
+        <div class="credential-detail">
 
-<div class="credential-card-footer">
+            <label>Username / Email</label>
 
-    <span>
+            <div class="credential-value-row">
 
-        Just now
+                <span class="username-value">
 
-    </span>
+                    ${escapeCredentialHtml(username)}
 
-    <div>
+                </span>
 
-        <button
-            class="edit-credential-button">
+                <button
+                    type="button"
+                    class="copy-username-button"
+                    title="Copy username">
 
-            <i class="fa-regular fa-pen-to-square"></i>
+                    <i class="fa-regular fa-copy"></i>
 
-            Edit
+                </button>
 
-        </button>
+            </div>
 
-        <button
-            class="delete-credential-button">
+        </div>
 
-            <i class="fa-regular fa-trash-can"></i>
 
-        </button>
+        <div class="credential-detail">
 
-    </div>
+            <label>Password</label>
 
-</div>
+            <div class="credential-value-row">
 
-`;
+                <span
+                    class="password-value"
+                    data-password="${escapeCredentialHtml(password)}">
+
+                    ••••••••••
+
+                </span>
+
+                <div class="credential-value-buttons">
+
+                    <button
+                        type="button"
+                        class="show-password-button"
+                        title="Show password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="copy-password-button"
+                        title="Copy password">
+
+                        <i class="fa-regular fa-copy"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="credential-card-footer">
+
+            <span>Just now</span>
+
+            <div>
+
+                <button
+                    type="button"
+                    class="edit-credential-button">
+
+                    <i class="fa-regular fa-pen-to-square"></i>
+
+                    Edit
+
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-credential-button">
+
+                    <i class="fa-regular fa-trash-can"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
 
     credentialGrid.prepend(card);
-
 }
 
 
 // ======================================
-// UPDATE COUNT
+// PROTECT HTML
+// ======================================
+
+function escapeCredentialHtml(value) {
+
+    var element =
+        document.createElement("div");
+
+    element.textContent =
+        String(value);
+
+    return element.innerHTML;
+}
+
+
+// ======================================
+// UPDATE CREDENTIAL COUNT
 // ======================================
 
 function updateCredentialCount() {
 
     var total =
-        document.querySelectorAll(".credential-card").length;
+        document.querySelectorAll(
+            ".credential-card"
+        ).length;
 
-    document.getElementById("totalCredentials").innerText =
-        total;
+    var totalCredentials =
+        document.getElementById(
+            "totalCredentials"
+        );
 
+    if (totalCredentials) {
+
+        totalCredentials.innerText =
+            total;
+    }
 }
+
 
 // ======================================
 // SEARCH AND CATEGORY FILTER
@@ -368,58 +547,81 @@ function updateCredentialCount() {
 
 function filterCredentials() {
 
+    if (!credentialGrid) {
+        return;
+    }
+
+
     var searchValue =
-        credentialSearch.value.toLowerCase();
+        credentialSearch
+            ? credentialSearch.value
+                .trim()
+                .toLowerCase()
+            : "";
 
     var selectedCategory =
-        credentialCategoryFilter.value;
+        credentialCategoryFilter
+            ? credentialCategoryFilter.value
+            : "all";
 
     var credentialCards =
-        document.querySelectorAll(".credential-card");
+        document.querySelectorAll(
+            ".credential-card"
+        );
 
     var visibleCards = 0;
 
-    credentialCards.forEach(function (card) {
 
-        var credentialName =
-            card.getAttribute("data-name").toLowerCase();
+    credentialCards.forEach(
+        function (card) {
 
-        var credentialCategory =
-            card.getAttribute("data-category");
+            var credentialName =
+                card.getAttribute(
+                    "data-name"
+                ) || "";
 
-        var matchesSearch =
-            credentialName.includes(searchValue);
+            var credentialCategory =
+                card.getAttribute(
+                    "data-category"
+                ) || "";
 
-        var matchesCategory =
-            selectedCategory === "all" ||
-            credentialCategory === selectedCategory;
+            var matchesSearch =
+                credentialName.includes(
+                    searchValue
+                );
 
-        if (matchesSearch && matchesCategory) {
+            var matchesCategory =
+                selectedCategory === "all" ||
+                credentialCategory ===
+                selectedCategory;
 
-            card.style.display = "block";
-            visibleCards++;
 
-        } else {
+            if (
+                matchesSearch &&
+                matchesCategory
+            ) {
 
-            card.style.display = "none";
+                card.style.display =
+                    "block";
 
+                visibleCards++;
+
+            } else {
+
+                card.style.display =
+                    "none";
+            }
         }
+    );
 
-    });
 
+    if (emptyCredentialMessage) {
 
-    // Show empty message
-
-    if (visibleCards === 0) {
-
-        emptyCredentialMessage.style.display = "block";
-
-    } else {
-
-        emptyCredentialMessage.style.display = "none";
-
+        emptyCredentialMessage.style.display =
+            visibleCards === 0
+                ? "block"
+                : "none";
     }
-
 }
 
 
@@ -431,7 +633,6 @@ if (credentialSearch) {
         "input",
         filterCredentials
     );
-
 }
 
 
@@ -443,7 +644,6 @@ if (credentialCategoryFilter) {
         "change",
         filterCredentials
     );
-
 }
 
 
@@ -451,200 +651,114 @@ if (credentialCategoryFilter) {
 // COPY TEXT FUNCTION
 // ======================================
 
-function copyText(text, message) {
+function copyText(
+    text,
+    successMessage,
+    notificationTitle,
+    notificationMessage,
+    notificationType
+) {
 
-    navigator.clipboard.writeText(text)
-        .then(function () {
+    if (
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ) {
 
-            alert(message);
+        navigator.clipboard
+            .writeText(text)
 
-        })
-        .catch(function () {
+            .then(function () {
 
-            alert("Unable to copy.");
+                alert(successMessage);
 
-        });
+                addVaultNotification(
+                    notificationTitle,
+                    notificationMessage,
+                    notificationType
+                );
+            })
 
+            .catch(function () {
+
+                alert(
+                    "Unable to copy."
+                );
+            });
+
+        return;
+    }
+
+
+    // Fallback for browsers without clipboard API
+
+    var temporaryInput =
+        document.createElement("textarea");
+
+    temporaryInput.value =
+        text;
+
+    temporaryInput.style.position =
+        "fixed";
+
+    temporaryInput.style.opacity =
+        "0";
+
+    document.body.appendChild(
+        temporaryInput
+    );
+
+    temporaryInput.select();
+
+
+    try {
+
+        document.execCommand("copy");
+
+        alert(successMessage);
+
+        addVaultNotification(
+            notificationTitle,
+            notificationMessage,
+            notificationType
+        );
+
+    } catch (error) {
+
+        alert(
+            "Unable to copy."
+        );
+    }
+
+
+    temporaryInput.remove();
 }
 
 
 // ======================================
-// CARD BUTTON ACTIONS
+// COPY AND PASSWORD ACTIONS
 // ======================================
 
-document.addEventListener("click", function (event) {
+document.addEventListener(
+    "click",
+    function (event) {
 
-    // Find the clicked button
+        var button =
+            event.target.closest("button");
 
-    var button = event.target.closest("button");
-
-    if (!button) {
-        return;
-    }
-
-
-    // Find the credential card
-
-    var credentialCard =
-        button.closest(".credential-card");
-
-    if (!credentialCard) {
-        return;
-    }
-
-
-    // Get username and password
-
-    var usernameElement =
-        credentialCard.querySelector(".username-value");
-
-    var passwordElement =
-        credentialCard.querySelector(".password-value");
-
-
-    // ======================================
-    // COPY USERNAME
-    // ======================================
-
-    if (
-        button.classList.contains(
-            "copy-username-button"
-        )
-    ) {
-
-        var username =
-            usernameElement.innerText.trim();
-
-        copyText(
-            username,
-            "Username copied successfully!"
-        );
-
-    }
-
-
-    // ======================================
-    // COPY PASSWORD
-    // ======================================
-
-    if (
-        button.classList.contains(
-            "copy-password-button"
-        )
-    ) {
-
-        var password =
-            passwordElement.getAttribute(
-                "data-password"
-            );
-
-        copyText(
-            password,
-            "Password copied successfully!"
-        );
-
-    }
-
-
-    // ======================================
-    // SHOW OR HIDE CARD PASSWORD
-    // ======================================
-
-    if (
-        button.classList.contains(
-            "show-password-button"
-        )
-    ) {
-
-        var actualPassword =
-            passwordElement.getAttribute(
-                "data-password"
-            );
-
-        var eyeIcon =
-            button.querySelector("i");
-
-
-        // Password currently hidden
-
-        if (
-            passwordElement.innerText.trim() ===
-            "••••••••••"
-        ) {
-
-            passwordElement.innerText =
-                actualPassword;
-
-            eyeIcon.classList.remove("fa-eye");
-
-            eyeIcon.classList.add(
-                "fa-eye-slash"
-            );
-
-            button.title = "Hide password";
-
+        if (!button) {
+            return;
         }
 
-        // Password currently visible
 
-        else {
-
-            passwordElement.innerText =
-                "••••••••••";
-
-            eyeIcon.classList.remove(
-                "fa-eye-slash"
+        var credentialCard =
+            button.closest(
+                ".credential-card"
             );
 
-            eyeIcon.classList.add("fa-eye");
-
-            button.title = "Show password";
-
+        if (!credentialCard) {
+            return;
         }
 
-    }
-
-});
-
-// ======================================
-// EDIT AND DELETE CREDENTIAL
-// ======================================
-
-document.addEventListener("click", function (event) {
-
-    var button = event.target.closest("button");
-
-    if (!button) {
-        return;
-    }
-
-    var credentialCard =
-        button.closest(".credential-card");
-
-    if (!credentialCard) {
-        return;
-    }
-
-
-    // ======================================
-    // EDIT CREDENTIAL
-    // ======================================
-
-    if (
-        button.classList.contains(
-            "edit-credential-button"
-        )
-    ) {
-
-        var titleElement =
-            credentialCard.querySelector(
-                ".credential-title h3"
-            );
-
-        var categoryElement =
-            credentialCard.querySelector(
-                ".credential-title span"
-            );
 
         var usernameElement =
             credentialCard.querySelector(
@@ -656,171 +770,449 @@ document.addEventListener("click", function (event) {
                 ".password-value"
             );
 
-
-        var currentWebsite =
-            titleElement.innerText.trim();
-
-        var currentCategory =
-            categoryElement.innerText.trim();
-
-        var currentUsername =
-            usernameElement.innerText.trim();
-
-        var currentPassword =
-            passwordElement.getAttribute(
-                "data-password"
-            );
-
-
-        var newWebsite =
-            prompt(
-                "Enter website or app name:",
-                currentWebsite
-            );
-
-        if (
-            newWebsite === null ||
-            newWebsite.trim() === ""
-        ) {
-            return;
-        }
-
-
-        var newCategory =
-            prompt(
-                "Enter category:",
-                currentCategory
-            );
-
-        if (
-            newCategory === null ||
-            newCategory.trim() === ""
-        ) {
-            return;
-        }
-
-
-        var newUsername =
-            prompt(
-                "Enter username or email:",
-                currentUsername
-            );
-
-        if (
-            newUsername === null ||
-            newUsername.trim() === ""
-        ) {
-            return;
-        }
-
-
-        var newPassword =
-            prompt(
-                "Enter password:",
-                currentPassword
-            );
-
-        if (
-            newPassword === null ||
-            newPassword.trim() === ""
-        ) {
-            return;
-        }
-
-
-        titleElement.innerText =
-            newWebsite.trim();
-
-        categoryElement.innerText =
-            newCategory.trim();
-
-        usernameElement.innerText =
-            newUsername.trim();
-
-        passwordElement.setAttribute(
-            "data-password",
-            newPassword.trim()
-        );
-
-        passwordElement.innerText =
-            "••••••••••";
-
-
-        credentialCard.setAttribute(
-            "data-name",
-            newWebsite.toLowerCase()
-        );
-
-        credentialCard.setAttribute(
-            "data-category",
-            newCategory
-                .toLowerCase()
-                .replaceAll(" ", "")
-        );
-
-
-        var eyeButton =
-            credentialCard.querySelector(
-                ".show-password-button"
-            );
-
-        var eyeIcon =
-            eyeButton.querySelector("i");
-
-        eyeIcon.classList.remove(
-            "fa-eye-slash"
-        );
-
-        eyeIcon.classList.add(
-            "fa-eye"
-        );
-
-
-        alert(
-            "Credential updated successfully!"
-        );
-
-        filterCredentials();
-
-    }
-
-
-    // ======================================
-    // DELETE CREDENTIAL
-    // ======================================
-
-    if (
-        button.classList.contains(
-            "delete-credential-button"
-        )
-    ) {
-
-        var credentialName =
+        var websiteElement =
             credentialCard.querySelector(
                 ".credential-title h3"
-            ).innerText;
-
-        var confirmDelete =
-            confirm(
-                "Are you sure you want to delete " +
-                credentialName +
-                "?"
             );
 
-        if (confirmDelete) {
+        var websiteName =
+            websiteElement
+                ? websiteElement.innerText.trim()
+                : "Credential";
 
-            credentialCard.remove();
 
-            updateCredentialCount();
+        // ======================================
+        // COPY USERNAME
+        // ======================================
+
+        if (
+            button.classList.contains(
+                "copy-username-button"
+            )
+        ) {
+
+            var username =
+                usernameElement
+                    ? usernameElement.innerText.trim()
+                    : "";
+
+            copyText(
+
+                username,
+
+                "Username copied successfully!",
+
+                "Username Copied",
+
+                websiteName +
+                " username was copied to clipboard.",
+
+                "success"
+
+            );
+
+            return;
+        }
+
+
+        // ======================================
+        // COPY PASSWORD
+        // ======================================
+
+        if (
+            button.classList.contains(
+                "copy-password-button"
+            )
+        ) {
+
+            var password =
+                passwordElement
+                    ? passwordElement.getAttribute(
+                        "data-password"
+                    )
+                    : "";
+
+            copyText(
+
+                password,
+
+                "Password copied successfully!",
+
+                "Password Copied",
+
+                websiteName +
+                " password was copied securely.",
+
+                "security"
+
+            );
+
+            return;
+        }
+
+
+        // ======================================
+        // SHOW OR HIDE CARD PASSWORD
+        // ======================================
+
+        if (
+            button.classList.contains(
+                "show-password-button"
+            )
+        ) {
+
+            if (!passwordElement) {
+                return;
+            }
+
+
+            var actualPassword =
+                passwordElement.getAttribute(
+                    "data-password"
+                );
+
+            var eyeIcon =
+                button.querySelector("i");
+
+
+            if (
+                passwordElement.innerText.trim() ===
+                "••••••••••"
+            ) {
+
+                passwordElement.innerText =
+                    actualPassword;
+
+                if (eyeIcon) {
+
+                    eyeIcon.classList.remove(
+                        "fa-eye"
+                    );
+
+                    eyeIcon.classList.add(
+                        "fa-eye-slash"
+                    );
+                }
+
+                button.title =
+                    "Hide password";
+
+            } else {
+
+                passwordElement.innerText =
+                    "••••••••••";
+
+                if (eyeIcon) {
+
+                    eyeIcon.classList.remove(
+                        "fa-eye-slash"
+                    );
+
+                    eyeIcon.classList.add(
+                        "fa-eye"
+                    );
+                }
+
+                button.title =
+                    "Show password";
+            }
+
+            return;
+        }
+    }
+);
+
+
+// ======================================
+// EDIT AND DELETE CREDENTIAL
+// ======================================
+
+document.addEventListener(
+    "click",
+    function (event) {
+
+        var button =
+            event.target.closest("button");
+
+        if (!button) {
+            return;
+        }
+
+
+        var credentialCard =
+            button.closest(
+                ".credential-card"
+            );
+
+        if (!credentialCard) {
+            return;
+        }
+
+
+        // ======================================
+        // EDIT CREDENTIAL
+        // ======================================
+
+        if (
+            button.classList.contains(
+                "edit-credential-button"
+            )
+        ) {
+
+            var titleElement =
+                credentialCard.querySelector(
+                    ".credential-title h3"
+                );
+
+            var categoryElement =
+                credentialCard.querySelector(
+                    ".credential-title span"
+                );
+
+            var usernameElement =
+                credentialCard.querySelector(
+                    ".username-value"
+                );
+
+            var passwordElement =
+                credentialCard.querySelector(
+                    ".password-value"
+                );
+
+
+            var currentWebsite =
+                titleElement
+                    ? titleElement.innerText.trim()
+                    : "";
+
+            var currentCategory =
+                categoryElement
+                    ? categoryElement.innerText.trim()
+                    : "";
+
+            var currentUsername =
+                usernameElement
+                    ? usernameElement.innerText.trim()
+                    : "";
+
+            var currentPassword =
+                passwordElement
+                    ? passwordElement.getAttribute(
+                        "data-password"
+                    )
+                    : "";
+
+
+            var newWebsite =
+                prompt(
+                    "Enter website or app name:",
+                    currentWebsite
+                );
+
+            if (
+                newWebsite === null ||
+                newWebsite.trim() === ""
+            ) {
+                return;
+            }
+
+
+            var newCategory =
+                prompt(
+                    "Enter category:",
+                    currentCategory
+                );
+
+            if (
+                newCategory === null ||
+                newCategory.trim() === ""
+            ) {
+                return;
+            }
+
+
+            var newUsername =
+                prompt(
+                    "Enter username or email:",
+                    currentUsername
+                );
+
+            if (
+                newUsername === null ||
+                newUsername.trim() === ""
+            ) {
+                return;
+            }
+
+
+            var newPassword =
+                prompt(
+                    "Enter password:",
+                    currentPassword
+                );
+
+            if (
+                newPassword === null ||
+                newPassword.trim() === ""
+            ) {
+                return;
+            }
+
+
+            titleElement.innerText =
+                newWebsite.trim();
+
+            categoryElement.innerText =
+                newCategory.trim();
+
+            usernameElement.innerText =
+                newUsername.trim();
+
+            passwordElement.setAttribute(
+                "data-password",
+                newPassword.trim()
+            );
+
+            passwordElement.innerText =
+                "••••••••••";
+
+
+            credentialCard.setAttribute(
+                "data-name",
+                newWebsite
+                    .trim()
+                    .toLowerCase()
+            );
+
+            credentialCard.setAttribute(
+                "data-category",
+                newCategory
+                    .trim()
+                    .toLowerCase()
+                    .replaceAll(" ", "")
+            );
+
+
+            var eyeButton =
+                credentialCard.querySelector(
+                    ".show-password-button"
+                );
+
+            var eyeIcon =
+                eyeButton
+                    ? eyeButton.querySelector("i")
+                    : null;
+
+
+            if (eyeIcon) {
+
+                eyeIcon.classList.remove(
+                    "fa-eye-slash"
+                );
+
+                eyeIcon.classList.add(
+                    "fa-eye"
+                );
+            }
+
+
+            if (eyeButton) {
+
+                eyeButton.title =
+                    "Show password";
+            }
+
 
             filterCredentials();
 
-            alert(
-                "Credential deleted successfully!"
+
+            // Updated notification
+
+            addVaultNotification(
+
+                "Credential Updated",
+
+                newWebsite.trim() +
+                " credential was updated successfully.",
+
+                "credential"
+
             );
 
+
+            alert(
+                "Credential updated successfully!"
+            );
+
+            return;
         }
 
-    }
 
-});
+        // ======================================
+        // DELETE CREDENTIAL
+        // ======================================
+
+        if (
+            button.classList.contains(
+                "delete-credential-button"
+            )
+        ) {
+
+            var credentialNameElement =
+                credentialCard.querySelector(
+                    ".credential-title h3"
+                );
+
+            var credentialName =
+                credentialNameElement
+                    ? credentialNameElement.innerText.trim()
+                    : "Credential";
+
+
+            var confirmDelete =
+                confirm(
+                    "Are you sure you want to delete " +
+                    credentialName +
+                    "?"
+                );
+
+
+            if (confirmDelete) {
+
+                credentialCard.remove();
+
+                updateCredentialCount();
+
+                filterCredentials();
+
+
+                // Deleted notification
+
+                addVaultNotification(
+
+                    "Credential Deleted",
+
+                    credentialName +
+                    " credential was deleted.",
+
+                    "delete"
+
+                );
+
+
+                alert(
+                    "Credential deleted successfully!"
+                );
+            }
+        }
+    }
+);
+
+
+// ======================================
+// INITIAL UPDATE
+// ======================================
+
+updateCredentialCount();
+
+filterCredentials();

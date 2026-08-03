@@ -2,31 +2,134 @@
 // GET ELEMENTS
 // =================================
 
-var uploadModal = document.getElementById("uploadModal");
-var openUploadModal = document.getElementById("openUploadModal");
-var closeUploadModal = document.getElementById("closeUploadModal");
-var cancelUploadButton = document.getElementById("cancelUploadButton");
+var uploadModal =
+    document.getElementById("uploadModal");
 
-var uploadForm = document.getElementById("uploadForm");
-var documentTableBody = document.getElementById("documentTableBody");
+var openUploadModal =
+    document.getElementById("openUploadModal");
 
-var documentSearch = document.getElementById("documentSearch");
-var folderFilter = document.getElementById("folderFilter");
-var fileTypeFilter = document.getElementById("fileTypeFilter");
+var closeUploadModal =
+    document.getElementById("closeUploadModal");
+
+var cancelUploadButton =
+    document.getElementById("cancelUploadButton");
+
+var uploadForm =
+    document.getElementById("uploadForm");
+
+var documentTableBody =
+    document.getElementById("documentTableBody");
+
+var documentSearch =
+    document.getElementById("documentSearch");
+
+var folderFilter =
+    document.getElementById("folderFilter");
+
+var fileTypeFilter =
+    document.getElementById("fileTypeFilter");
 
 var emptyDocumentMessage =
     document.getElementById("emptyDocumentMessage");
+
+var documentFile =
+    document.getElementById("documentFile");
+
+var fileUploadText =
+    document.querySelector(".file-upload-box p");
+
+
+// =================================
+// COMMON NOTIFICATION FUNCTION
+// =================================
+
+function addDocumentNotification(
+    title,
+    message,
+    type
+) {
+    if (
+        window.VaultXNotifications &&
+        typeof window.VaultXNotifications.add === "function"
+    ) {
+        window.VaultXNotifications.add(
+            title,
+            message,
+            type
+        );
+    }
+}
+
+
+// =================================
+// RECENT UPLOAD ACTIVITY
+// =================================
+
+function addDocumentUploadActivity(
+    fileName
+) {
+    if (
+        window.VaultXActivity &&
+        typeof window.VaultXActivity.addUpload === "function"
+    ) {
+        window.VaultXActivity.addUpload(
+            fileName
+        );
+
+        return;
+    }
+
+    if (
+        window.VaultXActivity &&
+        typeof window.VaultXActivity.add === "function"
+    ) {
+        window.VaultXActivity.add(
+            fileName,
+            "Document uploaded",
+            "document"
+        );
+    }
+}
+
+
+// =================================
+// PROTECT HTML
+// =================================
+
+function escapeDocumentHtml(value) {
+
+    var element =
+        document.createElement("div");
+
+    element.textContent =
+        String(value);
+
+    return element.innerHTML;
+}
 
 
 // =================================
 // OPEN MODAL
 // =================================
 
-if (openUploadModal) {
-    openUploadModal.addEventListener("click", function () {
-        uploadModal.classList.add("show-modal");
-        document.body.style.overflow = "hidden";
-    });
+if (
+    openUploadModal &&
+    uploadModal
+) {
+    openUploadModal.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            uploadModal.classList.add(
+                "show-modal"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+        }
+    );
 }
 
 
@@ -35,56 +138,107 @@ if (openUploadModal) {
 // =================================
 
 function closeDocumentModal() {
-    uploadModal.classList.remove("show-modal");
-    document.body.style.overflow = "auto";
+
+    if (!uploadModal) {
+        return;
+    }
+
+    uploadModal.classList.remove(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "auto";
 }
+
 
 if (closeUploadModal) {
-    closeUploadModal.addEventListener("click", closeDocumentModal);
+
+    closeUploadModal.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeDocumentModal();
+        }
+    );
 }
 
+
 if (cancelUploadButton) {
-    cancelUploadButton.addEventListener("click", closeDocumentModal);
+
+    cancelUploadButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeDocumentModal();
+        }
+    );
 }
 
 
 // Close modal when clicking outside
 
-window.addEventListener("click", function (event) {
-    if (event.target === uploadModal) {
-        closeDocumentModal();
+window.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            uploadModal &&
+            event.target === uploadModal
+        ) {
+            closeDocumentModal();
+        }
     }
-});
+);
 
 
 // Close modal using Escape key
 
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        closeDocumentModal();
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            uploadModal &&
+            uploadModal.classList.contains(
+                "show-modal"
+            )
+        ) {
+            closeDocumentModal();
+        }
     }
-});
+);
 
 
 // =================================
 // SHOW SELECTED FILE NAME
 // =================================
 
-var documentFile = document.getElementById("documentFile");
-var fileUploadText = document.querySelector(".file-upload-box p");
+if (
+    documentFile &&
+    fileUploadText
+) {
+    documentFile.addEventListener(
+        "change",
+        function () {
 
-if (documentFile && fileUploadText) {
-    documentFile.addEventListener("change", function () {
-
-        if (documentFile.files.length > 0) {
-            fileUploadText.innerText =
-                "Selected: " + documentFile.files[0].name;
-        } else {
-            fileUploadText.innerText =
-                "Click here to select a file from your computer";
+            if (
+                documentFile.files.length > 0
+            ) {
+                fileUploadText.innerText =
+                    "Selected: " +
+                    documentFile.files[0].name;
+            } else {
+                fileUploadText.innerText =
+                    "Click here to select a file from your computer";
+            }
         }
-
-    });
+    );
 }
 
 
@@ -92,156 +246,276 @@ if (documentFile && fileUploadText) {
 // UPLOAD DOCUMENT
 // =================================
 
-if (uploadForm) {
-    uploadForm.addEventListener("submit", function (event) {
+if (
+    uploadForm &&
+    documentTableBody &&
+    documentFile
+) {
+    uploadForm.addEventListener(
+        "submit",
+        function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        var documentName =
-            document.getElementById("documentName").value.trim();
+            var documentNameInput =
+                document.getElementById(
+                    "documentName"
+                );
 
-        var documentFolder =
-            document.getElementById("documentFolder").value;
+            var documentFolderInput =
+                document.getElementById(
+                    "documentFolder"
+                );
 
-        if (documentFile.files.length === 0) {
-            alert("Please choose a document.");
-            return;
-        }
+            var documentName =
+                documentNameInput
+                    ? documentNameInput.value.trim()
+                    : "";
 
-        if (documentName === "") {
-            alert("Please enter document name.");
-            return;
-        }
+            var documentFolder =
+                documentFolderInput
+                    ? documentFolderInput.value
+                    : "";
 
-        if (documentFolder === "") {
-            alert("Please select a folder.");
-            return;
-        }
 
-        var selectedFile = documentFile.files[0];
+            if (
+                documentFile.files.length === 0
+            ) {
+                alert(
+                    "Please choose a document."
+                );
 
-        var fileName = selectedFile.name;
+                return;
+            }
 
-        var fileExtension =
-            fileName.split(".").pop().toLowerCase();
 
-        var fileSize =
-            convertFileSize(selectedFile.size);
+            if (documentName === "") {
 
-        var fileType =
-            getFileType(fileExtension);
+                alert(
+                    "Please enter document name."
+                );
 
-        var iconClass =
-            getDocumentIcon(fileType);
+                return;
+            }
 
-        var colourClass =
-            getDocumentColour(fileType);
 
-        var folderValue =
-            getFolderFilterValue(documentFolder);
+            if (documentFolder === "") {
 
-        var newRow = document.createElement("tr");
+                alert(
+                    "Please select a folder."
+                );
 
-        newRow.className = "document-row";
+                return;
+            }
 
-        newRow.setAttribute(
-            "data-name",
-            documentName.toLowerCase()
-        );
 
-        newRow.setAttribute(
-            "data-type",
-            fileType
-        );
+            var selectedFile =
+                documentFile.files[0];
 
-        newRow.setAttribute(
-            "data-folder",
-            folderValue
-        );
+            var fileName =
+                selectedFile.name;
 
-        newRow.innerHTML = `
-            <td>
-                <div class="document-name">
+            var fileExtension =
+                fileName
+                    .split(".")
+                    .pop()
+                    .toLowerCase();
 
-                    <div class="document-icon ${colourClass}">
-                        <i class="${iconClass}"></i>
+            var fileSize =
+                convertFileSize(
+                    selectedFile.size
+                );
+
+            var fileType =
+                getFileType(
+                    fileExtension
+                );
+
+            var iconClass =
+                getDocumentIcon(
+                    fileType
+                );
+
+            var colourClass =
+                getDocumentColour(
+                    fileType
+                );
+
+            var folderValue =
+                getFolderFilterValue(
+                    documentFolder
+                );
+
+            var fullDocumentName =
+                documentName +
+                "." +
+                fileExtension;
+
+
+            var newRow =
+                document.createElement("tr");
+
+            newRow.className =
+                "document-row";
+
+            newRow.setAttribute(
+                "data-name",
+                fullDocumentName.toLowerCase()
+            );
+
+            newRow.setAttribute(
+                "data-type",
+                fileType
+            );
+
+            newRow.setAttribute(
+                "data-folder",
+                folderValue
+            );
+
+
+            newRow.innerHTML = `
+
+                <td>
+
+                    <div class="document-name">
+
+                        <div class="document-icon ${colourClass}">
+
+                            <i class="${iconClass}"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                ${escapeDocumentHtml(
+                                    fullDocumentName
+                                )}
+                            </strong>
+
+                            <span>
+                                ${getDocumentLabel(
+                                    fileType
+                                )}
+                            </span>
+
+                        </div>
+
                     </div>
 
-                    <div>
-                        <strong>${documentName}.${fileExtension}</strong>
-                        <span>${getDocumentLabel(fileType)}</span>
+                </td>
+
+                <td>
+
+                    <span class="folder-badge">
+
+                        ${escapeDocumentHtml(
+                            documentFolder
+                        )}
+
+                    </span>
+
+                </td>
+
+                <td>
+                    ${escapeDocumentHtml(fileSize)}
+                </td>
+
+                <td>
+                    ${getCurrentDate()}
+                </td>
+
+                <td>
+
+                    <div class="document-actions">
+
+                        <button
+                            type="button"
+                            class="action-button view-button"
+                            title="View">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button download-button"
+                            title="Download">
+
+                            <i class="fa-solid fa-download"></i>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button rename-button"
+                            title="Rename">
+
+                            <i class="fa-regular fa-pen-to-square"></i>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button delete-button"
+                            title="Delete">
+
+                            <i class="fa-regular fa-trash-can"></i>
+
+                        </button>
+
                     </div>
 
-                </div>
-            </td>
+                </td>
+            `;
 
-            <td>
-                <span class="folder-badge">
-                    ${documentFolder}
-                </span>
-            </td>
 
-            <td>${fileSize}</td>
+            documentTableBody.prepend(
+                newRow
+            );
 
-            <td>${getCurrentDate()}</td>
+            updateDocumentCount();
 
-            <td>
-                <div class="document-actions">
+            uploadForm.reset();
 
-                    <button
-                        type="button"
-                        class="action-button view-button"
-                        title="View">
+            if (fileUploadText) {
+                fileUploadText.innerText =
+                    "Click here to select a file from your computer";
+            }
 
-                        <i class="fa-regular fa-eye"></i>
+            closeDocumentModal();
 
-                    </button>
+            filterDocuments();
 
-                    <button
-                        type="button"
-                        class="action-button download-button"
-                        title="Download">
 
-                        <i class="fa-solid fa-download"></i>
+            // Upload Notification
 
-                    </button>
+            addDocumentNotification(
 
-                    <button
-                        type="button"
-                        class="action-button rename-button"
-                        title="Rename">
+                "Document Uploaded",
 
-                        <i class="fa-regular fa-pen-to-square"></i>
+                fullDocumentName +
+                " was uploaded successfully.",
 
-                    </button>
+                "document"
 
-                    <button
-                        type="button"
-                        class="action-button delete-button"
-                        title="Delete">
+            );
 
-                        <i class="fa-regular fa-trash-can"></i>
 
-                    </button>
+            // Recent Activity - Upload மட்டும்
 
-                </div>
-            </td>
-        `;
+            addDocumentUploadActivity(
+                fullDocumentName
+            );
 
-        documentTableBody.prepend(newRow);
 
-        updateDocumentCount();
-
-        uploadForm.reset();
-
-        fileUploadText.innerText =
-            "Click here to select a file from your computer";
-
-        closeDocumentModal();
-
-        alert("Document uploaded successfully!");
-
-    });
+            alert(
+                "Document uploaded successfully!"
+            );
+        }
+    );
 }
 
 
@@ -252,15 +526,22 @@ if (uploadForm) {
 function convertFileSize(bytes) {
 
     if (bytes < 1024) {
+
         return bytes + " Bytes";
     }
 
-    if (bytes < 1024 * 1024) {
-        return (bytes / 1024).toFixed(1) + " KB";
+    if (
+        bytes < 1024 * 1024
+    ) {
+
+        return (
+            bytes / 1024
+        ).toFixed(1) + " KB";
     }
 
     return (
-        bytes / (1024 * 1024)
+        bytes /
+        (1024 * 1024)
     ).toFixed(1) + " MB";
 }
 
@@ -272,6 +553,7 @@ function convertFileSize(bytes) {
 function getFileType(extension) {
 
     if (extension === "pdf") {
+
         return "pdf";
     }
 
@@ -279,14 +561,18 @@ function getFileType(extension) {
         extension === "doc" ||
         extension === "docx"
     ) {
+
         return "doc";
     }
 
     if (
         extension === "jpg" ||
         extension === "jpeg" ||
-        extension === "png"
+        extension === "png" ||
+        extension === "gif" ||
+        extension === "webp"
     ) {
+
         return "image";
     }
 
@@ -301,14 +587,17 @@ function getFileType(extension) {
 function getDocumentIcon(fileType) {
 
     if (fileType === "pdf") {
+
         return "fa-regular fa-file-pdf";
     }
 
     if (fileType === "doc") {
+
         return "fa-regular fa-file-word";
     }
 
     if (fileType === "image") {
+
         return "fa-regular fa-file-image";
     }
 
@@ -323,14 +612,17 @@ function getDocumentIcon(fileType) {
 function getDocumentColour(fileType) {
 
     if (fileType === "pdf") {
+
         return "pdf-document";
     }
 
     if (fileType === "doc") {
+
         return "word-document";
     }
 
     if (fileType === "image") {
+
         return "image-document";
     }
 
@@ -345,14 +637,17 @@ function getDocumentColour(fileType) {
 function getDocumentLabel(fileType) {
 
     if (fileType === "pdf") {
+
         return "PDF Document";
     }
 
     if (fileType === "doc") {
+
         return "Word Document";
     }
 
     if (fileType === "image") {
+
         return "Image File";
     }
 
@@ -366,19 +661,31 @@ function getDocumentLabel(fileType) {
 
 function getFolderFilterValue(folderName) {
 
-    if (folderName === "Personal Documents") {
+    if (
+        folderName ===
+        "Personal Documents"
+    ) {
         return "personal";
     }
 
-    if (folderName === "Education") {
+    if (
+        folderName ===
+        "Education"
+    ) {
         return "education";
     }
 
-    if (folderName === "Financial Records") {
+    if (
+        folderName ===
+        "Financial Records"
+    ) {
         return "financial";
     }
 
-    if (folderName === "Identity Documents") {
+    if (
+        folderName ===
+        "Identity Documents"
+    ) {
         return "identity";
     }
 
@@ -392,9 +699,11 @@ function getFolderFilterValue(folderName) {
 
 function getCurrentDate() {
 
-    var today = new Date();
+    var today =
+        new Date();
 
-    var day = today.getDate();
+    var day =
+        today.getDate();
 
     var months = [
         "Jan",
@@ -411,10 +720,21 @@ function getCurrentDate() {
         "Dec"
     ];
 
-    var month = months[today.getMonth()];
-    var year = today.getFullYear();
+    var month =
+        months[
+            today.getMonth()
+        ];
 
-    return day + " " + month + " " + year;
+    var year =
+        today.getFullYear();
+
+    return (
+        day +
+        " " +
+        month +
+        " " +
+        year
+    );
 }
 
 
@@ -425,12 +745,17 @@ function getCurrentDate() {
 function updateDocumentCount() {
 
     var totalDocuments =
-        document.getElementById("totalDocuments");
+        document.getElementById(
+            "totalDocuments"
+        );
 
     var documentRows =
-        document.querySelectorAll(".document-row");
+        document.querySelectorAll(
+            ".document-row"
+        );
 
     if (totalDocuments) {
+
         totalDocuments.innerText =
             documentRows.length;
     }
@@ -444,77 +769,114 @@ function updateDocumentCount() {
 function filterDocuments() {
 
     var searchValue =
-        documentSearch.value.toLowerCase();
+        documentSearch
+            ? documentSearch.value
+                .trim()
+                .toLowerCase()
+            : "";
 
     var selectedFolder =
-        folderFilter.value;
+        folderFilter
+            ? folderFilter.value
+            : "all";
 
     var selectedType =
-        fileTypeFilter.value;
+        fileTypeFilter
+            ? fileTypeFilter.value
+            : "all";
 
     var documentRows =
-        document.querySelectorAll(".document-row");
+        document.querySelectorAll(
+            ".document-row"
+        );
 
     var visibleCount = 0;
 
-    documentRows.forEach(function (row) {
 
-        var documentName =
-            row.getAttribute("data-name");
+    documentRows.forEach(
+        function (row) {
 
-        var documentFolder =
-            row.getAttribute("data-folder");
+            var documentName =
+                row.getAttribute(
+                    "data-name"
+                ) || "";
 
-        var documentType =
-            row.getAttribute("data-type");
+            var documentFolder =
+                row.getAttribute(
+                    "data-folder"
+                ) || "";
 
-        var matchesSearch =
-            documentName.includes(searchValue);
+            var documentType =
+                row.getAttribute(
+                    "data-type"
+                ) || "";
 
-        var matchesFolder =
-            selectedFolder === "all" ||
-            documentFolder === selectedFolder;
+            var matchesSearch =
+                documentName.includes(
+                    searchValue
+                );
 
-        var matchesType =
-            selectedType === "all" ||
-            documentType === selectedType;
+            var matchesFolder =
+                selectedFolder === "all" ||
+                documentFolder ===
+                selectedFolder;
 
-        if (
-            matchesSearch &&
-            matchesFolder &&
-            matchesType
-        ) {
-            row.style.display = "table-row";
-            visibleCount++;
-        } else {
-            row.style.display = "none";
+            var matchesType =
+                selectedType === "all" ||
+                documentType ===
+                selectedType;
+
+
+            if (
+                matchesSearch &&
+                matchesFolder &&
+                matchesType
+            ) {
+
+                row.style.display =
+                    "table-row";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display =
+                    "none";
+            }
         }
+    );
 
-    });
 
-    if (visibleCount === 0) {
-        emptyDocumentMessage.style.display = "block";
-    } else {
-        emptyDocumentMessage.style.display = "none";
+    if (emptyDocumentMessage) {
+
+        emptyDocumentMessage.style.display =
+            visibleCount === 0
+                ? "block"
+                : "none";
     }
 }
 
 
 if (documentSearch) {
+
     documentSearch.addEventListener(
         "input",
         filterDocuments
     );
 }
 
+
 if (folderFilter) {
+
     folderFilter.addEventListener(
         "change",
         filterDocuments
     );
 }
 
+
 if (fileTypeFilter) {
+
     fileTypeFilter.addEventListener(
         "change",
         filterDocuments
@@ -526,108 +888,218 @@ if (fileTypeFilter) {
 // DOCUMENT ACTIONS
 // =================================
 
-document.addEventListener("click", function (event) {
+document.addEventListener(
+    "click",
+    function (event) {
 
-    var actionButton =
-        event.target.closest(".action-button");
-
-    if (!actionButton) {
-        return;
-    }
-
-    var documentRow =
-        actionButton.closest(".document-row");
-
-    var documentTitle =
-        documentRow.querySelector(
-            ".document-name strong"
-        );
-
-
-    // View
-
-    if (
-        actionButton.classList.contains(
-            "view-button"
-        )
-    ) {
-        alert(
-            "Previewing " +
-            documentTitle.innerText
-        );
-    }
-
-
-    // Download
-
-    if (
-        actionButton.classList.contains(
-            "download-button"
-        )
-    ) {
-        alert(
-            documentTitle.innerText +
-            " download started."
-        );
-    }
-
-
-    // Rename
-
-    if (
-        actionButton.classList.contains(
-            "rename-button"
-        )
-    ) {
-        var currentName =
-            documentTitle.innerText;
-
-        var newName =
-            prompt(
-                "Enter new document name:",
-                currentName
+        var actionButton =
+            event.target.closest(
+                ".action-button"
             );
+
+        if (!actionButton) {
+
+            return;
+        }
+
+
+        var documentRow =
+            actionButton.closest(
+                ".document-row"
+            );
+
+        if (!documentRow) {
+
+            return;
+        }
+
+
+        var documentTitle =
+            documentRow.querySelector(
+                ".document-name strong"
+            );
+
+        if (!documentTitle) {
+
+            return;
+        }
+
+
+        var currentDocumentName =
+            documentTitle.innerText.trim();
+
+
+        // =================================
+        // VIEW
+        // =================================
 
         if (
-            newName !== null &&
-            newName.trim() !== ""
+            actionButton.classList.contains(
+                "view-button"
+            )
         ) {
-            documentTitle.innerText =
-                newName.trim();
 
-            documentRow.setAttribute(
-                "data-name",
-                newName.toLowerCase()
+            addDocumentNotification(
+
+                "Document Viewed",
+
+                currentDocumentName +
+                " was opened for preview.",
+
+                "document"
+
             );
 
-            alert("Document renamed successfully!");
-        }
-    }
-
-
-    // Delete
-
-    if (
-        actionButton.classList.contains(
-            "delete-button"
-        )
-    ) {
-        var confirmDelete =
-            confirm(
-                "Are you sure you want to delete " +
-                documentTitle.innerText +
-                "?"
+            alert(
+                "Previewing " +
+                currentDocumentName
             );
 
-        if (confirmDelete) {
-            documentRow.remove();
+            return;
+        }
 
-            updateDocumentCount();
 
-            filterDocuments();
+        // =================================
+        // DOWNLOAD
+        // =================================
 
-            alert("Document deleted successfully!");
+        if (
+            actionButton.classList.contains(
+                "download-button"
+            )
+        ) {
+
+            addDocumentNotification(
+
+                "Document Downloaded",
+
+                currentDocumentName +
+                " download was started.",
+
+                "document"
+
+            );
+
+            alert(
+                currentDocumentName +
+                " download started."
+            );
+
+            return;
+        }
+
+
+        // =================================
+        // RENAME
+        // =================================
+
+        if (
+            actionButton.classList.contains(
+                "rename-button"
+            )
+        ) {
+
+            var newName =
+                prompt(
+                    "Enter new document name:",
+                    currentDocumentName
+                );
+
+
+            if (
+                newName !== null &&
+                newName.trim() !== ""
+            ) {
+
+                var renamedDocument =
+                    newName.trim();
+
+                documentTitle.innerText =
+                    renamedDocument;
+
+                documentRow.setAttribute(
+                    "data-name",
+                    renamedDocument.toLowerCase()
+                );
+
+
+                addDocumentNotification(
+
+                    "Document Renamed",
+
+                    currentDocumentName +
+                    " was renamed to " +
+                    renamedDocument +
+                    ".",
+
+                    "document"
+
+                );
+
+
+                alert(
+                    "Document renamed successfully!"
+                );
+
+                filterDocuments();
+            }
+
+            return;
+        }
+
+
+        // =================================
+        // DELETE
+        // =================================
+
+        if (
+            actionButton.classList.contains(
+                "delete-button"
+            )
+        ) {
+
+            var confirmDelete =
+                confirm(
+                    "Are you sure you want to delete " +
+                    currentDocumentName +
+                    "?"
+                );
+
+
+            if (confirmDelete) {
+
+                documentRow.remove();
+
+                updateDocumentCount();
+
+                filterDocuments();
+
+
+                addDocumentNotification(
+
+                    "Document Deleted",
+
+                    currentDocumentName +
+                    " was deleted.",
+
+                    "delete"
+
+                );
+
+
+                alert(
+                    "Document deleted successfully!"
+                );
+            }
         }
     }
+);
 
-});
+
+// =================================
+// INITIAL UPDATE
+// =================================
+
+updateDocumentCount();
+
+filterDocuments();
