@@ -5,27 +5,640 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const SETTINGS_KEY = "vaultxSettings";
+    const SETTINGS_KEY =
+        "vaultxSettings";
+
+    const CURRENT_USER_KEY =
+        "vaultxCurrentUser";
+
+    const LOGGED_IN_USER_KEY =
+        "vaultxLoggedInUser";
+
+    const DASHBOARD_STATS_KEY =
+        "vaultxDashboardStats";
 
 
     // ===============================================
-    // Apply Saved Dark Theme
+    // DEFAULT DASHBOARD STATISTICS
+    // ===============================================
+
+    const defaultDashboardStats = {
+        folders: 6,
+        documents: 6,
+        credentials: 6,
+        storageBytes: 0
+    };
+
+
+    // ===============================================
+    // GET CURRENT LOGGED-IN USER
+    // ===============================================
+
+    function getCurrentUser() {
+
+        const sessionUser =
+            sessionStorage.getItem(
+                LOGGED_IN_USER_KEY
+            );
+
+        const localUser =
+            localStorage.getItem(
+                CURRENT_USER_KEY
+            );
+
+        const savedUser =
+            sessionUser || localUser;
+
+        if (!savedUser) {
+            return null;
+        }
+
+        try {
+
+            return JSON.parse(
+                savedUser
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load current user:",
+                error
+            );
+
+            return null;
+        }
+    }
+
+
+    // ===============================================
+    // CREATE USER INITIALS
+    // ===============================================
+
+    function createInitials(name) {
+
+        const words =
+            String(name || "")
+                .trim()
+                .split(/\s+/);
+
+        let initials = "";
+
+        words.forEach(function (word) {
+
+            if (word.length > 0) {
+
+                initials +=
+                    word
+                        .charAt(0)
+                        .toUpperCase();
+            }
+        });
+
+        return (
+            initials.substring(0, 2) ||
+            "U"
+        );
+    }
+
+
+    // ===============================================
+    // GET FIRST NAME
+    // ===============================================
+
+    function getFirstName(name) {
+
+        const cleanName =
+            String(name || "")
+                .trim();
+
+        if (cleanName === "") {
+            return "User";
+        }
+
+        return cleanName
+            .split(/\s+/)[0];
+    }
+
+
+    // ===============================================
+    // LOAD USER INTO TOPBAR
+    // ===============================================
+
+    function loadCurrentUserDetails() {
+
+        const currentUser =
+            getCurrentUser();
+
+        if (!currentUser) {
+
+            console.warn(
+                "No logged-in user found."
+            );
+
+            return;
+        }
+
+        const topUserName =
+            document.getElementById(
+                "topUserName"
+            );
+
+        const topUserAvatar =
+            document.getElementById(
+                "topUserAvatar"
+            );
+
+        const topUserRole =
+            document.getElementById(
+                "topUserRole"
+            );
+
+        const welcomeMessage =
+            document.getElementById(
+                "welcomeMessage"
+            );
+
+        const userName =
+            currentUser.name ||
+            "User";
+
+        const userInitials =
+            currentUser.initials ||
+            createInitials(
+                userName
+            );
+
+
+        if (topUserName) {
+
+            topUserName.textContent =
+                userName;
+        }
+
+
+        if (topUserRole) {
+
+            topUserRole.textContent =
+                currentUser.loginMethod ===
+                "google"
+                    ? "Google User"
+                    : "User";
+        }
+
+
+        if (topUserAvatar) {
+
+            if (currentUser.profileImage) {
+
+                topUserAvatar.innerHTML = `
+                    <img
+                        src="${currentUser.profileImage}"
+                        alt="${userName}">
+                `;
+
+            } else {
+
+                topUserAvatar.textContent =
+                    userInitials;
+            }
+        }
+
+
+        if (welcomeMessage) {
+
+            welcomeMessage.textContent =
+                "Welcome back, " +
+                getFirstName(userName) +
+                "! 👋";
+        }
+    }
+
+
+    loadCurrentUserDetails();
+
+
+    // ===============================================
+    // GET DASHBOARD STATISTICS
+    // ===============================================
+
+    function getDashboardStats() {
+
+        const savedStats =
+            localStorage.getItem(
+                DASHBOARD_STATS_KEY
+            );
+
+        if (!savedStats) {
+
+            saveDashboardStats(
+                defaultDashboardStats
+            );
+
+            return {
+                ...defaultDashboardStats
+            };
+        }
+
+        try {
+
+            const parsedStats =
+                JSON.parse(savedStats);
+
+            return {
+                ...defaultDashboardStats,
+                ...parsedStats
+            };
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load dashboard statistics:",
+                error
+            );
+
+            return {
+                ...defaultDashboardStats
+            };
+        }
+    }
+
+
+    // ===============================================
+    // SAVE DASHBOARD STATISTICS
+    // ===============================================
+
+    function saveDashboardStats(stats) {
+
+        localStorage.setItem(
+            DASHBOARD_STATS_KEY,
+            JSON.stringify(stats)
+        );
+    }
+
+
+    // ===============================================
+    // FORMAT STORAGE SIZE
+    // ===============================================
+
+    function formatStorageSize(bytes) {
+
+        const size =
+            Number(bytes);
+
+        if (
+            Number.isNaN(size) ||
+            size <= 0
+        ) {
+            return "0 MB";
+        }
+
+        const kilobyte =
+            1024;
+
+        const megabyte =
+            kilobyte * 1024;
+
+        const gigabyte =
+            megabyte * 1024;
+
+
+        if (size >= gigabyte) {
+
+            return (
+                size / gigabyte
+            ).toFixed(1) + " GB";
+        }
+
+
+        if (size >= megabyte) {
+
+            return (
+                size / megabyte
+            ).toFixed(1) + " MB";
+        }
+
+
+        if (size >= kilobyte) {
+
+            return (
+                size / kilobyte
+            ).toFixed(1) + " KB";
+        }
+
+
+        return size + " Bytes";
+    }
+
+
+    // ===============================================
+    // FIND DASHBOARD STAT ELEMENT
+    // ===============================================
+
+    function findStatValueByLabel(labelText) {
+
+        const statCards =
+            document.querySelectorAll(
+                ".stat-card"
+            );
+
+        let result =
+            null;
+
+        statCards.forEach(
+            function (card) {
+
+                const label =
+                    card.querySelector("p");
+
+                const value =
+                    card.querySelector("h2");
+
+                if (
+                    label &&
+                    value &&
+                    label.textContent
+                        .trim()
+                        .toLowerCase() ===
+                    labelText.toLowerCase()
+                ) {
+                    result =
+                        value;
+                }
+            }
+        );
+
+        return result;
+    }
+
+
+    // ===============================================
+    // RENDER DASHBOARD STATISTICS
+    // ===============================================
+
+    function renderDashboardStats() {
+
+        const stats =
+            getDashboardStats();
+
+        const folderCountElement =
+            document.getElementById(
+                "dashboardFolderCount"
+            ) ||
+            findStatValueByLabel(
+                "Total Folders"
+            );
+
+        const documentCountElement =
+            document.getElementById(
+                "dashboardDocumentCount"
+            ) ||
+            findStatValueByLabel(
+                "Total Documents"
+            );
+
+        const credentialCountElement =
+            document.getElementById(
+                "dashboardCredentialCount"
+            ) ||
+            findStatValueByLabel(
+                "Saved Credentials"
+            );
+
+        const storageUsedElement =
+            document.getElementById(
+                "dashboardStorageUsed"
+            ) ||
+            findStatValueByLabel(
+                "Storage Used"
+            );
+
+
+        if (folderCountElement) {
+
+            folderCountElement.textContent =
+                Math.max(
+                    0,
+                    Number(stats.folders) || 0
+                );
+        }
+
+
+        if (documentCountElement) {
+
+            documentCountElement.textContent =
+                Math.max(
+                    0,
+                    Number(stats.documents) || 0
+                );
+        }
+
+
+        if (credentialCountElement) {
+
+            credentialCountElement.textContent =
+                Math.max(
+                    0,
+                    Number(stats.credentials) || 0
+                );
+        }
+
+
+        if (storageUsedElement) {
+
+            storageUsedElement.textContent =
+                formatStorageSize(
+                    stats.storageBytes
+                );
+        }
+    }
+
+
+    // ===============================================
+    // UPDATE ONE DASHBOARD STAT
+    // ===============================================
+
+    function updateDashboardStat(
+        statName,
+        amount
+    ) {
+
+        const allowedStats = [
+            "folders",
+            "documents",
+            "credentials",
+            "storageBytes"
+        ];
+
+        if (
+            !allowedStats.includes(
+                statName
+            )
+        ) {
+            return;
+        }
+
+        const stats =
+            getDashboardStats();
+
+        const currentValue =
+            Number(
+                stats[statName]
+            ) || 0;
+
+        const changeAmount =
+            Number(amount) || 0;
+
+        stats[statName] =
+            Math.max(
+                0,
+                currentValue +
+                changeAmount
+            );
+
+        saveDashboardStats(
+            stats
+        );
+
+        renderDashboardStats();
+    }
+
+
+    // ===============================================
+    // SET DASHBOARD STAT
+    // ===============================================
+
+    function setDashboardStat(
+        statName,
+        value
+    ) {
+
+        const allowedStats = [
+            "folders",
+            "documents",
+            "credentials",
+            "storageBytes"
+        ];
+
+        if (
+            !allowedStats.includes(
+                statName
+            )
+        ) {
+            return;
+        }
+
+        const stats =
+            getDashboardStats();
+
+        stats[statName] =
+            Math.max(
+                0,
+                Number(value) || 0
+            );
+
+        saveDashboardStats(
+            stats
+        );
+
+        renderDashboardStats();
+    }
+
+
+    // ===============================================
+    // GLOBAL DASHBOARD STATISTICS API
+    // ===============================================
+
+    window.VaultXDashboardStats = {
+
+        get:
+            getDashboardStats,
+
+        render:
+            renderDashboardStats,
+
+        increment:
+            function (
+                statName,
+                amount = 1
+            ) {
+
+                updateDashboardStat(
+                    statName,
+                    Math.abs(
+                        Number(amount) || 1
+                    )
+                );
+            },
+
+        decrement:
+            function (
+                statName,
+                amount = 1
+            ) {
+
+                updateDashboardStat(
+                    statName,
+                    -Math.abs(
+                        Number(amount) || 1
+                    )
+                );
+            },
+
+        set:
+            setDashboardStat,
+
+        addStorage:
+            function (bytes) {
+
+                updateDashboardStat(
+                    "storageBytes",
+                    Number(bytes) || 0
+                );
+            },
+
+        removeStorage:
+            function (bytes) {
+
+                updateDashboardStat(
+                    "storageBytes",
+                    -Math.abs(
+                        Number(bytes) || 0
+                    )
+                );
+            }
+    };
+
+
+    renderDashboardStats();
+
+
+    // ===============================================
+    // APPLY SAVED DARK THEME
     // ===============================================
 
     function applySavedTheme() {
 
         const savedSettingsData =
-            localStorage.getItem(SETTINGS_KEY);
+            localStorage.getItem(
+                SETTINGS_KEY
+            );
 
         if (!savedSettingsData) {
-            document.body.classList.remove("dark-mode");
+
+            document.body.classList.remove(
+                "dark-mode"
+            );
+
             return;
         }
 
         try {
 
             const savedSettings =
-                JSON.parse(savedSettingsData);
+                JSON.parse(
+                    savedSettingsData
+                );
 
             document.body.classList.toggle(
                 "dark-mode",
@@ -39,28 +652,40 @@ document.addEventListener("DOMContentLoaded", function () {
                 error
             );
 
-            document.body.classList.remove("dark-mode");
+            document.body.classList.remove(
+                "dark-mode"
+            );
         }
     }
+
 
     applySavedTheme();
 
 
     // ===============================================
-    // Mobile Sidebar
+    // MOBILE SIDEBAR
     // ===============================================
 
     const menuButton =
-        document.getElementById("menuButton");
+        document.getElementById(
+            "menuButton"
+        );
 
     const sidebar =
-        document.querySelector(".sidebar");
+        document.querySelector(
+            ".sidebar"
+        );
 
     const menuLinks =
-        document.querySelectorAll(".menu-link");
+        document.querySelectorAll(
+            ".menu-link"
+        );
 
 
-    if (menuButton && sidebar) {
+    if (
+        menuButton &&
+        sidebar
+    ) {
 
         menuButton.addEventListener(
             "click",
@@ -77,23 +702,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    menuLinks.forEach(function (menuLink) {
+    menuLinks.forEach(
+        function (menuLink) {
 
-        menuLink.addEventListener(
-            "click",
-            function () {
+            menuLink.addEventListener(
+                "click",
+                function () {
 
-                if (
-                    window.innerWidth <= 800 &&
-                    sidebar
-                ) {
-                    sidebar.classList.remove(
-                        "show-sidebar"
-                    );
+                    if (
+                        window.innerWidth <= 800 &&
+                        sidebar
+                    ) {
+
+                        sidebar.classList.remove(
+                            "show-sidebar"
+                        );
+                    }
                 }
-            }
-        );
-    });
+            );
+        }
+    );
 
 
     document.addEventListener(
@@ -109,16 +737,21 @@ document.addEventListener("DOMContentLoaded", function () {
             ) {
 
                 const clickedInsideSidebar =
-                    sidebar.contains(event.target);
+                    sidebar.contains(
+                        event.target
+                    );
 
                 const clickedMenuButton =
                     menuButton &&
-                    menuButton.contains(event.target);
+                    menuButton.contains(
+                        event.target
+                    );
 
                 if (
                     !clickedInsideSidebar &&
                     !clickedMenuButton
                 ) {
+
                     sidebar.classList.remove(
                         "show-sidebar"
                     );
@@ -136,6 +769,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 window.innerWidth > 800 &&
                 sidebar
             ) {
+
                 sidebar.classList.remove(
                     "show-sidebar"
                 );
@@ -145,17 +779,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Dashboard Search
+    // DASHBOARD SEARCH
     // ===============================================
 
     const dashboardSearch =
         document.getElementById(
             "dashboardSearch"
-        );
-
-    const searchableItems =
-        document.querySelectorAll(
-            ".stat-card, .activity-item, .quick-action"
         );
 
 
@@ -170,6 +799,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 .trim()
                 .toLowerCase();
 
+        const searchableItems =
+            document.querySelectorAll(
+                ".stat-card, .activity-item, .quick-action"
+            );
+
         searchableItems.forEach(
             function (item) {
 
@@ -180,7 +814,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 item.style.display =
                     searchValue === "" ||
-                    itemText.includes(searchValue)
+                    itemText.includes(
+                        searchValue
+                    )
                         ? ""
                         : "none";
             }
@@ -198,54 +834,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Recent Activity Buttons
+    // RECENT ACTIVITY BUTTONS
     // ===============================================
 
-    const moreButtons =
-        document.querySelectorAll(
-            ".more-button"
-        );
+    document.addEventListener(
+        "click",
+        function (event) {
 
-    moreButtons.forEach(
-        function (moreButton) {
+            const moreButton =
+                event.target.closest(
+                    ".more-button"
+                );
 
-            moreButton.addEventListener(
-                "click",
-                function (event) {
+            if (!moreButton) {
+                return;
+            }
 
-                    event.preventDefault();
+            const activityItem =
+                moreButton.closest(
+                    ".activity-item"
+                );
 
-                    const activityItem =
-                        moreButton.closest(
-                            ".activity-item"
-                        );
+            if (!activityItem) {
+                return;
+            }
 
-                    if (!activityItem) {
-                        return;
-                    }
+            const fileNameElement =
+                activityItem.querySelector(
+                    ".activity-details strong"
+                );
 
-                    const fileNameElement =
-                        activityItem.querySelector(
-                            ".activity-details strong"
-                        );
+            const fileName =
+                fileNameElement
+                    ? fileNameElement
+                        .textContent
+                        .trim()
+                    : "This item";
 
-                    const fileName =
-                        fileNameElement
-                            ? fileNameElement.textContent.trim()
-                            : "This item";
-
-                    alert(
-                        fileName +
-                        " options coming soon."
-                    );
-                }
+            alert(
+                fileName +
+                " options coming soon."
             );
         }
     );
 
 
     // ===============================================
-    // Quick Actions
+    // QUICK ACTIONS
     // ===============================================
 
     const quickActionLinks =
@@ -264,6 +899,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         window.innerWidth <= 800 &&
                         sidebar
                     ) {
+
                         sidebar.classList.remove(
                             "show-sidebar"
                         );
@@ -275,7 +911,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Logout
+    // SYNC STATS BETWEEN OPEN TABS
+    // ===============================================
+
+    window.addEventListener(
+        "storage",
+        function (event) {
+
+            if (
+                event.key ===
+                DASHBOARD_STATS_KEY
+            ) {
+
+                renderDashboardStats();
+            }
+        }
+    );
+
+
+    // ===============================================
+    // LOGOUT
     // ===============================================
 
     const logoutLink =
@@ -287,15 +942,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         logoutLink.addEventListener(
             "click",
-            function () {
+            function (event) {
+
+                event.preventDefault();
 
                 sessionStorage.removeItem(
-                    "vaultxLoggedInUser"
+                    LOGGED_IN_USER_KEY
                 );
 
                 localStorage.removeItem(
-                    "vaultxCurrentUser"
+                    CURRENT_USER_KEY
                 );
+
+                window.location.href =
+                    "login.html";
             }
         );
     }

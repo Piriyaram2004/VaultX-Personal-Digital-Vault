@@ -1,3 +1,9 @@
+// ===============================================
+// VaultX - Document Management
+// documents.js
+// ===============================================
+
+
 // =================================
 // GET ELEMENTS
 // =================================
@@ -50,7 +56,8 @@ function addDocumentNotification(
 ) {
     if (
         window.VaultXNotifications &&
-        typeof window.VaultXNotifications.add === "function"
+        typeof window.VaultXNotifications.add ===
+        "function"
     ) {
         window.VaultXNotifications.add(
             title,
@@ -70,7 +77,8 @@ function addDocumentUploadActivity(
 ) {
     if (
         window.VaultXActivity &&
-        typeof window.VaultXActivity.addUpload === "function"
+        typeof window.VaultXActivity.addUpload ===
+        "function"
     ) {
         window.VaultXActivity.addUpload(
             fileName
@@ -81,7 +89,8 @@ function addDocumentUploadActivity(
 
     if (
         window.VaultXActivity &&
-        typeof window.VaultXActivity.add === "function"
+        typeof window.VaultXActivity.add ===
+        "function"
     ) {
         window.VaultXActivity.add(
             fileName,
@@ -321,9 +330,12 @@ if (
                     .pop()
                     .toLowerCase();
 
+            var fileSizeBytes =
+                selectedFile.size;
+
             var fileSize =
                 convertFileSize(
-                    selectedFile.size
+                    fileSizeBytes
                 );
 
             var fileType =
@@ -373,6 +385,11 @@ if (
                 folderValue
             );
 
+            newRow.setAttribute(
+                "data-size-bytes",
+                fileSizeBytes
+            );
+
 
             newRow.innerHTML = `
 
@@ -418,7 +435,7 @@ if (
 
                 </td>
 
-                <td>
+                <td class="document-size">
                     ${escapeDocumentHtml(fileSize)}
                 </td>
 
@@ -476,14 +493,18 @@ if (
                 newRow
             );
 
+
             updateDocumentCount();
 
             uploadForm.reset();
 
+
             if (fileUploadText) {
+
                 fileUploadText.innerText =
                     "Click here to select a file from your computer";
             }
+
 
             closeDocumentModal();
 
@@ -493,18 +514,14 @@ if (
             // Upload Notification
 
             addDocumentNotification(
-
                 "Document Uploaded",
-
                 fullDocumentName +
                 " was uploaded successfully.",
-
                 "document"
-
             );
 
 
-            // Recent Activity - Upload மட்டும்
+            // Recent Activity
 
             addDocumentUploadActivity(
                 fullDocumentName
@@ -525,24 +542,155 @@ if (
 
 function convertFileSize(bytes) {
 
-    if (bytes < 1024) {
+    var size =
+        Number(bytes) || 0;
 
-        return bytes + " Bytes";
+    if (size < 1024) {
+
+        return size + " Bytes";
     }
 
     if (
-        bytes < 1024 * 1024
+        size < 1024 * 1024
     ) {
 
         return (
-            bytes / 1024
+            size / 1024
         ).toFixed(1) + " KB";
     }
 
+    if (
+        size < 1024 * 1024 * 1024
+    ) {
+
+        return (
+            size /
+            (1024 * 1024)
+        ).toFixed(1) + " MB";
+    }
+
     return (
-        bytes /
-        (1024 * 1024)
-    ).toFixed(1) + " MB";
+        size /
+        (1024 * 1024 * 1024)
+    ).toFixed(1) + " GB";
+}
+
+
+// =================================
+// CONVERT DISPLAY SIZE TO BYTES
+// =================================
+
+function convertDisplaySizeToBytes(
+    sizeText
+) {
+
+    var cleanText =
+        String(sizeText || "")
+            .trim()
+            .toUpperCase();
+
+    var numericValue =
+        parseFloat(cleanText);
+
+    if (
+        Number.isNaN(numericValue)
+    ) {
+        return 0;
+    }
+
+
+    if (
+        cleanText.includes("GB")
+    ) {
+        return Math.round(
+            numericValue *
+            1024 *
+            1024 *
+            1024
+        );
+    }
+
+
+    if (
+        cleanText.includes("MB")
+    ) {
+        return Math.round(
+            numericValue *
+            1024 *
+            1024
+        );
+    }
+
+
+    if (
+        cleanText.includes("KB")
+    ) {
+        return Math.round(
+            numericValue *
+            1024
+        );
+    }
+
+
+    return Math.round(
+        numericValue
+    );
+}
+
+
+// =================================
+// GET ROW SIZE BYTES
+// =================================
+
+function getDocumentRowSizeBytes(
+    documentRow
+) {
+
+    if (!documentRow) {
+        return 0;
+    }
+
+
+    var savedSizeBytes =
+        Number(
+            documentRow.getAttribute(
+                "data-size-bytes"
+            )
+        );
+
+
+    if (
+        !Number.isNaN(savedSizeBytes) &&
+        savedSizeBytes > 0
+    ) {
+        return savedSizeBytes;
+    }
+
+
+    var cells =
+        documentRow.querySelectorAll(
+            "td"
+        );
+
+    var sizeText =
+        cells.length >= 3
+            ? cells[2].textContent.trim()
+            : "0";
+
+
+    var calculatedBytes =
+        convertDisplaySizeToBytes(
+            sizeText
+        );
+
+
+    documentRow.setAttribute(
+        "data-size-bytes",
+        calculatedBytes
+    );
+
+
+    return calculatedBytes;
 }
 
 
@@ -739,7 +887,7 @@ function getCurrentDate() {
 
 
 // =================================
-// UPDATE DOCUMENT COUNT
+// UPDATE DOCUMENT COUNT & STORAGE
 // =================================
 
 function updateDocumentCount() {
@@ -754,10 +902,46 @@ function updateDocumentCount() {
             ".document-row"
         );
 
+    var documentCount =
+        documentRows.length;
+
+    var totalStorageBytes =
+        0;
+
+
+    documentRows.forEach(
+        function (documentRow) {
+
+            totalStorageBytes +=
+                getDocumentRowSizeBytes(
+                    documentRow
+                );
+        }
+    );
+
+
     if (totalDocuments) {
 
         totalDocuments.innerText =
-            documentRows.length;
+            documentCount;
+    }
+
+
+    if (
+        window.VaultXDashboardStats &&
+        typeof window.VaultXDashboardStats.set ===
+        "function"
+    ) {
+
+        window.VaultXDashboardStats.set(
+            "documents",
+            documentCount
+        );
+
+        window.VaultXDashboardStats.set(
+            "storageBytes",
+            totalStorageBytes
+        );
     }
 }
 
@@ -790,7 +974,8 @@ function filterDocuments() {
             ".document-row"
         );
 
-    var visibleCount = 0;
+    var visibleCount =
+        0;
 
 
     documentRows.forEach(
@@ -898,7 +1083,6 @@ document.addEventListener(
             );
 
         if (!actionButton) {
-
             return;
         }
 
@@ -909,7 +1093,6 @@ document.addEventListener(
             );
 
         if (!documentRow) {
-
             return;
         }
 
@@ -920,7 +1103,6 @@ document.addEventListener(
             );
 
         if (!documentTitle) {
-
             return;
         }
 
@@ -940,14 +1122,10 @@ document.addEventListener(
         ) {
 
             addDocumentNotification(
-
                 "Document Viewed",
-
                 currentDocumentName +
                 " was opened for preview.",
-
                 "document"
-
             );
 
             alert(
@@ -970,14 +1148,10 @@ document.addEventListener(
         ) {
 
             addDocumentNotification(
-
                 "Document Downloaded",
-
                 currentDocumentName +
                 " download was started.",
-
                 "document"
-
             );
 
             alert(
@@ -1024,16 +1198,12 @@ document.addEventListener(
 
 
                 addDocumentNotification(
-
                     "Document Renamed",
-
                     currentDocumentName +
                     " was renamed to " +
                     renamedDocument +
                     ".",
-
                     "document"
-
                 );
 
 
@@ -1076,14 +1246,10 @@ document.addEventListener(
 
 
                 addDocumentNotification(
-
                     "Document Deleted",
-
                     currentDocumentName +
                     " was deleted.",
-
                     "delete"
-
                 );
 
 
