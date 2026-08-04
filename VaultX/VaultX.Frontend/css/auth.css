@@ -469,3 +469,60 @@ form label {
     font-weight: 400;
     cursor: pointer;
 }
+
+/* =====================================
+   FORGOT PASSWORD PAGE
+===================================== */
+
+#forgotPasswordForm {
+    margin-top: 20px;
+}
+
+#forgotPasswordForm .input-box {
+    margin-bottom: 20px;
+}
+
+#forgotPasswordForm .login-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#forgotPasswordForm .login-btn i {
+    margin-right: 8px;
+}
+
+.login-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.register {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.register a {
+    color: #5b5ce2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+body.dark-mode .login-card p {
+    color: #b5b5b5;
+}
+
+body.dark-mode .register {
+    color: #d5d5d5;
+}
+
+body.dark-mode .register a {
+    color: #8ea6ff;
+}
