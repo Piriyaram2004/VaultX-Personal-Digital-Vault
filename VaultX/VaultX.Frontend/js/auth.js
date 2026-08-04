@@ -133,3 +133,63 @@ if (registerForm) {
 
     });
 }
+
+// ======================================
+// GOOGLE LOGIN (Demo)
+// ======================================
+
+var googleLoginButton =
+    document.getElementById("googleLoginButton");
+
+if (googleLoginButton) {
+
+    googleLoginButton.addEventListener(
+        "click",
+        function () {
+
+            googleLoginButton.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Signing in...
+            `;
+
+            googleLoginButton.disabled = true;
+
+            setTimeout(function () {
+
+                var googleUser = {
+
+                    name: "Google User",
+
+                    email: "googleuser@gmail.com",
+
+                    loginMethod: "google"
+
+                };
+
+
+                // Save login session
+
+                localStorage.setItem(
+                    "vaultxCurrentUser",
+                    JSON.stringify(googleUser)
+                );
+
+                sessionStorage.setItem(
+                    "vaultxLoggedInUser",
+                    JSON.stringify(googleUser)
+                );
+
+
+                alert(
+                    "Google login successful!"
+                );
+
+                window.location.href =
+                    "dashboard.html";
+
+            }, 1200);
+
+        }
+    );
+
+}
