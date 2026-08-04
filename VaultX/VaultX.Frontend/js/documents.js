@@ -44,6 +44,70 @@ var documentFile =
 var fileUploadText =
     document.querySelector(".file-upload-box p");
 
+    // =================================
+// RENAME DOCUMENT MODAL
+// =================================
+
+var renameDocumentModal =
+    document.getElementById(
+        "renameDocumentModal"
+    );
+
+var renameDocumentInput =
+    document.getElementById(
+        "renameDocumentInput"
+    );
+
+var closeRenameDocumentModal =
+    document.getElementById(
+        "closeRenameDocumentModal"
+    );
+
+var cancelRenameDocumentButton =
+    document.getElementById(
+        "cancelRenameDocumentButton"
+    );
+
+var confirmRenameDocumentButton =
+    document.getElementById(
+        "confirmRenameDocumentButton"
+    );
+
+var selectedDocumentRow =
+    null;
+
+var selectedDocumentTitle =
+    null;
+
+    // =================================
+// DELETE DOCUMENT MODAL
+// =================================
+
+var deleteDocumentModal =
+    document.getElementById(
+        "deleteDocumentModal"
+    );
+
+var deleteDocumentMessage =
+    document.getElementById(
+        "deleteDocumentMessage"
+    );
+
+var cancelDeleteDocumentButton =
+    document.getElementById(
+        "cancelDeleteDocumentButton"
+    );
+
+var confirmDeleteDocumentButton =
+    document.getElementById(
+        "confirmDeleteDocumentButton"
+    );
+
+var selectedDeleteRow =
+    null;
+
+var selectedDeleteName =
+    "";
 
 // =================================
 // COMMON NOTIFICATION FUNCTION
@@ -290,9 +354,9 @@ if (
             if (
                 documentFile.files.length === 0
             ) {
-                alert(
-                    "Please choose a document."
-                );
+                VaultXToast.warning(
+    "Please choose a document."
+);
 
                 return;
             }
@@ -300,9 +364,9 @@ if (
 
             if (documentName === "") {
 
-                alert(
-                    "Please enter document name."
-                );
+                VaultXToast.warning(
+    "Please enter document name."
+);
 
                 return;
             }
@@ -310,9 +374,9 @@ if (
 
             if (documentFolder === "") {
 
-                alert(
-                    "Please select a folder."
-                );
+                VaultXToast.warning(
+    "Please select a folder."
+);
 
                 return;
             }
@@ -528,9 +592,9 @@ if (
             );
 
 
-            alert(
-                "Document uploaded successfully!"
-            );
+           VaultXToast.success(
+    "Document uploaded successfully!"
+);
         }
     );
 }
@@ -1128,10 +1192,10 @@ document.addEventListener(
                 "document"
             );
 
-            alert(
-                "Previewing " +
-                currentDocumentName
-            );
+ VaultXToast.info(
+    "Opening " +
+    currentDocumentName
+);
 
             return;
         }
@@ -1154,114 +1218,383 @@ document.addEventListener(
                 "document"
             );
 
-            alert(
-                currentDocumentName +
-                " download started."
-            );
-
+            VaultXToast.success(
+    currentDocumentName +
+    " download started."
+);
             return;
         }
 
 
-        // =================================
-        // RENAME
-        // =================================
+// =================================
+// RENAME
+// =================================
 
-        if (
-            actionButton.classList.contains(
-                "rename-button"
-            )
-        ) {
+if (
+    actionButton.classList.contains(
+        "rename-button"
+    )
+) {
 
-            var newName =
-                prompt(
-                    "Enter new document name:",
-                    currentDocumentName
-                );
+    selectedDocumentRow =
+        documentRow;
 
+    selectedDocumentTitle =
+        documentTitle;
+
+    renameDocumentInput.value =
+        currentDocumentName;
+
+    renameDocumentModal.classList.add(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+
+    setTimeout(
+        function () {
+
+            renameDocumentInput.focus();
+            renameDocumentInput.select();
+
+        },
+        100
+    );
+
+    return;
+}
+
+
+// =================================
+// DELETE
+// =================================
+
+if (
+    actionButton.classList.contains(
+        "delete-button"
+    )
+) {
+
+    selectedDeleteRow =
+        documentRow;
+
+    selectedDeleteName =
+        currentDocumentName;
+
+    if (deleteDocumentMessage) {
+
+        deleteDocumentMessage.textContent =
+            'Are you sure you want to delete "' +
+            currentDocumentName +
+            '"?';
+    }
+
+    if (deleteDocumentModal) {
+
+        deleteDocumentModal.classList.add(
+            "show-modal"
+        );
+
+        document.body.style.overflow =
+            "hidden";
+    }
+
+    return;
+}
+    }
+);
+
+// =================================
+// CLOSE RENAME MODAL
+// =================================
+
+function closeRenameModal() {
+
+    if (!renameDocumentModal) {
+        return;
+    }
+
+    renameDocumentModal.classList.remove(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    if (renameDocumentInput) {
+
+        renameDocumentInput.value =
+            "";
+    }
+
+    selectedDocumentRow =
+        null;
+
+    selectedDocumentTitle =
+        null;
+}
+
+
+// =================================
+// CLOSE RENAME BUTTON
+// =================================
+
+if (closeRenameDocumentModal) {
+
+    closeRenameDocumentModal.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeRenameModal();
+        }
+    );
+}
+
+
+// =================================
+// CANCEL RENAME BUTTON
+// =================================
+
+if (cancelRenameDocumentButton) {
+
+    cancelRenameDocumentButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeRenameModal();
+        }
+    );
+}
+
+
+// =================================
+// CONFIRM RENAME BUTTON
+// =================================
+
+if (confirmRenameDocumentButton) {
+
+    confirmRenameDocumentButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
 
             if (
-                newName !== null &&
-                newName.trim() !== ""
+                !selectedDocumentRow ||
+                !selectedDocumentTitle ||
+                !renameDocumentInput
             ) {
-
-                var renamedDocument =
-                    newName.trim();
-
-                documentTitle.innerText =
-                    renamedDocument;
-
-                documentRow.setAttribute(
-                    "data-name",
-                    renamedDocument.toLowerCase()
-                );
-
-
-                addDocumentNotification(
-                    "Document Renamed",
-                    currentDocumentName +
-                    " was renamed to " +
-                    renamedDocument +
-                    ".",
-                    "document"
-                );
-
-
-                alert(
-                    "Document renamed successfully!"
-                );
-
-                filterDocuments();
+                return;
             }
 
-            return;
+            var oldDocumentName =
+                selectedDocumentTitle
+                    .textContent
+                    .trim();
+
+            var renamedDocument =
+                renameDocumentInput
+                    .value
+                    .trim();
+
+
+            if (renamedDocument === "") {
+
+                VaultXToast.warning(
+                    "Document name cannot be empty."
+                );
+
+                renameDocumentInput.focus();
+
+                return;
+            }
+
+
+            selectedDocumentTitle.textContent =
+                renamedDocument;
+
+            selectedDocumentRow.setAttribute(
+                "data-name",
+                renamedDocument.toLowerCase()
+            );
+
+
+            addDocumentNotification(
+                "Document Renamed",
+                oldDocumentName +
+                " was renamed to " +
+                renamedDocument +
+                ".",
+                "document"
+            );
+
+
+            VaultXToast.success(
+                "Document renamed successfully!"
+            );
+
+
+            filterDocuments();
+
+            closeRenameModal();
         }
+    );
+}
 
 
-        // =================================
-        // DELETE
-        // =================================
+// =================================
+// CLOSE WHEN CLICKING OUTSIDE
+// =================================
+
+if (renameDocumentModal) {
+
+    renameDocumentModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                renameDocumentModal
+            ) {
+
+                closeRenameModal();
+            }
+        }
+    );
+}
+
+
+// =================================
+// CLOSE USING ESCAPE KEY
+// =================================
+
+document.addEventListener(
+    "keydown",
+    function (event) {
 
         if (
-            actionButton.classList.contains(
-                "delete-button"
+            event.key === "Escape" &&
+            renameDocumentModal &&
+            renameDocumentModal.classList.contains(
+                "show-modal"
             )
         ) {
 
-            var confirmDelete =
-                confirm(
-                    "Are you sure you want to delete " +
-                    currentDocumentName +
-                    "?"
-                );
-
-
-            if (confirmDelete) {
-
-                documentRow.remove();
-
-                updateDocumentCount();
-
-                filterDocuments();
-
-
-                addDocumentNotification(
-                    "Document Deleted",
-                    currentDocumentName +
-                    " was deleted.",
-                    "delete"
-                );
-
-
-                alert(
-                    "Document deleted successfully!"
-                );
-            }
+            closeRenameModal();
         }
     }
 );
 
+// =================================
+// CLOSE DELETE DOCUMENT MODAL
+// =================================
 
+function closeDeleteDocumentModal() {
+
+    if (!deleteDocumentModal) {
+        return;
+    }
+
+    deleteDocumentModal.classList.remove(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    selectedDeleteRow =
+        null;
+
+    selectedDeleteName =
+        "";
+}
+
+
+// =================================
+// CANCEL DELETE DOCUMENT
+// =================================
+
+if (cancelDeleteDocumentButton) {
+
+    cancelDeleteDocumentButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeDeleteDocumentModal();
+        }
+    );
+}
+
+
+// =================================
+// CONFIRM DELETE DOCUMENT
+// =================================
+
+if (confirmDeleteDocumentButton) {
+
+    confirmDeleteDocumentButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            if (!selectedDeleteRow) {
+                return;
+            }
+
+            selectedDeleteRow.remove();
+
+            updateDocumentCount();
+
+            filterDocuments();
+
+
+            addDocumentNotification(
+                "Document Deleted",
+                selectedDeleteName +
+                " was deleted.",
+                "delete"
+            );
+
+
+            VaultXToast.success(
+                "Document deleted successfully!"
+            );
+
+
+            closeDeleteDocumentModal();
+        }
+    );
+}
+
+
+// =================================
+// CLOSE DELETE MODAL OUTSIDE CLICK
+// =================================
+
+if (deleteDocumentModal) {
+
+    deleteDocumentModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                deleteDocumentModal
+            ) {
+
+                closeDeleteDocumentModal();
+            }
+        }
+    );
+}
 // =================================
 // INITIAL UPDATE
 // =================================

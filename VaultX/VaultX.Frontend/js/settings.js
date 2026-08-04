@@ -26,6 +26,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const deleteAccountButton =
         document.getElementById("deleteAccountButton");
 
+        const deleteAccountModal =
+    document.getElementById(
+        "deleteAccountModal"
+    );
+
+const cancelDeleteAccountButton =
+    document.getElementById(
+        "cancelDeleteAccountButton"
+    );
+
+const confirmDeleteAccountButton =
+    document.getElementById(
+        "confirmDeleteAccountButton"
+    );
+
     const SETTINGS_KEY = "vaultxSettings";
 
 
@@ -418,72 +433,108 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+// ===============================================
+// Delete Account
+// ===============================================
 
-    // ===============================================
-    // Delete Account
-    // ===============================================
+if (deleteAccountButton) {
 
-    if (deleteAccountButton) {
+    deleteAccountButton.addEventListener(
+        "click",
+        function () {
 
-        deleteAccountButton.addEventListener(
-            "click",
-            function () {
+            deleteAccountModal.classList.add(
+                "active"
+            );
 
-                const firstConfirmation =
-                    confirm(
-                        "Are you sure you want to delete your account?"
-                    );
+        }
+    );
+}
 
-                if (!firstConfirmation) {
-                    return;
-                }
+// ===============================================
+// Cancel Delete Account
+// ===============================================
 
-                const secondConfirmation =
-                    confirm(
-                        "This action cannot be undone. Delete all account data?"
-                    );
+if (cancelDeleteAccountButton) {
 
-                if (!secondConfirmation) {
-                    return;
-                }
+    cancelDeleteAccountButton.addEventListener(
+        "click",
+        function () {
 
-                localStorage.removeItem(
-                    SETTINGS_KEY
-                );
+            deleteAccountModal.classList.remove(
+                "active"
+            );
+        }
+    );
+}
 
-                localStorage.removeItem(
-                    "vaultxCreatedFolders"
-                );
 
-                localStorage.removeItem(
-                    "vaultxCurrentUser"
-                );
+// ===============================================
+// Confirm Delete Account
+// ===============================================
 
-                localStorage.removeItem(
-                    "vaultxDocuments"
-                );
+if (confirmDeleteAccountButton) {
 
-                localStorage.removeItem(
-                    "vaultxCredentials"
-                );
+    confirmDeleteAccountButton.addEventListener(
+        "click",
+        function () {
 
-                localStorage.removeItem(
-                    "vaultxNotifications"
-                );
+            localStorage.removeItem(
+                SETTINGS_KEY
+            );
 
-                sessionStorage.removeItem(
-                    "vaultxLoggedInUser"
-                );
+            localStorage.removeItem(
+                "vaultxCreatedFolders"
+            );
 
-                alert(
-                    "Your account data has been deleted."
-                );
+            localStorage.removeItem(
+                "vaultxCurrentUser"
+            );
 
-                window.location.href =
-                    "login.html";
-            }
-        );
-    }
+            localStorage.removeItem(
+                "vaultxDocuments"
+            );
+
+            localStorage.removeItem(
+                "vaultxCredentials"
+            );
+
+            localStorage.removeItem(
+                "vaultxNotifications"
+            );
+
+            localStorage.removeItem(
+                "vaultxRecentActivities"
+            );
+
+            localStorage.removeItem(
+                "vaultxDashboardStats"
+            );
+
+            sessionStorage.removeItem(
+                "vaultxLoggedInUser"
+            );
+
+            deleteAccountModal.classList.remove(
+                "active"
+            );
+
+            VaultXToast.success(
+                "Your account data has been deleted."
+            );
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                1200
+            );
+        }
+    );
+}
 
 
     // ===============================================
@@ -515,22 +566,29 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         logoutTimer = setTimeout(
+    function () {
+
+        sessionStorage.removeItem(
+            "vaultxLoggedInUser"
+        );
+
+        VaultXToast.warning(
+            "You have been logged out due to inactivity."
+        );
+
+        setTimeout(
             function () {
-
-                sessionStorage.removeItem(
-                    "vaultxLoggedInUser"
-                );
-
-                alert(
-                    "You have been logged out due to inactivity."
-                );
 
                 window.location.href =
                     "login.html";
 
             },
-            minutes * 60 * 1000
+            1200
         );
+
+    },
+    minutes * 60 * 1000
+);
     }
 
 

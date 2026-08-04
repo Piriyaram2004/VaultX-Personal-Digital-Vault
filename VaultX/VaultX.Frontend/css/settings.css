@@ -575,3 +575,218 @@ body.dark-mode .delete-account-button {
         font-size: 10px;
     }
 }
+
+/* ==========================================
+   DELETE ACCOUNT MODAL
+========================================== */
+
+.delete-folder-modal{
+    width:420px;
+    max-width:90%;
+    text-align:center;
+}
+
+.delete-modal-icon{
+    width:80px;
+    height:80px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#fff2f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.delete-modal-icon i{
+    font-size:34px;
+    color:#ef4444;
+}
+
+.delete-folder-modal h2{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.delete-folder-modal p{
+    color:#666;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.delete-folder-confirm-button{
+    background:#ef4444;
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.delete-folder-confirm-button:hover{
+    background:#dc2626;
+}
+
+/* ==========================================
+   DELETE ACCOUNT MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 20px;
+    background-color: rgba(15, 23, 42, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* ==========================================
+   DELETE ACCOUNT MODAL BOX
+========================================== */
+
+.folder-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .folder-modal {
+    transform: translateY(0) scale(1);
+}
+
+.delete-folder-modal {
+    text-align: center;
+}
+
+.delete-modal-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-modal-icon i {
+    font-size: 32px;
+}
+
+.delete-folder-modal h2 {
+    margin-bottom: 10px;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.delete-folder-modal p {
+    margin-bottom: 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancel-button,
+.delete-folder-confirm-button {
+    min-width: 135px;
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.cancel-button {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #475569;
+}
+
+.cancel-button:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.delete-folder-confirm-button {
+    border: none;
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.delete-folder-confirm-button:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+}
+
+
+/* Dark mode */
+
+body.dark-mode .folder-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .cancel-button {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 500px) {
+
+    .folder-modal {
+        padding: 26px 20px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .delete-folder-confirm-button {
+        width: 100%;
+    }
+}

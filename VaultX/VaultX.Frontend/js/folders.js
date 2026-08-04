@@ -48,6 +48,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const emptyFolderMessage =
         document.getElementById("emptyFolderMessage");
 
+        // ===============================================
+// Delete Folder Modal
+// ===============================================
+
+const deleteFolderModal =
+    document.getElementById(
+        "deleteFolderModal"
+    );
+
+const deleteFolderMessage =
+    document.getElementById(
+        "deleteFolderMessage"
+    );
+
+const cancelDeleteFolderButton =
+    document.getElementById(
+        "cancelDeleteFolderButton"
+    );
+
+const confirmDeleteFolderButton =
+    document.getElementById(
+        "confirmDeleteFolderButton"
+    );
+
+let selectedFolderCard = null;
+let selectedFolderId = null;
+
 
     // ===============================================
     // LOCAL STORAGE KEY
@@ -495,9 +522,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (folderName === "") {
 
-                    alert(
-                        "Please enter a folder name."
-                    );
+                   VaultXToast.warning(
+    "Please enter a folder name."
+);
 
                     if (folderNameInput) {
 
@@ -568,9 +595,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     duplicateDefaultFolder
                 ) {
 
-                    alert(
-                        "A folder with this name already exists."
-                    );
+                    VaultXToast.warning(
+    "A folder with this name already exists."
+);
 
                     if (folderNameInput) {
 
@@ -636,6 +663,9 @@ document.addEventListener("DOMContentLoaded", function () {
                         "folder"
                     );
                 }
+                VaultXToast.success(
+    "Folder created successfully!"
+);
 
 
                 closeFolderModal();
@@ -860,10 +890,10 @@ document.addEventListener("DOMContentLoaded", function () {
                             .textContent
                             .trim();
 
-                    alert(
-                        folderName +
-                        " folder opened."
-                    );
+                    VaultXToast.info(
+    folderName +
+    " folder opened."
+);
 
                     return;
                 }
@@ -890,10 +920,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     if (!folderId) {
 
-                        alert(
-                            "Default folders cannot be deleted."
-                        );
-
+                       VaultXToast.warning(
+    "Default folders cannot be deleted."
+);
                         return;
                     }
 
@@ -911,21 +940,20 @@ document.addEventListener("DOMContentLoaded", function () {
                             : "this folder";
 
 
-                    const confirmDelete =
-                        confirm(
-                            "Do you want to delete " +
-                            folderName +
-                            "?"
-                        );
+                   selectedFolderCard =
+    folderCard;
 
+selectedFolderId =
+    folderId;
 
-                    if (confirmDelete) {
+deleteFolderMessage.textContent =
+    'Are you sure you want to delete "' +
+    folderCard.querySelector("h3").textContent +
+    '"?';
 
-                        deleteFolder(
-                            folderId,
-                            folderCard
-                        );
-                    }
+deleteFolderModal.classList.add(
+    "active"
+);
                 }
             }
         );
@@ -1008,5 +1036,58 @@ document.addEventListener("DOMContentLoaded", function () {
     updateFolderCount();
 
     applyFolderSearch();
+
+    // ===============================================
+// DELETE FOLDER MODAL BUTTONS
+// ===============================================
+
+if (cancelDeleteFolderButton) {
+
+    cancelDeleteFolderButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            deleteFolderModal.classList.remove(
+                "active"
+            );
+
+            selectedFolderCard = null;
+            selectedFolderId = null;
+        }
+    );
+}
+
+
+if (confirmDeleteFolderButton) {
+
+    confirmDeleteFolderButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            if (
+                !selectedFolderCard ||
+                !selectedFolderId
+            ) {
+                return;
+            }
+
+            deleteFolder(
+                selectedFolderId,
+                selectedFolderCard
+            );
+
+            deleteFolderModal.classList.remove(
+                "active"
+            );
+
+            selectedFolderCard = null;
+            selectedFolderId = null;
+        }
+    );
+}
 
 });

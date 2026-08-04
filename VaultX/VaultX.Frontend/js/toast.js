@@ -3,36 +3,42 @@
 // toast.js
 // ===============================================
 
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
+
+    var toastContainer = null;
+
 
     // ===============================================
-    // Create Toast Container
+    // CREATE TOAST CONTAINER
     // ===============================================
 
-    var toastContainer =
-        document.getElementById(
-            "vaultxToastContainer"
-        );
-
-    if (!toastContainer) {
+    function createToastContainer() {
 
         toastContainer =
-            document.createElement("div");
+            document.getElementById(
+                "vaultxToastContainer"
+            );
 
-        toastContainer.id =
-            "vaultxToastContainer";
+        if (!toastContainer) {
 
-        toastContainer.className =
-            "vaultx-toast-container";
+            toastContainer =
+                document.createElement("div");
 
-        document.body.appendChild(
-            toastContainer
-        );
+            toastContainer.id =
+                "vaultxToastContainer";
+
+            toastContainer.className =
+                "vaultx-toast-container";
+
+            document.body.appendChild(
+                toastContainer
+            );
+        }
     }
 
 
     // ===============================================
-    // Get Icon
+    // GET TOAST ICON
     // ===============================================
 
     function getToastIcon(type) {
@@ -54,7 +60,72 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ===============================================
-    // Show Toast
+    // GET TOAST TITLE
+    // ===============================================
+
+    function getToastTitle(type) {
+
+        if (type === "success") {
+            return "Success";
+        }
+
+        if (type === "error") {
+            return "Error";
+        }
+
+        if (type === "warning") {
+            return "Warning";
+        }
+
+        return "Information";
+    }
+
+
+    // ===============================================
+    // PROTECT HTML
+    // ===============================================
+
+    function escapeToastHtml(value) {
+
+        var element =
+            document.createElement("div");
+
+        element.textContent =
+            String(value || "");
+
+        return element.innerHTML;
+    }
+
+
+    // ===============================================
+    // REMOVE TOAST
+    // ===============================================
+
+    function removeToast(toast) {
+
+        if (!toast) {
+            return;
+        }
+
+        toast.classList.remove(
+            "show-toast"
+        );
+
+        setTimeout(
+            function () {
+
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+
+            },
+            250
+        );
+    }
+
+
+    // ===============================================
+    // SHOW TOAST
     // ===============================================
 
     function showToast(
@@ -62,6 +133,10 @@ document.addEventListener("DOMContentLoaded", function () {
         type,
         duration
     ) {
+
+        if (!toastContainer) {
+            createToastContainer();
+        }
 
         var toastType =
             type || "success";
@@ -73,11 +148,11 @@ document.addEventListener("DOMContentLoaded", function () {
             document.createElement("div");
 
         toast.className =
-            "vaultx-toast " +
-            "vaultx-toast-" +
+            "vaultx-toast vaultx-toast-" +
             toastType;
 
         toast.innerHTML = `
+
             <div class="vaultx-toast-icon">
 
                 <i class="${getToastIcon(
@@ -89,19 +164,15 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="vaultx-toast-content">
 
                 <strong>
-                    ${
-                        toastType === "success"
-                            ? "Success"
-                            : toastType === "error"
-                            ? "Error"
-                            : toastType === "warning"
-                            ? "Warning"
-                            : "Information"
-                    }
+                    ${getToastTitle(
+                        toastType
+                    )}
                 </strong>
 
                 <span>
-                    ${escapeToastHtml(message)}
+                    ${escapeToastHtml(
+                        message
+                    )}
                 </span>
 
             </div>
@@ -129,7 +200,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
 
-
         var removeTimer =
             setTimeout(
                 function () {
@@ -140,73 +210,34 @@ document.addEventListener("DOMContentLoaded", function () {
                 toastDuration
             );
 
-
         var closeButton =
             toast.querySelector(
                 ".vaultx-toast-close"
             );
 
-        closeButton.addEventListener(
-            "click",
-            function () {
+        if (closeButton) {
 
-                clearTimeout(
-                    removeTimer
-                );
+            closeButton.addEventListener(
+                "click",
+                function () {
 
-                removeToast(
-                    toast
-                );
-            }
-        );
+                    clearTimeout(
+                        removeTimer
+                    );
+
+                    removeToast(
+                        toast
+                    );
+                }
+            );
+        }
 
         return toast;
     }
 
 
     // ===============================================
-    // Remove Toast
-    // ===============================================
-
-    function removeToast(toast) {
-
-        if (!toast) {
-            return;
-        }
-
-        toast.classList.remove(
-            "show-toast"
-        );
-
-        setTimeout(
-            function () {
-
-                toast.remove();
-
-            },
-            250
-        );
-    }
-
-
-    // ===============================================
-    // Protect HTML
-    // ===============================================
-
-    function escapeToastHtml(value) {
-
-        var element =
-            document.createElement("div");
-
-        element.textContent =
-            String(value || "");
-
-        return element.innerHTML;
-    }
-
-
-    // ===============================================
-    // Global Toast API
+    // GLOBAL TOAST API
     // ===============================================
 
     window.VaultXToast = {
@@ -267,4 +298,23 @@ document.addEventListener("DOMContentLoaded", function () {
             }
     };
 
-});
+
+    // ===============================================
+    // INITIALIZE
+    // ===============================================
+
+    if (
+        document.readyState === "loading"
+    ) {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            createToastContainer
+        );
+
+    } else {
+
+        createToastContainer();
+    }
+
+})();

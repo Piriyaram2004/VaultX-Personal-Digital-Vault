@@ -624,10 +624,134 @@
 </form>
 </div>
 </div>
+
+
+<!-- Rename Document Modal -->
+<div
+    class="modal-overlay"
+    id="renameDocumentModal">
+
+    <div class="upload-modal rename-document-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Rename Document</h2>
+                <p>Enter a new name for this document.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeRenameDocumentModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-input-box">
+
+            <i class="fa-regular fa-pen-to-square"></i>
+
+            <input
+                type="text"
+                id="renameDocumentInput"
+                placeholder="Enter new document name">
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelRenameDocumentButton">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="upload-document-button"
+                id="confirmRenameDocumentButton">
+
+                Rename Document
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DELETE DOCUMENT MODAL
+====================================== -->
+
+<div
+    class="modal-overlay"
+    id="deleteDocumentModal">
+
+    <div
+        class="folder-modal delete-folder-modal">
+
+        <div class="delete-modal-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+        <h2>
+            Delete Document?
+        </h2>
+
+        <p id="deleteDocumentMessage">
+
+            Are you sure you want to delete this document?
+
+        </p>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelDeleteDocumentButton">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="delete-folder-confirm-button"
+                id="confirmDeleteDocumentButton">
+
+                Delete Document
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 <!-- JavaScript Files -->
 
+<script src="../js/dashboard.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/activity.js"></script>
 
+<script
+    src="../js/toast.js"
+    onload="console.log('toast.js loaded successfully')"
+    onerror="console.error('toast.js file not found')">
+</script>
 
+<script src="../js/documents.js"></script>
 
-<script src="../js/dashboard.js"></script><script src="../js/notifications.js"></script><script src="../js/activity.js"></script><script src="../js/documents.js"></script></body>
-</html><script src="../js/toast.js"></script>
+</body>
+</html>

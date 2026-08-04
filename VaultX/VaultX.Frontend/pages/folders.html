@@ -317,6 +317,59 @@
 </div>
 </div>
 
+<!-- Delete Folder Confirmation Modal -->
+<div
+    class="modal-overlay"
+    id="deleteFolderModal">
 
-<script src="../js/dashboard.js"></script><script src="../js/notifications.js"></script><script src="../js/activity.js"></script><script src="../js/folders.js"></script></body>
-</html><script src="../js/toast.js"></script>
+    <div class="folder-modal delete-folder-modal">
+
+        <div class="delete-modal-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+        <h2>
+            Delete Folder?
+        </h2>
+
+        <p id="deleteFolderMessage">
+            Are you sure you want to delete this folder?
+        </p>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelDeleteFolderButton">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="delete-folder-confirm-button"
+                id="confirmDeleteFolderButton">
+
+                Delete Folder
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="../js/dashboard.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/activity.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/folders.js"></script>
+
+</body>
+</html>

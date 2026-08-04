@@ -663,3 +663,232 @@
         width: 100%;
     }
 }
+
+/* ==========================================
+   RENAME DOCUMENT MODAL
+========================================== */
+
+.rename-document-modal {
+    width: 100%;
+    max-width: 460px;
+}
+
+.rename-document-modal .modal-input-box {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.rename-document-modal .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.rename-document-modal .cancel-button,
+.rename-document-modal .upload-document-button {
+    min-width: 140px;
+}
+
+
+/* Dark mode */
+
+body.dark-mode .rename-document-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .rename-document-modal .modal-header h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .rename-document-modal .modal-header p {
+    color: #cbd5e1;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 500px) {
+
+    .rename-document-modal {
+        padding: 24px 18px;
+    }
+
+    .rename-document-modal .modal-buttons {
+        flex-direction: column;
+    }
+
+    .rename-document-modal .cancel-button,
+    .rename-document-modal .upload-document-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   DELETE DOCUMENT MODAL
+========================================== */
+
+.delete-folder-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.show-modal .delete-folder-modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* Delete Icon */
+
+.delete-modal-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-modal-icon i {
+    font-size: 32px;
+}
+
+
+/* Delete Title */
+
+.delete-folder-modal h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* Delete Message */
+
+.delete-folder-modal p {
+    margin-bottom: 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Delete Modal Buttons */
+
+.delete-folder-modal .modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/* Cancel Button */
+
+.delete-folder-modal .cancel-button {
+    min-width: 135px;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    background-color: #ffffff;
+    color: #475569;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.delete-folder-modal .cancel-button:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+
+/* Confirm Delete Button */
+
+.delete-folder-confirm-button {
+    min-width: 150px;
+    height: 46px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 11px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.22);
+    transition: 0.25s;
+}
+
+.delete-folder-confirm-button:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 11px 24px rgba(239, 68, 68, 0.3);
+}
+
+.delete-folder-confirm-button:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   DELETE MODAL DARK MODE
+========================================== */
+
+body.dark-mode .delete-folder-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .delete-folder-modal .cancel-button {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode .delete-folder-modal .cancel-button:hover {
+    border-color: #64748b;
+    background-color: #172033;
+}
+
+
+/* ==========================================
+   DELETE MODAL RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 500px) {
+
+    .delete-folder-modal {
+        padding: 26px 20px;
+    }
+
+    .delete-folder-modal .modal-buttons {
+        flex-direction: column;
+    }
+
+    .delete-folder-modal .cancel-button,
+    .delete-folder-confirm-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
