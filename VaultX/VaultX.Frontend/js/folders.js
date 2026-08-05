@@ -897,166 +897,218 @@ let selectedRenameFolderId =
         );
     }
 
-
     // ===============================================
-    // FOLDER CARD BUTTONS
-    // ===============================================
+// FOLDER CARD BUTTONS
+// ===============================================
 
-    if (folderGrid) {
+if (folderGrid) {
 
-        folderGrid.addEventListener(
-            "click",
-            function (event) {
+    folderGrid.addEventListener(
+        "click",
+        function (event) {
 
-                const openButton =
-                    event.target.closest(
-                        ".open-folder-button"
+            const openButton =
+                event.target.closest(
+                    ".open-folder-button"
+                );
+
+            const renameButton =
+                event.target.closest(
+                    ".folder-rename-button"
+                );
+
+            const menuButton =
+                event.target.closest(
+                    ".folder-menu-button"
+                );
+
+
+            // ===============================================
+            // OPEN FOLDER
+            // ===============================================
+
+            if (openButton) {
+
+                event.preventDefault();
+
+                const folderCard =
+                    openButton.closest(
+                        ".folder-card"
                     );
 
-                const renameButton =
-    event.target.closest(
-        ".folder-rename-button"
-    );
+                if (!folderCard) {
+                    return;
+                }
+
+                const folderNameElement =
+                    folderCard.querySelector("h3");
+
+                const folderName =
+                    folderNameElement
+                        ? folderNameElement.textContent.trim()
+                        : "Folder";
+
+                VaultXToast.info(
+                    folderName +
+                    " folder opened."
+                );
+
+                return;
+            }
 
 
-                // Open folder
+            // ===============================================
+            // RENAME FOLDER
+            // ===============================================
 
-                if (openButton) {
+            if (renameButton) {
 
-                    const folderCard =
-                        openButton.closest(
-                            ".folder-card"
-                        );
+                event.preventDefault();
+                event.stopPropagation();
 
-                    if (!folderCard) {
-                        return;
-                    }
+                const folderCard =
+                    renameButton.closest(
+                        ".folder-card"
+                    );
 
-                    const folderName =
-                        folderCard
-                            .querySelector("h3")
-                            .textContent
-                            .trim();
+                if (!folderCard) {
+                    return;
+                }
 
-                    VaultXToast.info(
-    folderName +
-    " folder opened."
-);
+                const folderId =
+                    folderCard.dataset.id;
+
+                if (!folderId) {
+
+                    VaultXToast.warning(
+                        "Default folders cannot be renamed."
+                    );
 
                     return;
                 }
 
-                // Rename Folder
+                if (
+                    !renameFolderModal ||
+                    !renameFolderInput
+                ) {
 
-if (renameButton) {
+                    VaultXToast.error(
+                        "Rename folder modal is unavailable."
+                    );
 
-    event.preventDefault();
+                    return;
+                }
 
-    const folderCard =
-        renameButton.closest(
-            ".folder-card"
-        );
+                selectedRenameFolderCard =
+                    folderCard;
 
-    if (!folderCard) {
-        return;
-    }
+                selectedRenameFolderId =
+                    folderId;
 
-    const folderId =
-        folderCard.dataset.id;
+                const folderNameElement =
+                    folderCard.querySelector("h3");
 
-    if (!folderId) {
+                renameFolderInput.value =
+                    folderNameElement
+                        ? folderNameElement.textContent.trim()
+                        : "";
 
-        VaultXToast.warning(
-            "Default folders cannot be renamed."
-        );
+                renameFolderModal.classList.add(
+                    "active"
+                );
 
-        return;
-    }
+                document.body.style.overflow =
+                    "hidden";
 
-    selectedRenameFolderCard =
-        folderCard;
+                setTimeout(
+                    function () {
 
-    selectedRenameFolderId =
-        folderId;
+                        renameFolderInput.focus();
+                        renameFolderInput.select();
+                    },
+                    100
+                );
 
-    renameFolderInput.value =
-        folderCard
-            .querySelector("h3")
-            .textContent
-            .trim();
+                return;
+            }
 
-    renameFolderModal.classList.add(
-        "active"
+
+            // ===============================================
+            // DELETE FOLDER
+            // ===============================================
+
+            if (menuButton) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                const folderCard =
+                    menuButton.closest(
+                        ".folder-card"
+                    );
+
+                if (!folderCard) {
+                    return;
+                }
+
+                const folderId =
+                    folderCard.dataset.id;
+
+                if (!folderId) {
+
+                    VaultXToast.warning(
+                        "Default folders cannot be deleted."
+                    );
+
+                    return;
+                }
+
+                if (!deleteFolderModal) {
+
+                    VaultXToast.error(
+                        "Delete folder modal is unavailable."
+                    );
+
+                    return;
+                }
+
+                const folderNameElement =
+                    folderCard.querySelector("h3");
+
+                const folderName =
+                    folderNameElement
+                        ? folderNameElement.textContent.trim()
+                        : "this folder";
+
+                selectedFolderCard =
+                    folderCard;
+
+                selectedFolderId =
+                    folderId;
+
+                if (deleteFolderMessage) {
+
+                    deleteFolderMessage.textContent =
+                        'Are you sure you want to delete "' +
+                        folderName +
+                        '"?';
+                }
+
+                deleteFolderModal.classList.add(
+                    "active"
+                );
+
+                document.body.style.overflow =
+                    "hidden";
+
+                return;
+            }
+        }
     );
-
-    renameFolderInput.focus();
-
-    renameFolderInput.select();
-
-    return;
 }
 
-                // Delete custom folder
 
-                if (menuButton) {
-
-                    event.preventDefault();
-
-                    const folderCard =
-                        menuButton.closest(
-                            ".folder-card"
-                        );
-
-                    if (!folderCard) {
-                        return;
-                    }
-
-                    const folderId =
-                        folderCard.dataset.id;
-
-
-                    if (!folderId) {
-
-                       VaultXToast.warning(
-    "Default folders cannot be deleted."
-);
-                        return;
-                    }
-
-
-                    const folderNameElement =
-                        folderCard.querySelector(
-                            "h3"
-                        );
-
-                    const folderName =
-                        folderNameElement
-                            ? folderNameElement
-                                .textContent
-                                .trim()
-                            : "this folder";
-
-
-                   selectedFolderCard =
-    folderCard;
-
-selectedFolderId =
-    folderId;
-
-deleteFolderMessage.textContent =
-    'Are you sure you want to delete "' +
-    folderCard.querySelector("h3").textContent +
-    '"?';
-
-deleteFolderModal.classList.add(
-    "active"
-);
-                }
-            }
-        );
-    }
-
-
+    
     // ===============================================
     // DELETE FOLDER
     // ===============================================
@@ -1367,6 +1419,10 @@ if (confirmDeleteFolderButton) {
                 selectedFolderId,
                 selectedFolderCard
             );
+
+            VaultXToast.success(
+    "Folder deleted successfully!"
+);
 
             deleteFolderModal.classList.remove(
                 "active"

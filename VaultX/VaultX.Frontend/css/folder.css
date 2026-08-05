@@ -512,3 +512,609 @@ body.dark-mode .rename-folder-modal .modal-header p {
     color: #ef4444;
     transform: translateY(-2px);
 }
+
+/* ==================================================
+   FOLDER PAGE GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of folder.css
+================================================== */
+
+/* Page background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.folder-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* Page header */
+
+.folder-page-header h1,
+.folder-toolbar h3 {
+    color: #f8fafc;
+}
+
+.folder-page-header p,
+.folder-toolbar p {
+    color: #cbd5e1;
+}
+
+.folder-page-header .primary-button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 14px 32px rgba(6, 182, 212, 0.22);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.folder-page-header .primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* Summary cards */
+
+.folder-summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 20px 46px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.folder-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.14);
+}
+
+.folder-summary-card p {
+    color: #cbd5e1;
+}
+
+.folder-summary-card h2 {
+    color: #ffffff;
+}
+
+.summary-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+.purple-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #bae6fd;
+}
+
+.orange-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+
+/* Toolbar */
+
+.folder-toolbar select {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    box-shadow:
+        0 10px 25px rgba(2, 6, 23, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.folder-toolbar select:focus {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 0 4px rgba(6, 182, 212, 0.14);
+}
+
+.folder-toolbar select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* Folder cards */
+
+.folder-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 18px 42px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    overflow: hidden;
+    position: relative;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.folder-card::before {
+    content: "";
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(6, 182, 212, 0.19),
+            transparent 70%
+        );
+    position: absolute;
+    top: -58px;
+    right: -48px;
+    pointer-events: none;
+}
+
+.folder-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.13);
+}
+
+.folder-card h3 {
+    color: #f8fafc;
+}
+
+.folder-card > p,
+.folder-footer span {
+    color: #cbd5e1;
+}
+
+.folder-footer {
+    border-top-color: rgba(255, 255, 255, 0.11);
+}
+
+.folder-icon-box {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 22px rgba(2, 6, 23, 0.22);
+}
+
+.purple-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.17)
+        );
+    color: #bae6fd;
+}
+
+.green-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34, 197, 94, 0.32),
+            rgba(16, 185, 129, 0.16)
+        );
+    color: #bbf7d0;
+}
+
+.orange-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+.pink-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(236, 72, 153, 0.3),
+            rgba(244, 114, 182, 0.16)
+        );
+    color: #fbcfe8;
+}
+
+.teal-folder {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 184, 166, 0.32),
+            rgba(6, 182, 212, 0.16)
+        );
+    color: #99f6e4;
+}
+
+
+/* Open button */
+
+.open-folder-button {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.24);
+    color: #ddd6fe;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.open-folder-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* Folder action buttons */
+
+.folder-card-actions {
+    position: relative;
+    z-index: 2;
+}
+
+.folder-rename-button,
+.folder-menu-button {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.folder-rename-button:hover {
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+}
+
+.folder-menu-button:hover {
+    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.2);
+    color: #fda4af;
+}
+
+
+/* Empty state */
+
+.empty-folder-message {
+    color: #cbd5e1;
+}
+
+.empty-folder-message i {
+    color: #a5b4fc;
+}
+
+.empty-folder-message h3 {
+    color: #f8fafc;
+}
+
+.empty-folder-message p {
+    color: #cbd5e1;
+}
+
+
+/* Modal overlay */
+
+.modal-overlay {
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* Create, rename and delete modal */
+
+.folder-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    color: #f8fafc;
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.modal-header h2,
+.folder-modal label,
+.delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+.modal-header p,
+.delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+.modal-header button {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ddd6fe;
+}
+
+.modal-header button:hover {
+    background: rgba(124, 58, 237, 0.45);
+    color: #ffffff;
+}
+
+
+/* Modal fields */
+
+.modal-input-box,
+.folder-modal textarea {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+.modal-input-box input,
+.folder-modal textarea {
+    color: #ffffff;
+}
+
+.modal-input-box input::placeholder,
+.folder-modal textarea::placeholder {
+    color: #94a3b8;
+}
+
+.modal-input-box:focus-within,
+.folder-modal textarea:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.modal-input-box i {
+    color: #c4b5fd;
+}
+
+
+/* Modal buttons */
+
+.cancel-button {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.create-folder-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.create-folder-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* Delete modal */
+
+.delete-folder-modal {
+    border-color: rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+}
+
+.delete-modal-icon {
+    border: 1px solid rgba(251, 113, 133, 0.26);
+    background: rgba(239, 68, 68, 0.18);
+}
+
+.delete-modal-icon i {
+    color: #fda4af;
+}
+
+.delete-folder-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.23);
+}
+
+.delete-folder-confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 36px rgba(239, 68, 68, 0.32);
+}
+
+
+/* Keep dark mode compatible */
+
+body.dark-mode .folder-page,
+body.dark-mode .main-content {
+    background: transparent;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 760px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .folder-summary-card,
+    .folder-card {
+        border-radius: 18px;
+    }
+
+    .folder-modal,
+    .delete-folder-modal,
+    .rename-folder-modal {
+        border-radius: 20px;
+    }
+}
+
+/* ==========================================
+   FOLDER DARK MODE CONSISTENCY FIX
+========================================== */
+
+body.dark-mode .folder-page {
+    background: transparent !important;
+}
+
+body.dark-mode .folder-toolbar {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.dark-mode .folder-toolbar h3 {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .folder-toolbar p {
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .folder-toolbar select {
+    border: 1px solid rgba(255, 255, 255, 0.17) !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode .folder-summary-card,
+body.dark-mode .folder-card {
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        ) !important;
+
+    box-shadow:
+        0 20px 46px rgba(2, 6, 23, 0.3) !important;
+
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+}

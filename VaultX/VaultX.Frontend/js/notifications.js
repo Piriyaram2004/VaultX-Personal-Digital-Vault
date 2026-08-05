@@ -26,6 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const clearNotificationsButton =
         document.getElementById("clearNotificationsButton");
 
+        let clearNotificationsModal = null;
+
+let cancelClearNotificationsButton = null;
+
+let confirmClearNotificationsButton = null;
 
     // ===============================================
     // Default Notifications
@@ -691,25 +696,180 @@ document.addEventListener("DOMContentLoaded", function () {
     // Clear All Button
     // ===============================================
 
-    if (clearNotificationsButton) {
+// ===============================================
+// CLEAR NOTIFICATIONS MODAL
+// ===============================================
 
-        clearNotificationsButton.addEventListener(
-            "click",
-            function () {
+function createClearNotificationsModal() {
 
-                const shouldClear =
-                    confirm(
-                        "Do you want to clear all notifications?"
-                    );
+    clearNotificationsModal =
+        document.getElementById(
+            "clearNotificationsModal"
+        );
 
-                if (!shouldClear) {
-                    return;
-                }
+    if (!clearNotificationsModal) {
 
-                clearAllNotifications();
-            }
+        clearNotificationsModal =
+            document.createElement("div");
+
+        clearNotificationsModal.id =
+            "clearNotificationsModal";
+
+        clearNotificationsModal.className =
+            "modal-overlay";
+
+        clearNotificationsModal.innerHTML = `
+
+            <div class="delete-folder-modal">
+
+                <div class="delete-modal-icon">
+                    <i class="fa-regular fa-bell-slash"></i>
+                </div>
+
+                <h2>Clear Notifications?</h2>
+
+                <p>
+                    Are you sure you want to clear all notifications?
+                    This action cannot be undone.
+                </p>
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancelClearNotificationsButton">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-folder-confirm-button"
+                        id="confirmClearNotificationsButton">
+
+                        Clear All
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(
+            clearNotificationsModal
         );
     }
+
+    cancelClearNotificationsButton =
+        clearNotificationsModal.querySelector(
+            "#cancelClearNotificationsButton"
+        );
+
+    confirmClearNotificationsButton =
+        clearNotificationsModal.querySelector(
+            "#confirmClearNotificationsButton"
+        );
+}
+
+createClearNotificationsModal();
+
+function closeClearNotificationsModal() {
+
+    if (!clearNotificationsModal) {
+        return;
+    }
+
+    clearNotificationsModal.classList.remove(
+        "active"
+    );
+
+    document.body.style.overflow = "";
+}
+
+createClearNotificationsModal();
+
+if (clearNotificationsButton) {
+
+    clearNotificationsButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            notificationPanel.classList.remove(
+                "active"
+            );
+
+            clearNotificationsModal.classList.add(
+                "active"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+        }
+    );
+}
+
+if (cancelClearNotificationsButton) {
+
+    cancelClearNotificationsButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeClearNotificationsModal();
+        }
+    );
+}
+
+if (confirmClearNotificationsButton) {
+
+    confirmClearNotificationsButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            clearAllNotifications();
+
+            closeClearNotificationsModal();
+
+            if (
+                window.VaultXToast &&
+                typeof window.VaultXToast.success ===
+                "function"
+            ) {
+
+                window.VaultXToast.success(
+                    "All notifications cleared successfully!"
+                );
+            }
+        }
+    );
+}
+
+if (clearNotificationsModal) {
+
+    clearNotificationsModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                clearNotificationsModal
+            ) {
+
+                closeClearNotificationsModal();
+            }
+        }
+    );
+}
 
 
     // ===============================================

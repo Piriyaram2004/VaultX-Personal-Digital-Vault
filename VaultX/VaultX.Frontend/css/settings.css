@@ -790,3 +790,664 @@ body.dark-mode .cancel-button {
         width: 100%;
     }
 }
+
+/* ==================================================
+   SETTINGS PAGE GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of settings.css
+================================================== */
+
+/* Page background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.settings-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.settings-page-header h1 {
+    color: #f8fafc;
+}
+
+.settings-page-header p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   SETTINGS CARDS
+========================================== */
+
+.settings-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 22px 50px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.settings-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(34, 211, 238, 0.42);
+    box-shadow:
+        0 30px 65px rgba(2, 6, 23, 0.42),
+        0 0 28px rgba(124, 58, 237, 0.12);
+}
+
+.settings-card-header {
+    border-bottom-color: rgba(255, 255, 255, 0.11);
+}
+
+.settings-card-header h2 {
+    color: #f8fafc;
+}
+
+.settings-card-header p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   HEADER ICONS
+========================================== */
+
+.settings-header-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+.purple-settings-icon {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-settings-icon {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #bae6fd;
+}
+
+.orange-settings-icon {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+.red-settings-icon {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(239, 68, 68, 0.3),
+            rgba(244, 63, 94, 0.16)
+        );
+    color: #fda4af;
+}
+
+
+/* ==========================================
+   SETTINGS ITEMS
+========================================== */
+
+.settings-item {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.settings-item-info h3 {
+    color: #f8fafc;
+}
+
+.settings-item-info p {
+    color: #cbd5e1;
+}
+
+.settings-item-icon {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(124, 58, 237, 0.2);
+    color: #c4b5fd;
+    box-shadow:
+        0 8px 20px rgba(2, 6, 23, 0.18);
+}
+
+
+/* ==========================================
+   TOGGLE SWITCH
+========================================== */
+
+.slider {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(148, 163, 184, 0.3);
+}
+
+.slider::before {
+    background: #f8fafc;
+    box-shadow:
+        0 4px 12px rgba(2, 6, 23, 0.3);
+}
+
+.switch input:checked + .slider {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 0 18px rgba(6, 182, 212, 0.22);
+}
+
+
+/* ==========================================
+   SECURITY FORM
+========================================== */
+
+.settings-form-group label {
+    color: #e2e8f0;
+}
+
+.settings-form-group select {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.3);
+    color: #f8fafc;
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.18);
+}
+
+.settings-form-group select:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.44);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.settings-form-group select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+.settings-action-button {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+}
+
+.settings-action-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   STORAGE INFORMATION
+========================================== */
+
+.storage-settings-top strong {
+    color: #f8fafc;
+}
+
+.storage-settings-top span {
+    color: #cbd5e1;
+}
+
+.storage-percentage {
+    color: #67e8f9 !important;
+}
+
+.storage-progress {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.34);
+}
+
+.storage-progress-bar {
+    background:
+        linear-gradient(
+            90deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 0 18px rgba(6, 182, 212, 0.25);
+}
+
+.storage-category-item {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.27);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.storage-category-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.38);
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.storage-category-item span {
+    color: #cbd5e1;
+}
+
+.storage-category-item span i {
+    color: #a5b4fc;
+}
+
+.storage-category-item strong {
+    color: #f8fafc;
+}
+
+
+/* ==========================================
+   DANGER ZONE
+========================================== */
+
+.danger-card {
+    border-color: rgba(251, 113, 133, 0.3);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(239, 68, 68, 0.11),
+            rgba(255, 255, 255, 0.06)
+        );
+}
+
+.danger-action h3 {
+    color: #f8fafc;
+}
+
+.danger-action p {
+    color: #cbd5e1;
+}
+
+.delete-account-button {
+    border: 1px solid rgba(251, 113, 133, 0.5);
+    background: rgba(239, 68, 68, 0.14);
+    color: #fda4af;
+    box-shadow:
+        0 10px 24px rgba(239, 68, 68, 0.12);
+}
+
+.delete-account-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   SAVE SETTINGS BUTTON
+========================================== */
+
+.save-settings-button {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 14px 32px rgba(6, 182, 212, 0.22);
+}
+
+.save-settings-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 20px 42px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   DELETE ACCOUNT MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ==========================================
+   DELETE ACCOUNT MODAL
+========================================== */
+
+.folder-modal,
+.delete-folder-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+.delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+.delete-modal-icon {
+    border: 1px solid rgba(251, 113, 133, 0.26);
+    background: rgba(239, 68, 68, 0.18);
+}
+
+.delete-modal-icon i {
+    color: #fda4af;
+}
+
+.cancel-button {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.delete-folder-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.23);
+}
+
+.delete-folder-confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 36px rgba(239, 68, 68, 0.32);
+}
+
+
+/* ==========================================
+   DARK MODE COMPATIBILITY
+========================================== */
+
+body.dark-mode,
+body.dark-mode .main-content,
+body.dark-mode .settings-page {
+    background: transparent;
+}
+
+body.dark-mode .settings-card {
+    border-color: rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+}
+
+body.dark-mode .storage-category-item,
+body.dark-mode .settings-form-group select,
+body.dark-mode .settings-item-icon {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(15, 23, 42, 0.3);
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media screen and (max-width: 1050px) {
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 700px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .settings-card {
+        border-radius: 20px;
+    }
+
+    .settings-card:hover {
+        transform: none;
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    .folder-modal,
+    .delete-folder-modal {
+        border-radius: 20px;
+    }
+}
+
+/* ==========================================
+   SETTINGS DARK MODE WHITE-FOG FIX
+========================================== */
+
+body.dark-mode {
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.25),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.18),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #020617 0%,
+            #0f172a 50%,
+            #1e1b4b 100%
+        ) !important;
+}
+
+body.dark-mode .dashboard-layout,
+body.dark-mode .main-content,
+body.dark-mode .settings-page {
+    background: transparent !important;
+}
+
+
+/* Settings cards */
+
+body.dark-mode .settings-card {
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.92),
+            rgba(49, 46, 129, 0.64)
+        ) !important;
+
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.4) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+
+/* Remove white glow */
+
+body.dark-mode .settings-card::before,
+body.dark-mode .settings-card::after {
+    display: none !important;
+}
+
+
+/* Text */
+
+body.dark-mode .settings-page-header h1,
+body.dark-mode .settings-card-header h2,
+body.dark-mode .settings-item-info h3,
+body.dark-mode .danger-action h3,
+body.dark-mode .storage-settings-top strong,
+body.dark-mode .storage-category-item strong {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .settings-page-header p,
+body.dark-mode .settings-card-header p,
+body.dark-mode .settings-item-info p,
+body.dark-mode .danger-action p,
+body.dark-mode .storage-settings-top span {
+    color: #cbd5e1 !important;
+}
+
+
+/* Inner rows */
+
+body.dark-mode .settings-item {
+    border-bottom-color:
+        rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-mode .settings-item-icon,
+body.dark-mode .storage-category-item,
+body.dark-mode .settings-form-group select {
+    border: 1px solid
+        rgba(255, 255, 255, 0.14) !important;
+
+    background:
+        rgba(15, 23, 42, 0.5) !important;
+
+    color: #f8fafc !important;
+}
+
+
+/* Select */
+
+body.dark-mode .settings-form-group select option {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+
+/* Topbar */
+
+body.dark-mode .topbar {
+    background:
+        rgba(15, 23, 42, 0.9) !important;
+
+    border-bottom-color:
+        rgba(255, 255, 255, 0.12) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* Sidebar */
+
+body.dark-mode .sidebar {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15, 23, 42, 0.98),
+            rgba(30, 27, 75, 0.95)
+        ) !important;
+
+    border-right-color:
+        rgba(255, 255, 255, 0.1) !important;
+}
+
+
+/* Danger card */
+
+body.dark-mode .danger-card {
+    border-color:
+        rgba(248, 113, 113, 0.25) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(127, 29, 29, 0.22),
+            rgba(49, 46, 129, 0.55)
+        ) !important;
+}

@@ -482,3 +482,461 @@
         width: 100%;
     }
 }
+
+/* ==================================================
+   PROFILE PAGE GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of profile.css
+================================================== */
+
+/* Page background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.profile-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* Page header */
+
+.profile-page-header h1 {
+    color: #f8fafc;
+}
+
+.profile-page-header p {
+    color: #cbd5e1;
+}
+
+
+/* Summary card */
+
+.profile-summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 22px 50px rgba(2, 6, 23, 0.32);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.profile-summary-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 30px 65px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.14);
+}
+
+.large-profile-avatar {
+    border: 3px solid rgba(255, 255, 255, 0.22);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 18px 38px rgba(6, 182, 212, 0.24);
+}
+
+.change-photo-button {
+    border-color: rgba(255, 255, 255, 0.35);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    box-shadow:
+        0 10px 22px rgba(6, 182, 212, 0.24);
+}
+
+.change-photo-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #6d28d9,
+            #0891b2
+        );
+    transform: scale(1.08);
+}
+
+.profile-summary-card h2 {
+    color: #f8fafc;
+}
+
+.profile-summary-card > p {
+    color: #cbd5e1;
+}
+
+.account-status {
+    border: 1px solid rgba(74, 222, 128, 0.24);
+    background: rgba(34, 197, 94, 0.16);
+    color: #bbf7d0;
+}
+
+.profile-stat-list {
+    border-top-color: rgba(255, 255, 255, 0.11);
+}
+
+.profile-stat-item > div {
+    color: #cbd5e1;
+}
+
+.profile-stat-item i {
+    color: #a5b4fc;
+}
+
+.profile-stat-item strong {
+    color: #f8fafc;
+}
+
+
+/* Profile form cards */
+
+.profile-form-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 22px 50px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.profile-card-header {
+    border-bottom-color: rgba(255, 255, 255, 0.11);
+}
+
+.profile-card-header h2 {
+    color: #f8fafc;
+}
+
+.profile-card-header p {
+    color: #cbd5e1;
+}
+
+.edit-profile-button {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.16);
+    color: #e0e7ff;
+}
+
+/* Edit Profile Button */
+
+.edit-profile-button {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.24);
+    color: #ddd6fe;
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.18);
+}
+
+.edit-profile-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 15px 32px rgba(6, 182, 212, 0.22);
+}
+
+
+/* Security icon */
+
+.security-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.35),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #ddd6fe;
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+
+/* ==========================================
+   PROFILE FORM
+========================================== */
+
+.profile-form-group label {
+    color: #e2e8f0;
+}
+
+.profile-input-box {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.profile-input-box:hover {
+    border-color: rgba(196, 181, 253, 0.32);
+    background: rgba(15, 23, 42, 0.38);
+}
+
+.profile-input-box:focus-within {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.46);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.profile-input-box > i {
+    color: #c4b5fd;
+}
+
+.profile-input-box input {
+    color: #f8fafc;
+}
+
+.profile-input-box input::placeholder {
+    color: #94a3b8;
+}
+
+.profile-input-box input:disabled {
+    color: #cbd5e1;
+}
+
+.profile-input-box:has(input:disabled) {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.22);
+}
+
+.profile-password-toggle {
+    background: rgba(255, 255, 255, 0.06);
+    color: #c4b5fd;
+}
+
+.profile-password-toggle:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   FORM BUTTONS
+========================================== */
+
+.cancel-profile-button {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-profile-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.save-profile-button,
+.change-password-button {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+}
+
+.save-profile-button:hover,
+.change-password-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   ACCOUNT INFORMATION
+========================================== */
+
+.account-info-item {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.account-info-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(34, 211, 238, 0.4);
+    background: rgba(15, 23, 42, 0.42);
+}
+
+.account-info-item span {
+    color: #94a3b8;
+}
+
+.account-info-item strong {
+    color: #f8fafc;
+}
+
+.active-text {
+    color: #86efac !important;
+}
+
+
+/* ==========================================
+   PROFILE PHOTO INPUT
+========================================== */
+
+#profileImageInput {
+    display: none;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.profile-page::-webkit-scrollbar {
+    width: 8px;
+}
+
+.profile-page::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.2);
+}
+
+.profile-page::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+}
+
+
+/* ==========================================
+   DARK MODE COMPATIBILITY
+========================================== */
+
+body.dark-mode .profile-page,
+body.dark-mode .main-content {
+    background: transparent;
+}
+
+body.dark-mode .profile-summary-card,
+body.dark-mode .profile-form-card {
+    border-color: rgba(255, 255, 255, 0.18);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.07)
+        );
+}
+
+body.dark-mode .profile-input-box,
+body.dark-mode .account-info-item {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(15, 23, 42, 0.3);
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .profile-summary-card {
+        position: static;
+    }
+}
+
+@media screen and (max-width: 700px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .profile-summary-card,
+    .profile-form-card {
+        border-radius: 20px;
+    }
+
+    .profile-image-section,
+    .large-profile-avatar {
+        width: 105px;
+        height: 105px;
+    }
+
+    .large-profile-avatar {
+        font-size: 30px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .profile-summary-card {
+        padding: 24px 18px;
+    }
+
+    .profile-form-card {
+        padding: 20px 16px;
+    }
+
+    .profile-form-buttons,
+    .password-form-button {
+        gap: 12px;
+    }
+}

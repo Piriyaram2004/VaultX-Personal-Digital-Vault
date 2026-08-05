@@ -1081,3 +1081,663 @@
         flex-direction:column;
     }
 }
+
+/* ==================================================
+   CREDENTIAL VAULT GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of credential-vault.css
+================================================== */
+
+/* Page Background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.vault-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.vault-page-header h1,
+.vault-toolbar h3 {
+    color: #f8fafc;
+}
+
+.vault-page-header p,
+.vault-toolbar p {
+    color: #cbd5e1;
+}
+
+.vault-page-header .primary-button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 14px 32px rgba(6, 182, 212, 0.22);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vault-page-header .primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.vault-summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 20px 46px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vault-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.14);
+}
+
+.vault-summary-card p {
+    color: #cbd5e1;
+}
+
+.vault-summary-card h2 {
+    color: #ffffff;
+}
+
+.summary-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+.purple-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #bae6fd;
+}
+
+.orange-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+
+/* ==========================================
+   TOOLBAR
+========================================== */
+
+.vault-toolbar select {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    box-shadow:
+        0 10px 25px rgba(2, 6, 23, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.vault-toolbar select:focus {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 0 4px rgba(6, 182, 212, 0.14);
+}
+
+.vault-toolbar select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CREDENTIAL CARDS
+========================================== */
+
+.credential-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 18px 42px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    overflow: hidden;
+    position: relative;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.credential-card::before {
+    content: "";
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(6, 182, 212, 0.18),
+            transparent 70%
+        );
+    position: absolute;
+    top: -60px;
+    right: -50px;
+    pointer-events: none;
+}
+
+.credential-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.13);
+}
+
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.website-logo {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 22px rgba(2, 6, 23, 0.22);
+}
+
+.credential-title h3 {
+    color: #f8fafc;
+}
+
+.credential-title span {
+    color: #cbd5e1;
+}
+
+.credential-menu-button {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+}
+
+.credential-menu-button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CREDENTIAL DETAILS
+========================================== */
+
+.credential-detail label {
+    color: #cbd5e1;
+}
+
+.credential-value-row {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.credential-value-row:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    background: rgba(15, 23, 42, 0.43);
+}
+
+.credential-value-row span {
+    color: #f1f5f9;
+}
+
+.credential-value-row button {
+    color: #c4b5fd;
+}
+
+.credential-value-row button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.credential-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.11);
+}
+
+.credential-card-footer > span {
+    color: #94a3b8;
+}
+
+.edit-credential-button {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.24);
+    color: #ddd6fe;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.edit-credential-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.delete-credential-button {
+    border: 1px solid rgba(251, 113, 133, 0.22);
+    background: rgba(239, 68, 68, 0.17);
+    color: #fda4af;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.delete-credential-button:hover {
+    background: #ef4444;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-credential-message i {
+    color: #a5b4fc;
+}
+
+.empty-credential-message h3 {
+    color: #f8fafc;
+}
+
+.empty-credential-message p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ==========================================
+   ADD CREDENTIAL MODAL
+========================================== */
+
+.credential-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.modal-header h2,
+.credential-modal label {
+    color: #f8fafc;
+}
+
+.modal-header p {
+    color: #cbd5e1;
+}
+
+.modal-header button {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ddd6fe;
+}
+
+.modal-header button:hover {
+    background: rgba(124, 58, 237, 0.45);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   MODAL FIELDS
+========================================== */
+
+.modal-input-box,
+.credential-modal select,
+.credential-modal textarea {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+.modal-input-box input,
+.credential-modal textarea {
+    color: #ffffff;
+}
+
+.modal-input-box input::placeholder,
+.credential-modal textarea::placeholder {
+    color: #94a3b8;
+}
+
+.modal-input-box:focus-within,
+.credential-modal select:focus,
+.credential-modal textarea:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.modal-input-box > i,
+.modal-password-button {
+    color: #c4b5fd;
+}
+
+.modal-password-button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+.credential-modal select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   MODAL BUTTONS
+========================================== */
+
+.cancel-button {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.save-credential-button,
+#editCredentialModal .upload-document-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+}
+
+.save-credential-button:hover,
+#editCredentialModal .upload-document-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   DELETE CREDENTIAL MODAL
+========================================== */
+
+.delete-folder-modal {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+.delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+.delete-modal-icon {
+    border: 1px solid rgba(251, 113, 133, 0.26);
+    background: rgba(239, 68, 68, 0.18);
+    color: #fda4af;
+}
+
+.delete-folder-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.23);
+}
+
+.delete-folder-confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 36px rgba(239, 68, 68, 0.32);
+}
+
+
+/* ==========================================
+   EDIT CREDENTIAL MODAL
+========================================== */
+
+#editCredentialModal .upload-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+#editCredentialModal .modal-header h2,
+#editCredentialModal label {
+    color: #f8fafc;
+}
+
+#editCredentialModal .modal-header p {
+    color: #cbd5e1;
+}
+
+#editCredentialModal .modal-input-box,
+#editCredentialModal select {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+#editCredentialModal .modal-input-box:hover {
+    background: rgba(15, 23, 42, 0.38);
+}
+
+#editCredentialModal .modal-input-box input {
+    color: #ffffff;
+}
+
+#editCredentialModal .modal-input-box:focus-within,
+#editCredentialModal select:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+#editCredentialModal select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+#editCredentialModal .cancel-button {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.credential-modal::-webkit-scrollbar,
+#editCredentialModal .upload-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.credential-modal::-webkit-scrollbar-track,
+#editCredentialModal .upload-modal::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.25);
+}
+
+.credential-modal::-webkit-scrollbar-thumb,
+#editCredentialModal .upload-modal::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+}
+
+
+/* Keep dark mode compatible */
+
+body.dark-mode .vault-page,
+body.dark-mode .main-content {
+    background: transparent;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 650px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .vault-summary-card,
+    .credential-card {
+        border-radius: 18px;
+    }
+
+    .credential-modal,
+    #editCredentialModal .upload-modal,
+    .delete-folder-modal {
+        border-radius: 20px;
+    }
+}
