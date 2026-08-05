@@ -1,10 +1,15 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.EntityFrameworkCore;
-using VaultX.API.Data;
-using VaultX.API.Services;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Text;
+using VaultX.API.Data;
+using VaultX.API.Interfaces;
+using VaultX.API.Interfaces.Document;
+using VaultX.API.Interfaces.Folder;
+using VaultX.API.Services;
+using VaultX.API.Services.Document;
+using VaultX.API.Services.Folder;
 namespace VaultX.API
 {
     public class Program
@@ -17,6 +22,8 @@ namespace VaultX.API
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
             builder.Services.AddScoped<IJwtService, JwtService>();
+            builder.Services.AddScoped<IFolderService, FolderService>();
+            builder.Services.AddScoped<IDocumentService, DocumentService>();
 
             var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT secret key is not configured.");

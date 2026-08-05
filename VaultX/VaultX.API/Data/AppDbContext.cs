@@ -11,5 +11,8 @@ namespace VaultX.API.Data
         }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<Folder> Folders { get; set; }
+
+        public DbSet<Document> Documents { get; set; }
     }
 }
