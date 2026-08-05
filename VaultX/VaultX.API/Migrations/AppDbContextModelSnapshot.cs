@@ -77,6 +77,50 @@ namespace VaultX.API.Migrations
                     b.ToTable("Folders");
                 });
 
+            modelBuilder.Entity("VaultX.API.Models.PasswordCredential", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EncryptedPassword")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("WebsiteName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("WebsiteUrl")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PasswordCredentials");
+                });
+
             modelBuilder.Entity("VaultX.API.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -136,9 +180,25 @@ namespace VaultX.API.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("VaultX.API.Models.PasswordCredential", b =>
+                {
+                    b.HasOne("VaultX.API.Models.User", "User")
+                        .WithMany("PasswordCredentials")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("VaultX.API.Models.Folder", b =>
                 {
                     b.Navigation("Documents");
+                });
+
+            modelBuilder.Entity("VaultX.API.Models.User", b =>
+                {
+                    b.Navigation("PasswordCredentials");
                 });
 #pragma warning restore 612, 618
         }
