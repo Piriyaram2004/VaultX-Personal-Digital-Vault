@@ -379,9 +379,9 @@ if (profileForm) {
 
             if (!currentUser) {
 
-                alert(
-                    "No logged-in user found."
-                );
+                VaultXToast.error(
+    "No logged-in user found."
+);
 
                 return;
             }
@@ -403,9 +403,9 @@ if (profileForm) {
                 newEmail === ""
             ) {
 
-                alert(
-                    "Please enter your name and email."
-                );
+                VaultXToast.warning(
+    "Please enter your name and email."
+);
 
                 return;
             }
@@ -419,9 +419,9 @@ if (profileForm) {
                 )
             ) {
 
-                alert(
-                    "Please enter a valid email address."
-                );
+                VaultXToast.warning(
+    "Please enter a valid email address."
+);
 
                 return;
             }
@@ -486,9 +486,9 @@ if (profileForm) {
                 "profile"
             );
 
-            alert(
-                "Profile updated successfully!"
-            );
+            VaultXToast.success(
+    "Profile updated successfully!"
+);
         }
     );
 }
@@ -574,9 +574,9 @@ if (
                 )
             ) {
 
-                alert(
-                    "Please select a valid image file."
-                );
+                VaultXToast.warning(
+    "Please select a valid image file."
+);
 
                 return;
             }
@@ -586,9 +586,9 @@ if (
                 2 * 1024 * 1024
             ) {
 
-                alert(
-                    "Profile image must be smaller than 2 MB."
-                );
+                VaultXToast.warning(
+    "Profile image must be smaller than 2 MB."
+);
 
                 return;
             }
@@ -629,9 +629,9 @@ if (
                         "profile"
                     );
 
-                    alert(
-                        "Profile photo updated successfully!"
-                    );
+                    VaultXToast.success(
+    "Profile photo updated successfully!"
+);
                 };
 
             reader.readAsDataURL(
@@ -811,9 +811,9 @@ if (passwordForm) {
                 confirmPassword.value === ""
             ) {
 
-                alert(
-                    "Please fill all password fields."
-                );
+                VaultXToast.warning(
+    "Please fill all password fields."
+);
 
                 return;
             }
@@ -823,9 +823,9 @@ if (passwordForm) {
                 confirmPassword.value
             ) {
 
-                alert(
-                    "New passwords do not match."
-                );
+                VaultXToast.warning(
+    "New passwords do not match."
+);
 
                 return;
             }
@@ -834,9 +834,9 @@ if (passwordForm) {
                 newPassword.value.length < 8
             ) {
 
-                alert(
-                    "Password must contain at least 8 characters."
-                );
+                VaultXToast.warning(
+    "Password must contain at least 8 characters."
+);
 
                 return;
             }
@@ -846,9 +846,9 @@ if (passwordForm) {
 
             if (!currentUser) {
 
-                alert(
-                    "No logged-in user found."
-                );
+                VaultXToast.error(
+    "No logged-in user found."
+);
 
                 return;
             }
@@ -880,9 +880,9 @@ if (passwordForm) {
                 currentPassword.value
             ) {
 
-                alert(
-                    "Current password is incorrect."
-                );
+                VaultXToast.error(
+    "Current password is incorrect."
+);
 
                 return;
             }
@@ -898,9 +898,9 @@ if (passwordForm) {
                 "security"
             );
 
-            alert(
-                "Password updated successfully!"
-            );
+            VaultXToast.success(
+    "Password updated successfully!"
+);
 
             passwordForm.reset();
         }

@@ -75,6 +75,41 @@ const confirmDeleteFolderButton =
 let selectedFolderCard = null;
 let selectedFolderId = null;
 
+// ===============================================
+// RENAME FOLDER MODAL
+// ===============================================
+
+const renameFolderModal =
+    document.getElementById(
+        "renameFolderModal"
+    );
+
+const renameFolderInput =
+    document.getElementById(
+        "renameFolderInput"
+    );
+
+const closeRenameFolderModal =
+    document.getElementById(
+        "closeRenameFolderModal"
+    );
+
+const cancelRenameFolderButton =
+    document.getElementById(
+        "cancelRenameFolderButton"
+    );
+
+const confirmRenameFolderButton =
+    document.getElementById(
+        "confirmRenameFolderButton"
+    );
+
+let selectedRenameFolderCard =
+    null;
+
+let selectedRenameFolderId =
+    null;
+
 
     // ===============================================
     // LOCAL STORAGE KEY
@@ -412,14 +447,27 @@ let selectedFolderId = null;
 
                 </div>
 
-                <button
-                    type="button"
-                    class="folder-menu-button"
-                    title="Folder options">
+                <div class="folder-card-actions">
 
-                    <i class="fa-solid fa-ellipsis-vertical"></i>
+    <button
+        type="button"
+        class="folder-rename-button"
+        title="Rename folder">
 
-                </button>
+        <i class="fa-regular fa-pen-to-square"></i>
+
+    </button>
+
+    <button
+        type="button"
+        class="folder-menu-button"
+        title="Delete folder">
+
+        <i class="fa-regular fa-trash-can"></i>
+
+    </button>
+
+</div>
 
             </div>
 
@@ -865,10 +913,10 @@ let selectedFolderId = null;
                         ".open-folder-button"
                     );
 
-                const menuButton =
-                    event.target.closest(
-                        ".folder-menu-button"
-                    );
+                const renameButton =
+    event.target.closest(
+        ".folder-rename-button"
+    );
 
 
                 // Open folder
@@ -898,6 +946,55 @@ let selectedFolderId = null;
                     return;
                 }
 
+                // Rename Folder
+
+if (renameButton) {
+
+    event.preventDefault();
+
+    const folderCard =
+        renameButton.closest(
+            ".folder-card"
+        );
+
+    if (!folderCard) {
+        return;
+    }
+
+    const folderId =
+        folderCard.dataset.id;
+
+    if (!folderId) {
+
+        VaultXToast.warning(
+            "Default folders cannot be renamed."
+        );
+
+        return;
+    }
+
+    selectedRenameFolderCard =
+        folderCard;
+
+    selectedRenameFolderId =
+        folderId;
+
+    renameFolderInput.value =
+        folderCard
+            .querySelector("h3")
+            .textContent
+            .trim();
+
+    renameFolderModal.classList.add(
+        "active"
+    );
+
+    renameFolderInput.focus();
+
+    renameFolderInput.select();
+
+    return;
+}
 
                 // Delete custom folder
 
@@ -1036,6 +1133,197 @@ deleteFolderModal.classList.add(
     updateFolderCount();
 
     applyFolderSearch();
+
+    // ===============================================
+// CLOSE RENAME FOLDER MODAL
+// ===============================================
+
+function closeRenameFolderModalBox() {
+
+    if (!renameFolderModal) {
+        return;
+    }
+
+    renameFolderModal.classList.remove(
+        "active"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    if (renameFolderInput) {
+        renameFolderInput.value = "";
+    }
+
+    selectedRenameFolderCard =
+        null;
+
+    selectedRenameFolderId =
+        null;
+}
+
+
+// ===============================================
+// CLOSE RENAME BUTTON
+// ===============================================
+
+if (closeRenameFolderModal) {
+
+    closeRenameFolderModal.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeRenameFolderModalBox();
+        }
+    );
+}
+
+
+// ===============================================
+// CANCEL RENAME BUTTON
+// ===============================================
+
+if (cancelRenameFolderButton) {
+
+    cancelRenameFolderButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeRenameFolderModalBox();
+        }
+    );
+}
+
+
+// ===============================================
+// CONFIRM RENAME FOLDER
+// ===============================================
+
+if (confirmRenameFolderButton) {
+
+    confirmRenameFolderButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            if (
+                !selectedRenameFolderCard ||
+                !selectedRenameFolderId ||
+                !renameFolderInput
+            ) {
+                return;
+            }
+
+            const newFolderName =
+                renameFolderInput.value.trim();
+
+            if (newFolderName === "") {
+
+                VaultXToast.warning(
+                    "Folder name cannot be empty."
+                );
+
+                renameFolderInput.focus();
+
+                return;
+            }
+
+            const savedFolders =
+                getSavedFolders();
+
+            const duplicateFolder =
+                savedFolders.some(
+                    function (folder) {
+
+                        return (
+                            folder.id !==
+                                selectedRenameFolderId &&
+                            folder.name
+                                .toLowerCase() ===
+                            newFolderName.toLowerCase()
+                        );
+                    }
+                );
+
+            if (duplicateFolder) {
+
+                VaultXToast.warning(
+                    "A folder with this name already exists."
+                );
+
+                renameFolderInput.focus();
+
+                return;
+            }
+
+            const oldFolderName =
+                selectedRenameFolderCard
+                    .querySelector("h3")
+                    .textContent
+                    .trim();
+
+            const updatedFolders =
+                savedFolders.map(
+                    function (folder) {
+
+                        if (
+                            folder.id ===
+                            selectedRenameFolderId
+                        ) {
+
+                            return {
+                                ...folder,
+                                name: newFolderName
+                            };
+                        }
+
+                        return folder;
+                    }
+                );
+
+            saveFolders(
+                updatedFolders
+            );
+
+            selectedRenameFolderCard
+                .querySelector("h3")
+                .textContent =
+                newFolderName;
+
+            selectedRenameFolderCard.dataset.name =
+                newFolderName.toLowerCase();
+
+            if (
+                window.VaultXNotifications &&
+                typeof window.VaultXNotifications.add ===
+                "function"
+            ) {
+
+                window.VaultXNotifications.add(
+                    "Folder Renamed",
+                    oldFolderName +
+                        " was renamed to " +
+                        newFolderName +
+                        ".",
+                    "folder"
+                );
+            }
+
+            VaultXToast.success(
+                "Folder renamed successfully!"
+            );
+
+            applyFolderSearch();
+
+            closeRenameFolderModalBox();
+        }
+    );
+}
 
     // ===============================================
 // DELETE FOLDER MODAL BUTTONS

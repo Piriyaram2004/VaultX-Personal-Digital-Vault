@@ -404,3 +404,111 @@
 .delete-folder-confirm-button:hover{
     background:#dc2626;
 }
+
+/* ==========================================
+   RENAME FOLDER MODAL
+========================================== */
+
+.rename-folder-modal {
+    width: 100%;
+    max-width: 460px;
+}
+
+.rename-folder-modal .modal-header {
+    margin-bottom: 22px;
+}
+
+.rename-folder-modal .modal-input-box {
+    margin-bottom: 24px;
+}
+
+.rename-folder-modal .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.rename-folder-modal .cancel-button,
+.rename-folder-modal .create-folder-button {
+    min-width: 140px;
+}
+
+
+/* Dark Mode */
+
+body.dark-mode .rename-folder-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .rename-folder-modal .modal-header h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .rename-folder-modal .modal-header p {
+    color: #cbd5e1;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 500px) {
+
+    .rename-folder-modal {
+        padding: 24px 18px;
+    }
+
+    .rename-folder-modal .modal-buttons {
+        flex-direction: column;
+    }
+
+    .rename-folder-modal .cancel-button,
+    .rename-folder-modal .create-folder-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   FOLDER ACTION BUTTONS
+========================================== */
+
+.folder-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.folder-rename-button,
+.folder-menu-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f8f6fd;
+    color: #7c738f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.folder-rename-button i,
+.folder-menu-button i {
+    font-size: 15px;
+}
+
+/* Rename */
+
+.folder-rename-button:hover {
+    background-color: #fff3e0;
+    color: #f59e0b;
+    transform: translateY(-2px);
+}
+
+/* Delete */
+
+.folder-menu-button:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+    transform: translateY(-2px);
+}

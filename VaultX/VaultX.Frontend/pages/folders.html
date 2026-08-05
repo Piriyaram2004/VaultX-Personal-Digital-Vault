@@ -364,6 +364,70 @@
 
 </div>
 
+<!-- Rename Folder Modal -->
+<div
+    class="modal-overlay"
+    id="renameFolderModal">
+
+    <div class="folder-modal rename-folder-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Rename Folder</h2>
+                <p>Enter a new name for this folder.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeRenameFolderModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <label for="renameFolderInput">
+            Folder Name
+        </label>
+
+        <div class="modal-input-box">
+
+            <i class="fa-regular fa-folder"></i>
+
+            <input
+                type="text"
+                id="renameFolderInput"
+                placeholder="Enter new folder name">
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelRenameFolderButton">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="create-folder-button"
+                id="confirmRenameFolderButton">
+
+                Rename Folder
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 <script src="../js/dashboard.js"></script>
 <script src="../js/notifications.js"></script>

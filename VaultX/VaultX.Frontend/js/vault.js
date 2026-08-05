@@ -41,6 +41,79 @@ var modalPasswordButton =
 var credentialPassword =
     document.getElementById("credentialPassword");
 
+    // ======================================
+// DELETE CREDENTIAL MODAL
+// ======================================
+
+var deleteCredentialModal =
+    document.getElementById(
+        "deleteCredentialModal"
+    );
+
+var deleteCredentialMessage =
+    document.getElementById(
+        "deleteCredentialMessage"
+    );
+
+var cancelDeleteCredentialButton =
+    document.getElementById(
+        "cancelDeleteCredentialButton"
+    );
+
+var confirmDeleteCredentialButton =
+    document.getElementById(
+        "confirmDeleteCredentialButton"
+    );
+
+var selectedCredentialCard = null;
+
+// ======================================
+// EDIT CREDENTIAL MODAL
+// ======================================
+
+var editCredentialModal =
+    document.getElementById(
+        "editCredentialModal"
+    );
+
+var editCredentialForm =
+    document.getElementById(
+        "editCredentialForm"
+    );
+
+var closeEditCredentialModal =
+    document.getElementById(
+        "closeEditCredentialModal"
+    );
+
+var cancelEditCredentialButton =
+    document.getElementById(
+        "cancelEditCredentialButton"
+    );
+
+var editWebsiteName =
+    document.getElementById(
+        "editWebsiteName"
+    );
+
+var editCredentialCategory =
+    document.getElementById(
+        "editCredentialCategory"
+    );
+
+var editCredentialUsername =
+    document.getElementById(
+        "editCredentialUsername"
+    );
+
+var editCredentialPassword =
+    document.getElementById(
+        "editCredentialPassword"
+    );
+
+var selectedEditCredentialCard =
+    null;
+
 
 // ======================================
 // COMMON NOTIFICATION FUNCTION
@@ -274,9 +347,9 @@ if (credentialForm) {
                 password === ""
             ) {
 
-                alert(
-                    "Please fill all required fields."
-                );
+                VaultXToast.warning(
+    "Please fill all required fields."
+);
 
                 return;
             }
@@ -328,9 +401,9 @@ if (credentialForm) {
             );
 
 
-            alert(
-                "Credential added successfully!"
-            );
+            VaultXToast.success(
+    "Credential added successfully!"
+);
         }
     );
 }
@@ -669,7 +742,9 @@ function copyText(
 
             .then(function () {
 
-                alert(successMessage);
+                VaultXToast.success(
+    successMessage
+);
 
                 addVaultNotification(
                     notificationTitle,
@@ -680,9 +755,9 @@ function copyText(
 
             .catch(function () {
 
-                alert(
-                    "Unable to copy."
-                );
+                VaultXToast.error(
+    "Unable to copy."
+);
             });
 
         return;
@@ -714,8 +789,9 @@ function copyText(
 
         document.execCommand("copy");
 
-        alert(successMessage);
-
+        VaultXToast.success(
+    successMessage
+);
         addVaultNotification(
             notificationTitle,
             notificationMessage,
@@ -724,9 +800,9 @@ function copyText(
 
     } catch (error) {
 
-        alert(
-            "Unable to copy."
-        );
+        VaultXToast.error(
+    "Unable to copy."
+);
     }
 
 
@@ -949,152 +1025,412 @@ document.addEventListener(
         }
 
 
+
         // ======================================
-        // EDIT CREDENTIAL
+// EDIT CREDENTIAL
+// ======================================
+
+if (
+    button.classList.contains(
+        "edit-credential-button"
+    )
+) {
+
+    var titleElement =
+        credentialCard.querySelector(
+            ".credential-title h3"
+        );
+
+    var categoryElement =
+        credentialCard.querySelector(
+            ".credential-title span"
+        );
+
+    var usernameElement =
+        credentialCard.querySelector(
+            ".username-value"
+        );
+
+    var passwordElement =
+        credentialCard.querySelector(
+            ".password-value"
+        );
+
+
+    selectedEditCredentialCard =
+        credentialCard;
+
+
+    editWebsiteName.value =
+        titleElement
+            ? titleElement.textContent.trim()
+            : "";
+
+    editCredentialCategory.value =
+        categoryElement
+            ? categoryElement.textContent.trim()
+            : "";
+
+    editCredentialUsername.value =
+        usernameElement
+            ? usernameElement.textContent.trim()
+            : "";
+
+    editCredentialPassword.value =
+        passwordElement
+            ? passwordElement.getAttribute(
+                "data-password"
+            )
+            : "";
+
+
+    editCredentialModal.classList.add(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+
+
+    setTimeout(function () {
+
+        editWebsiteName.focus();
+        editWebsiteName.select();
+
+    }, 100);
+
+
+    return;
+}
+
+
+
+
+
+        // ======================================
+        // DELETE CREDENTIAL
         // ======================================
 
         if (
             button.classList.contains(
-                "edit-credential-button"
+                "delete-credential-button"
             )
         ) {
 
-            var titleElement =
+            var credentialNameElement =
                 credentialCard.querySelector(
                     ".credential-title h3"
                 );
 
+            var credentialName =
+                credentialNameElement
+                    ? credentialNameElement.innerText.trim()
+                    : "Credential";
+
+
+            selectedCredentialCard =
+    credentialCard;
+
+if (deleteCredentialMessage) {
+
+    deleteCredentialMessage.textContent =
+        'Are you sure you want to delete "' +
+        credentialName +
+        '"?';
+}
+
+if (deleteCredentialModal) {
+
+    deleteCredentialModal.classList.add(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+}
+
+return;
+        }
+    }
+);
+
+
+// ======================================
+// CLOSE DELETE CREDENTIAL MODAL
+// ======================================
+
+function closeDeleteCredentialModal() {
+
+    if (!deleteCredentialModal) {
+        return;
+    }
+
+    deleteCredentialModal.classList.remove(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    selectedCredentialCard =
+        null;
+}
+
+
+// ======================================
+// CANCEL DELETE CREDENTIAL
+// ======================================
+
+if (cancelDeleteCredentialButton) {
+
+    cancelDeleteCredentialButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeDeleteCredentialModal();
+        }
+    );
+}
+
+
+// ======================================
+// CONFIRM DELETE CREDENTIAL
+// ======================================
+
+if (confirmDeleteCredentialButton) {
+
+    confirmDeleteCredentialButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            if (!selectedCredentialCard) {
+                return;
+            }
+
+            var credentialNameElement =
+                selectedCredentialCard.querySelector(
+                    ".credential-title h3"
+                );
+
+            var credentialName =
+                credentialNameElement
+                    ? credentialNameElement
+                        .textContent
+                        .trim()
+                    : "Credential";
+
+
+            selectedCredentialCard.remove();
+
+            updateCredentialCount();
+
+            filterCredentials();
+
+
+            addVaultNotification(
+                "Credential Deleted",
+                credentialName +
+                " credential was deleted.",
+                "delete"
+            );
+
+
+            VaultXToast.success(
+                "Credential deleted successfully!"
+            );
+
+
+            closeDeleteCredentialModal();
+        }
+    );
+}
+
+
+// ======================================
+// CLOSE DELETE MODAL OUTSIDE CLICK
+// ======================================
+
+if (deleteCredentialModal) {
+
+    deleteCredentialModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                deleteCredentialModal
+            ) {
+
+                closeDeleteCredentialModal();
+            }
+        }
+    );
+}
+
+// ======================================
+// CLOSE EDIT CREDENTIAL MODAL
+// ======================================
+
+function closeEditCredentialModalBox() {
+
+    if (!editCredentialModal) {
+        return;
+    }
+
+    editCredentialModal.classList.remove(
+        "show-modal"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    if (editCredentialForm) {
+        editCredentialForm.reset();
+    }
+
+    selectedEditCredentialCard =
+        null;
+}
+
+
+// ======================================
+// CLOSE EDIT BUTTON
+// ======================================
+
+if (closeEditCredentialModal) {
+
+    closeEditCredentialModal.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeEditCredentialModalBox();
+        }
+    );
+}
+
+
+// ======================================
+// CANCEL EDIT BUTTON
+// ======================================
+
+if (cancelEditCredentialButton) {
+
+    cancelEditCredentialButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            closeEditCredentialModalBox();
+        }
+    );
+}
+
+
+// ======================================
+// UPDATE CREDENTIAL
+// ======================================
+
+if (editCredentialForm) {
+
+    editCredentialForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            if (!selectedEditCredentialCard) {
+                return;
+            }
+
+            var website =
+                editWebsiteName.value.trim();
+
+            var category =
+                editCredentialCategory.value.trim();
+
+            var username =
+                editCredentialUsername.value.trim();
+
+            var password =
+                editCredentialPassword.value.trim();
+
+
+            if (
+                website === "" ||
+                category === "" ||
+                username === "" ||
+                password === ""
+            ) {
+
+                VaultXToast.warning(
+                    "Please fill all required fields."
+                );
+
+                return;
+            }
+
+
+            var titleElement =
+                selectedEditCredentialCard.querySelector(
+                    ".credential-title h3"
+                );
+
             var categoryElement =
-                credentialCard.querySelector(
+                selectedEditCredentialCard.querySelector(
                     ".credential-title span"
                 );
 
             var usernameElement =
-                credentialCard.querySelector(
+                selectedEditCredentialCard.querySelector(
                     ".username-value"
                 );
 
             var passwordElement =
-                credentialCard.querySelector(
+                selectedEditCredentialCard.querySelector(
                     ".password-value"
                 );
 
 
-            var currentWebsite =
-                titleElement
-                    ? titleElement.innerText.trim()
-                    : "";
+            titleElement.textContent =
+                website;
 
-            var currentCategory =
-                categoryElement
-                    ? categoryElement.innerText.trim()
-                    : "";
+            categoryElement.textContent =
+                category;
 
-            var currentUsername =
-                usernameElement
-                    ? usernameElement.innerText.trim()
-                    : "";
-
-            var currentPassword =
-                passwordElement
-                    ? passwordElement.getAttribute(
-                        "data-password"
-                    )
-                    : "";
-
-
-            var newWebsite =
-                prompt(
-                    "Enter website or app name:",
-                    currentWebsite
-                );
-
-            if (
-                newWebsite === null ||
-                newWebsite.trim() === ""
-            ) {
-                return;
-            }
-
-
-            var newCategory =
-                prompt(
-                    "Enter category:",
-                    currentCategory
-                );
-
-            if (
-                newCategory === null ||
-                newCategory.trim() === ""
-            ) {
-                return;
-            }
-
-
-            var newUsername =
-                prompt(
-                    "Enter username or email:",
-                    currentUsername
-                );
-
-            if (
-                newUsername === null ||
-                newUsername.trim() === ""
-            ) {
-                return;
-            }
-
-
-            var newPassword =
-                prompt(
-                    "Enter password:",
-                    currentPassword
-                );
-
-            if (
-                newPassword === null ||
-                newPassword.trim() === ""
-            ) {
-                return;
-            }
-
-
-            titleElement.innerText =
-                newWebsite.trim();
-
-            categoryElement.innerText =
-                newCategory.trim();
-
-            usernameElement.innerText =
-                newUsername.trim();
+            usernameElement.textContent =
+                username;
 
             passwordElement.setAttribute(
                 "data-password",
-                newPassword.trim()
+                password
             );
 
-            passwordElement.innerText =
+            passwordElement.textContent =
                 "••••••••••";
 
 
-            credentialCard.setAttribute(
+            selectedEditCredentialCard.setAttribute(
                 "data-name",
-                newWebsite
-                    .trim()
-                    .toLowerCase()
+                website.toLowerCase()
             );
 
-            credentialCard.setAttribute(
+            selectedEditCredentialCard.setAttribute(
                 "data-category",
-                newCategory
-                    .trim()
+                category
                     .toLowerCase()
                     .replaceAll(" ", "")
             );
 
 
             var eyeButton =
-                credentialCard.querySelector(
+                selectedEditCredentialCard.querySelector(
                     ".show-password-button"
                 );
 
@@ -1126,87 +1462,45 @@ document.addEventListener(
             filterCredentials();
 
 
-            // Updated notification
-
             addVaultNotification(
-
                 "Credential Updated",
-
-                newWebsite.trim() +
+                website +
                 " credential was updated successfully.",
-
                 "credential"
-
             );
 
 
-            alert(
+            VaultXToast.success(
                 "Credential updated successfully!"
             );
 
-            return;
+
+            closeEditCredentialModalBox();
         }
+    );
+}
 
 
-        // ======================================
-        // DELETE CREDENTIAL
-        // ======================================
+// ======================================
+// CLOSE EDIT MODAL OUTSIDE CLICK
+// ======================================
 
-        if (
-            button.classList.contains(
-                "delete-credential-button"
-            )
-        ) {
+if (editCredentialModal) {
 
-            var credentialNameElement =
-                credentialCard.querySelector(
-                    ".credential-title h3"
-                );
+    editCredentialModal.addEventListener(
+        "click",
+        function (event) {
 
-            var credentialName =
-                credentialNameElement
-                    ? credentialNameElement.innerText.trim()
-                    : "Credential";
+            if (
+                event.target ===
+                editCredentialModal
+            ) {
 
-
-            var confirmDelete =
-                confirm(
-                    "Are you sure you want to delete " +
-                    credentialName +
-                    "?"
-                );
-
-
-            if (confirmDelete) {
-
-                credentialCard.remove();
-
-                updateCredentialCount();
-
-                filterCredentials();
-
-
-                // Deleted notification
-
-                addVaultNotification(
-
-                    "Credential Deleted",
-
-                    credentialName +
-                    " credential was deleted.",
-
-                    "delete"
-
-                );
-
-
-                alert(
-                    "Credential deleted successfully!"
-                );
+                closeEditCredentialModalBox();
             }
         }
-    }
-);
+    );
+}
 
 
 // ======================================

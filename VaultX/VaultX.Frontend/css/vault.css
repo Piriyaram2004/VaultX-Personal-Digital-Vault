@@ -710,3 +710,374 @@
         gap: 12px;
     }
 }
+
+/* ======================================
+   DELETE CREDENTIAL MODAL
+====================================== */
+
+.delete-folder-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,.18);
+}
+
+.delete-modal-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fff1f2;
+    color: #ef4444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.delete-folder-modal h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.delete-folder-modal p {
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.delete-folder-confirm-button {
+    min-width: 150px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: #ef4444;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.delete-folder-confirm-button:hover {
+    background: #dc2626;
+}
+
+/* ======================================
+   PREMIUM EDIT CREDENTIAL MODAL
+====================================== */
+
+#editCredentialModal .upload-modal{
+
+    width:100%;
+    max-width:480px;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    background:#ffffff;
+
+    border-top:6px solid #6d4ce6;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.15);
+
+    animation:credentialPopup .25s ease;
+}
+
+
+/* Animation */
+
+@keyframes credentialPopup{
+
+    from{
+
+        transform:translateY(20px) scale(.95);
+
+        opacity:0;
+    }
+
+    to{
+
+        transform:translateY(0) scale(1);
+
+        opacity:1;
+    }
+}
+
+
+/* Header */
+
+#editCredentialModal .modal-header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    position:relative;
+}
+
+#editCredentialModal .modal-header h2{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#2d2348;
+
+    margin-bottom:8px;
+}
+
+#editCredentialModal .modal-header p{
+
+    color:#8d879c;
+
+    font-size:14px;
+}
+
+
+/* Close Button */
+
+#editCredentialModal .modal-header button{
+
+    position:absolute;
+
+    right:0;
+
+    top:0;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f3efff;
+
+    color:#6d4ce6;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+#editCredentialModal .modal-header button:hover{
+
+    background:#6d4ce6;
+
+    color:#fff;
+
+    transform:rotate(90deg);
+}
+
+
+/* Labels */
+
+#editCredentialModal label{
+
+    display:block;
+
+    margin-bottom:9px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#3c3453;
+}
+
+
+/* Input */
+
+#editCredentialModal .modal-input-box{
+
+    height:58px;
+
+    border:1px solid #e4ddf4;
+
+    border-radius:16px;
+
+    padding:0 18px;
+
+    background:#faf9ff;
+
+    margin-bottom:22px;
+
+    transition:.25s;
+}
+
+#editCredentialModal .modal-input-box:hover{
+
+    background:#fff;
+}
+
+#editCredentialModal .modal-input-box:focus-within{
+
+    border-color:#6d4ce6;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 0 5px rgba(109,76,230,.12);
+}
+
+#editCredentialModal .modal-input-box i{
+
+    color:#8b7dbf;
+
+    font-size:18px;
+
+    margin-right:12px;
+}
+
+#editCredentialModal .modal-input-box input{
+
+    border:none;
+
+    background:none;
+
+    width:100%;
+
+    outline:none;
+
+    font-size:15px;
+
+    color:#2c2344;
+}
+
+
+/* Select */
+
+#editCredentialModal select{
+
+    width:100%;
+
+    height:58px;
+
+    border:1px solid #e4ddf4;
+
+    border-radius:16px;
+
+    padding:0 18px;
+
+    margin-bottom:22px;
+
+    background:#faf9ff;
+
+    font-size:15px;
+
+    transition:.25s;
+}
+
+#editCredentialModal select:focus{
+
+    outline:none;
+
+    border-color:#6d4ce6;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 0 5px rgba(109,76,230,.12);
+}
+
+
+/* Buttons */
+
+#editCredentialModal .modal-buttons{
+
+    margin-top:15px;
+
+    display:flex;
+
+    gap:15px;
+}
+
+#editCredentialModal .cancel-button{
+
+    flex:1;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f2eefc;
+
+    color:#645d73;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+#editCredentialModal .cancel-button:hover{
+
+    background:#e8e1fa;
+
+    transform:translateY(-2px);
+}
+
+#editCredentialModal .upload-document-button{
+
+    flex:1;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d4ce6,
+            #9373ff
+        );
+
+    color:#fff;
+
+    font-weight:600;
+
+    box-shadow:
+        0 10px 25px rgba(109,76,230,.25);
+
+    transition:.25s;
+}
+
+#editCredentialModal .upload-document-button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 16px 35px rgba(109,76,230,.35);
+}
+
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    #editCredentialModal .upload-modal{
+
+        padding:25px;
+    }
+
+    #editCredentialModal .modal-buttons{
+
+        flex-direction:column;
+    }
+}

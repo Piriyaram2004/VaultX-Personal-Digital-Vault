@@ -388,9 +388,9 @@ if (loginForm) {
                 password === ""
             ) {
 
-                alert(
-                    "Please enter your email and password."
-                );
+                VaultXToast.warning(
+    "Please enter your email and password."
+);
 
                 return;
             }
@@ -398,9 +398,9 @@ if (loginForm) {
 
             if (password.length < 6) {
 
-                alert(
-                    "Password must contain at least 6 characters."
-                );
+               VaultXToast.warning(
+    "Password must contain at least 6 characters."
+);
 
                 return;
             }
@@ -427,9 +427,9 @@ if (loginForm) {
 
             if (!matchedUser) {
 
-                alert(
-                    "Invalid email or password. Please register first or check your login details."
-                );
+                VaultXToast.error(
+    "Invalid email or password. Please register first or check your login details."
+);
 
                 return;
             }
@@ -461,13 +461,16 @@ if (loginForm) {
                 );
 
 
-                alert(
-                    "Login successful!"
-                );
+                VaultXToast.success(
+    "Login successful!"
+);
 
+setTimeout(function () {
 
-                window.location.href =
-                    "dashboard.html";
+    window.location.href =
+        "dashboard.html";
+
+}, 1200);
 
             }, 1000);
 
@@ -574,9 +577,9 @@ if (registerForm) {
                 confirmPassword === ""
             ) {
 
-                alert(
-                    "Please complete all fields."
-                );
+                VaultXToast.warning(
+    "Please complete all fields."
+);
 
                 return;
             }
@@ -586,9 +589,9 @@ if (registerForm) {
                 fullName.length < 2
             ) {
 
-                alert(
-                    "Please enter a valid full name."
-                );
+                VaultXToast.warning(
+    "Please enter a valid full name."
+);
 
                 return;
             }
@@ -602,9 +605,9 @@ if (registerForm) {
                 !emailPattern.test(email)
             ) {
 
-                alert(
-                    "Please enter a valid email address."
-                );
+                VaultXToast.warning(
+    "Please enter a valid email address."
+);
 
                 return;
             }
@@ -614,9 +617,9 @@ if (registerForm) {
                 password.length < 6
             ) {
 
-                alert(
-                    "Password must contain at least 6 characters."
-                );
+                VaultXToast.warning(
+    "Password must contain at least 6 characters."
+);
 
                 return;
             }
@@ -627,9 +630,9 @@ if (registerForm) {
                 confirmPassword
             ) {
 
-                alert(
-                    "Passwords do not match."
-                );
+                VaultXToast.warning(
+    "Passwords do not match."
+);
 
                 return;
             }
@@ -637,9 +640,9 @@ if (registerForm) {
 
             if (!termsAccepted) {
 
-                alert(
-                    "Please agree to the Terms and Privacy Policy."
-                );
+                VaultXToast.warning(
+    "Please agree to the Terms and Privacy Policy."
+);
 
                 return;
             }
@@ -664,9 +667,9 @@ if (registerForm) {
 
             if (userAlreadyExists) {
 
-                alert(
-                    "An account with this email already exists. Please login."
-                );
+                VaultXToast.error(
+    "An account with this email already exists. Please login."
+);
 
                 return;
             }
@@ -738,13 +741,16 @@ if (registerForm) {
                 );
 
 
-                alert(
-                    "Account created successfully! Please login."
-                );
+                VaultXToast.success(
+    "Account created successfully! Please login."
+);
 
+setTimeout(function () {
 
-                window.location.href =
-                    "login.html";
+    window.location.href =
+        "login.html";
+
+}, 1200);
 
             }, 1000);
 
@@ -828,13 +834,17 @@ if (googleLoginButton) {
                 );
 
 
-                alert(
-                    "Google login successful!"
-                );
+                VaultXToast.success(
+    "Google login successful!"
+);
 
 
-                window.location.href =
-                    "dashboard.html";
+                setTimeout(function () {
+
+    window.location.href =
+        "dashboard.html";
+
+}, 1200);
 
             }, 1200);
 
