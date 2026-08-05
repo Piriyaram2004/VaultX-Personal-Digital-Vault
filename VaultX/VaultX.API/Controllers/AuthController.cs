@@ -4,10 +4,10 @@ using VaultX.API.DTOs;
 using VaultX.API.Models;
 using BCrypt.Net;
 using Microsoft.EntityFrameworkCore;
-using VaultX.API.Services;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
+using VaultX.API.Interfaces;
 namespace VaultX.API.Controllers
 {
     [ApiController]
