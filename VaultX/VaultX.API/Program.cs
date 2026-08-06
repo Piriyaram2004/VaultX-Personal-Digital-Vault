@@ -8,6 +8,8 @@ using VaultX.API.Interfaces;
 using VaultX.API.Interfaces.Document;
 using VaultX.API.Interfaces.Folder;
 using VaultX.API.Services;
+
+
 using VaultX.API.Services.Document;
 using VaultX.API.Services.Folder;
 using VaultX.API.Interfaces.PasswordVault;
@@ -30,9 +32,9 @@ namespace VaultX.API
             builder.Services.AddScoped<IDocumentService, DocumentService>();
             builder.Services.AddScoped<IEncryptionService, EncryptionService>();
             builder.Services.AddScoped<IPasswordVaultService, PasswordVaultService>();
-
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
             var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("JWT secret key is not configured.");
+      ?? throw new InvalidOperationException("JWT secret key is not configured.");
 
             var jwtIssuer = builder.Configuration["Jwt:Issuer"];
             var jwtAudience = builder.Configuration["Jwt:Audience"];
