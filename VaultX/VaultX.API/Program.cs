@@ -30,7 +30,7 @@ namespace VaultX.API
             builder.Services.AddScoped<IDocumentService, DocumentService>();
             builder.Services.AddScoped<IEncryptionService, EncryptionService>();
             builder.Services.AddScoped<IPasswordVaultService, PasswordVaultService>();
-
+            builder.Services.AddScoped<IAdminUserService, AdminUserService>();
             var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT secret key is not configured.");
 
