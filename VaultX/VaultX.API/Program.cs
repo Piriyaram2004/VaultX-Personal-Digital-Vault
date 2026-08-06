@@ -33,6 +33,7 @@ namespace VaultX.API
             builder.Services.AddScoped<IDocumentService, DocumentService>();
             builder.Services.AddScoped<IEncryptionService, EncryptionService>();
             builder.Services.AddScoped<IPasswordVaultService, PasswordVaultService>();
+            builder.Services.AddScoped<IAdminUserService, AdminUserService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
             builder.Services.AddScoped<IProfileService, ProfileService>();
             var jwtKey = builder.Configuration["Jwt:Key"]
