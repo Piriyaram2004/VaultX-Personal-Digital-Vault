@@ -21,6 +21,10 @@ namespace VaultX.API.Interfaces.Document
             Guid userId,
             UpdateDocumentRequestDto request);
 
+        Task<IEnumerable<DocumentResponseDto>> SearchAndFilterDocumentsAsync(
+            Guid userId,
+            DocumentSearchFilterDto filter);
+
         Task<bool> DeleteDocumentAsync(
             Guid id,
             Guid userId);

@@ -19,6 +19,10 @@ namespace VaultX.API.Controllers
             _documentService = documentService;
         }
 
+        // =========================================================
+        // CREATE DOCUMENT
+        // POST: api/Document
+        // =========================================================
         [HttpPost]
         public async Task<IActionResult> CreateDocument(
             CreateDocumentRequestDto request)
@@ -30,13 +34,15 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
-            var document = await _documentService.CreateDocumentAsync(
-                userId.Value,
-                request);
+            var document =
+                await _documentService.CreateDocumentAsync(
+                    userId.Value,
+                    request);
 
             if (document == null)
             {
-                return BadRequest("Folder not found or does not belong to the user.");
+                return BadRequest(
+                    "Folder not found or does not belong to the user.");
             }
 
             return CreatedAtAction(
@@ -45,6 +51,10 @@ namespace VaultX.API.Controllers
                 document);
         }
 
+        // =========================================================
+        // GET DOCUMENTS BY FOLDER
+        // GET: api/Document/folder/{folderId}
+        // =========================================================
         [HttpGet("folder/{folderId:guid}")]
         public async Task<IActionResult> GetDocuments(Guid folderId)
         {
@@ -55,13 +65,41 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
-            var documents = await _documentService.GetDocumentsAsync(
-                userId.Value,
-                folderId);
+            var documents =
+                await _documentService.GetDocumentsAsync(
+                    userId.Value,
+                    folderId);
 
             return Ok(documents);
         }
 
+        // =========================================================
+        // SEARCH, FILTER AND SORT DOCUMENTS
+        // GET: api/Document/search
+        // =========================================================
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchAndFilterDocuments(
+            [FromQuery] DocumentSearchFilterDto filter)
+        {
+            var userId = GetUserId();
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            var documents =
+                await _documentService.SearchAndFilterDocumentsAsync(
+                    userId.Value,
+                    filter);
+
+            return Ok(documents);
+        }
+
+        // =========================================================
+        // GET DOCUMENT BY ID
+        // GET: api/Document/{id}
+        // =========================================================
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetDocumentById(Guid id)
         {
@@ -72,9 +110,10 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
-            var document = await _documentService.GetDocumentByIdAsync(
-                id,
-                userId.Value);
+            var document =
+                await _documentService.GetDocumentByIdAsync(
+                    id,
+                    userId.Value);
 
             if (document == null)
             {
@@ -84,6 +123,10 @@ namespace VaultX.API.Controllers
             return Ok(document);
         }
 
+        // =========================================================
+        // UPDATE DOCUMENT
+        // PUT: api/Document/{id}
+        // =========================================================
         [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdateDocument(
             Guid id,
@@ -96,10 +139,11 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
-            var document = await _documentService.UpdateDocumentAsync(
-                id,
-                userId.Value,
-                request);
+            var document =
+                await _documentService.UpdateDocumentAsync(
+                    id,
+                    userId.Value,
+                    request);
 
             if (document == null)
             {
@@ -109,6 +153,10 @@ namespace VaultX.API.Controllers
             return Ok(document);
         }
 
+        // =========================================================
+        // DELETE DOCUMENT
+        // DELETE: api/Document/{id}
+        // =========================================================
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteDocument(Guid id)
         {
@@ -119,9 +167,10 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
-            var deleted = await _documentService.DeleteDocumentAsync(
-                id,
-                userId.Value);
+            var deleted =
+                await _documentService.DeleteDocumentAsync(
+                    id,
+                    userId.Value);
 
             if (!deleted)
             {
@@ -131,15 +180,21 @@ namespace VaultX.API.Controllers
             return NoContent();
         }
 
+        // =========================================================
+        // GET LOGGED-IN USER ID FROM JWT TOKEN
+        // =========================================================
         private Guid? GetUserId()
         {
             var userIdValue =
                 User.FindFirstValue(ClaimTypes.NameIdentifier)
-                ?? User.FindFirstValue(JwtRegisteredClaimNames.Sub);
+                ?? User.FindFirstValue(
+                    JwtRegisteredClaimNames.Sub);
 
-            return Guid.TryParse(userIdValue, out var userId)
-                ? userId
-                : null;
+            return Guid.TryParse(
+                userIdValue,
+                out var userId)
+                    ? userId
+                    : null;
         }
     }
 }
