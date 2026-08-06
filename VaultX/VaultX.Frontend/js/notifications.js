@@ -789,7 +789,6 @@ function closeClearNotificationsModal() {
     document.body.style.overflow = "";
 }
 
-createClearNotificationsModal();
 
 if (clearNotificationsButton) {
 
