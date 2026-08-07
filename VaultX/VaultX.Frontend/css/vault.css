@@ -1,0 +1,1743 @@
+/* ==============================
+   CREDENTIAL VAULT PAGE
+================================ */
+
+.vault-page {
+    width: 100%;
+    padding: 30px 32px 40px;
+}
+
+
+/* ==============================
+   PAGE HEADER
+================================ */
+
+.vault-page-header {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.vault-page-header h1 {
+    margin-bottom: 5px;
+    color: #29243d;
+    font-size: 26px;
+}
+
+.vault-page-header p {
+    color: #8f899b;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+================================ */
+
+.vault-summary-grid {
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.vault-summary-card {
+    min-height: 110px;
+    padding: 20px;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+}
+
+.vault-summary-card p {
+    margin-bottom: 5px;
+    color: #918b9e;
+    font-size: 12px;
+}
+
+.vault-summary-card h2 {
+    color: #312b43;
+    font-size: 24px;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.purple-summary {
+    background-color: #eee9ff;
+    color: #6f50e8;
+}
+
+.blue-summary {
+    background-color: #e8f2ff;
+    color: #3f82e7;
+}
+
+.orange-summary {
+    background-color: #fff0dc;
+    color: #df9224;
+}
+
+
+/* ==============================
+   TOOLBAR
+================================ */
+
+.vault-toolbar {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.vault-toolbar h3 {
+    margin-bottom: 3px;
+    color: #302a43;
+    font-size: 17px;
+}
+
+.vault-toolbar p {
+    color: #9993a5;
+    font-size: 11px;
+}
+
+.vault-toolbar select {
+    min-width: 180px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd8ea;
+    border-radius: 10px;
+    outline: none;
+    background-color: #ffffff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+.vault-toolbar select:focus {
+    border-color: #7357e8;
+}
+
+
+/* ==============================
+   CREDENTIAL GRID
+================================ */
+
+.credential-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+/* ==============================
+   CREDENTIAL CARD
+================================ */
+
+.credential-card {
+    min-height: 315px;
+    padding: 20px;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+    transition: 0.3s;
+}
+
+.credential-card:hover {
+    transform: translateY(-4px);
+    border-color: #d9cff6;
+    box-shadow: 0 12px 28px rgba(64, 48, 113, 0.09);
+}
+
+
+/* ==============================
+   CARD HEADER
+================================ */
+
+.credential-card-header {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+}
+
+.website-logo {
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.google-logo {
+    background-color: #fff0f1;
+    color: #db4437;
+}
+
+.facebook-logo {
+    background-color: #e8f1ff;
+    color: #1877f2;
+}
+
+.github-logo {
+    background-color: #ececf0;
+    color: #24292f;
+}
+
+.microsoft-logo {
+    background-color: #e8f6ff;
+    color: #2f7ee6;
+}
+
+.education-logo {
+    background-color: #eee9ff;
+    color: #6f50e8;
+}
+
+.finance-logo {
+    background-color: #e6f8ec;
+    color: #31a261;
+}
+
+.credential-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.credential-title h3 {
+    margin-bottom: 3px;
+    color: #332d46;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.credential-title span {
+    color: #9993a5;
+    font-size: 10px;
+}
+
+.credential-menu-button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #a49eae;
+    cursor: pointer;
+}
+
+.credential-menu-button:hover {
+    background-color: #f5f2fc;
+    color: #6e4de8;
+}
+
+
+/* ==============================
+   CREDENTIAL DETAILS
+================================ */
+
+.credential-detail {
+    margin-bottom: 17px;
+}
+
+.credential-detail label {
+    display: block;
+    margin-bottom: 7px;
+    color: #8e8799;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.credential-value-row {
+    min-height: 43px;
+    padding: 0 11px;
+    border: 1px solid #ebe7f3;
+    border-radius: 10px;
+    background-color: #faf9fd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.credential-value-row span {
+    color: #4a4457;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.credential-value-row button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #8e8799;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.credential-value-row button:hover {
+    background-color: #eee9ff;
+    color: #6d4de6;
+}
+
+.credential-value-buttons {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+
+/* ==============================
+   CARD FOOTER
+================================ */
+
+.credential-card-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0edf6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.credential-card-footer > span {
+    color: #aaa4b2;
+    font-size: 9px;
+}
+
+.credential-card-footer > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.edit-credential-button {
+    min-width: 62px;
+    height: 31px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #eee9ff;
+    color: #6949e5;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-credential-button i {
+    margin-right: 4px;
+}
+
+.edit-credential-button:hover {
+    background-color: #6f50e8;
+    color: #ffffff;
+}
+
+.delete-credential-button {
+    width: 31px;
+    height: 31px;
+    border: none;
+    border-radius: 8px;
+    background-color: #fff0f1;
+    color: #df5060;
+    cursor: pointer;
+}
+
+.delete-credential-button:hover {
+    background-color: #df5060;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   EMPTY MESSAGE
+================================ */
+
+.empty-credential-message {
+    padding: 60px 20px;
+    text-align: center;
+    display: none;
+}
+
+.empty-credential-message i {
+    margin-bottom: 15px;
+    color: #c2bbd3;
+    font-size: 48px;
+}
+
+.empty-credential-message h3 {
+    margin-bottom: 5px;
+    color: #4c455d;
+    font-size: 18px;
+}
+
+.empty-credential-message p {
+    color: #9993a5;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   MODAL OVERLAY
+================================ */
+
+.modal-overlay {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    background-color: rgba(35, 28, 60, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.modal-overlay.show-modal {
+    display: flex;
+}
+
+
+/* ==============================
+   CREDENTIAL MODAL
+================================ */
+
+.credential-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    padding: 25px;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(40, 30, 75, 0.28);
+    overflow-y: auto;
+}
+
+
+/* ==============================
+   MODAL HEADER
+================================ */
+
+.modal-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.modal-header h2 {
+    margin-bottom: 5px;
+    color: #2f2942;
+    font-size: 21px;
+}
+
+.modal-header p {
+    color: #9892a3;
+    font-size: 11px;
+}
+
+.modal-header button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5f2fb;
+    color: #756f81;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.modal-header button:hover {
+    background-color: #eee9ff;
+    color: #6d4ce6;
+}
+
+
+/* ==============================
+   MODAL FORM
+================================ */
+
+.credential-modal label {
+    display: block;
+    margin-bottom: 8px;
+    color: #514a60;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.modal-input-box {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    background-color: #fbfaff;
+    display: flex;
+    align-items: center;
+}
+
+.modal-input-box:focus-within {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+.modal-input-box > i {
+    margin-right: 10px;
+    color: #8e83bc;
+}
+
+.modal-input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+}
+
+.modal-password-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #8e83bc;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.modal-password-button:hover {
+    background-color: #eee9ff;
+    color: #6d4de6;
+}
+
+.credential-modal select {
+    width: 100%;
+    height: 49px;
+    padding: 0 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    outline: none;
+    background-color: #fbfaff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+.credential-modal select:focus {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+.credential-modal textarea {
+    width: 100%;
+    min-height: 95px;
+    padding: 13px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    outline: none;
+    resize: vertical;
+    background-color: #fbfaff;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+}
+
+.credential-modal textarea:focus {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+
+/* ==============================
+   MODAL BUTTONS
+================================ */
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancel-button,
+.save-credential-button {
+    min-width: 135px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cancel-button {
+    background-color: #f2eff8;
+    color: #6d6679;
+}
+
+.cancel-button:hover {
+    background-color: #e9e5f1;
+}
+
+.save-credential-button {
+    background: linear-gradient(90deg, #6948e6, #8d69f4);
+    color: #ffffff;
+    box-shadow: 0 7px 18px rgba(104, 72, 230, 0.22);
+}
+
+.save-credential-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(104, 72, 230, 0.3);
+}
+
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media screen and (max-width: 1100px) {
+
+    .credential-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 850px) {
+
+    .vault-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vault-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .vault-toolbar select {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 650px) {
+
+    .vault-page {
+        padding: 24px 18px 35px;
+    }
+
+    .vault-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .vault-page-header h1 {
+        font-size: 22px;
+    }
+
+    .vault-page-header .primary-button {
+        width: 100%;
+    }
+
+    .credential-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .credential-modal {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .credential-modal {
+        margin-top: 15px;
+        padding: 18px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .save-credential-button {
+        width: 100%;
+    }
+
+    .credential-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* ======================================
+   DELETE CREDENTIAL MODAL
+====================================== */
+
+.delete-folder-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,.18);
+}
+
+.delete-modal-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fff1f2;
+    color: #ef4444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.delete-folder-modal h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.delete-folder-modal p {
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.delete-folder-confirm-button {
+    min-width: 150px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: #ef4444;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.delete-folder-confirm-button:hover {
+    background: #dc2626;
+}
+
+/* ======================================
+   PREMIUM EDIT CREDENTIAL MODAL
+====================================== */
+
+#editCredentialModal .upload-modal{
+
+    width:100%;
+    max-width:480px;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    background:#ffffff;
+
+    border-top:6px solid #6d4ce6;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.15);
+
+    animation:credentialPopup .25s ease;
+}
+
+
+/* Animation */
+
+@keyframes credentialPopup{
+
+    from{
+
+        transform:translateY(20px) scale(.95);
+
+        opacity:0;
+    }
+
+    to{
+
+        transform:translateY(0) scale(1);
+
+        opacity:1;
+    }
+}
+
+
+/* Header */
+
+#editCredentialModal .modal-header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    position:relative;
+}
+
+#editCredentialModal .modal-header h2{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#2d2348;
+
+    margin-bottom:8px;
+}
+
+#editCredentialModal .modal-header p{
+
+    color:#8d879c;
+
+    font-size:14px;
+}
+
+
+/* Close Button */
+
+#editCredentialModal .modal-header button{
+
+    position:absolute;
+
+    right:0;
+
+    top:0;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f3efff;
+
+    color:#6d4ce6;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+#editCredentialModal .modal-header button:hover{
+
+    background:#6d4ce6;
+
+    color:#fff;
+
+    transform:rotate(90deg);
+}
+
+
+/* Labels */
+
+#editCredentialModal label{
+
+    display:block;
+
+    margin-bottom:9px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#3c3453;
+}
+
+
+/* Input */
+
+#editCredentialModal .modal-input-box{
+
+    height:58px;
+
+    border:1px solid #e4ddf4;
+
+    border-radius:16px;
+
+    padding:0 18px;
+
+    background:#faf9ff;
+
+    margin-bottom:22px;
+
+    transition:.25s;
+}
+
+#editCredentialModal .modal-input-box:hover{
+
+    background:#fff;
+}
+
+#editCredentialModal .modal-input-box:focus-within{
+
+    border-color:#6d4ce6;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 0 5px rgba(109,76,230,.12);
+}
+
+#editCredentialModal .modal-input-box i{
+
+    color:#8b7dbf;
+
+    font-size:18px;
+
+    margin-right:12px;
+}
+
+#editCredentialModal .modal-input-box input{
+
+    border:none;
+
+    background:none;
+
+    width:100%;
+
+    outline:none;
+
+    font-size:15px;
+
+    color:#2c2344;
+}
+
+
+/* Select */
+
+#editCredentialModal select{
+
+    width:100%;
+
+    height:58px;
+
+    border:1px solid #e4ddf4;
+
+    border-radius:16px;
+
+    padding:0 18px;
+
+    margin-bottom:22px;
+
+    background:#faf9ff;
+
+    font-size:15px;
+
+    transition:.25s;
+}
+
+#editCredentialModal select:focus{
+
+    outline:none;
+
+    border-color:#6d4ce6;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 0 5px rgba(109,76,230,.12);
+}
+
+
+/* Buttons */
+
+#editCredentialModal .modal-buttons{
+
+    margin-top:15px;
+
+    display:flex;
+
+    gap:15px;
+}
+
+#editCredentialModal .cancel-button{
+
+    flex:1;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f2eefc;
+
+    color:#645d73;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+#editCredentialModal .cancel-button:hover{
+
+    background:#e8e1fa;
+
+    transform:translateY(-2px);
+}
+
+#editCredentialModal .upload-document-button{
+
+    flex:1;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d4ce6,
+            #9373ff
+        );
+
+    color:#fff;
+
+    font-weight:600;
+
+    box-shadow:
+        0 10px 25px rgba(109,76,230,.25);
+
+    transition:.25s;
+}
+
+#editCredentialModal .upload-document-button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 16px 35px rgba(109,76,230,.35);
+}
+
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    #editCredentialModal .upload-modal{
+
+        padding:25px;
+    }
+
+    #editCredentialModal .modal-buttons{
+
+        flex-direction:column;
+    }
+}
+
+/* ==================================================
+   CREDENTIAL VAULT GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of credential-vault.css
+================================================== */
+
+/* Page Background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.vault-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.vault-page-header h1,
+.vault-toolbar h3 {
+    color: #f8fafc;
+}
+
+.vault-page-header p,
+.vault-toolbar p {
+    color: #cbd5e1;
+}
+
+.vault-page-header .primary-button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 14px 32px rgba(6, 182, 212, 0.22);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vault-page-header .primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.vault-summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 20px 46px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vault-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.14);
+}
+
+.vault-summary-card p {
+    color: #cbd5e1;
+}
+
+.vault-summary-card h2 {
+    color: #ffffff;
+}
+
+.summary-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+.purple-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #bae6fd;
+}
+
+.orange-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+
+/* ==========================================
+   TOOLBAR
+========================================== */
+
+.vault-toolbar select {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    box-shadow:
+        0 10px 25px rgba(2, 6, 23, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.vault-toolbar select:focus {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 0 4px rgba(6, 182, 212, 0.14);
+}
+
+.vault-toolbar select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CREDENTIAL CARDS
+========================================== */
+
+.credential-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 18px 42px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    overflow: hidden;
+    position: relative;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.credential-card::before {
+    content: "";
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(6, 182, 212, 0.18),
+            transparent 70%
+        );
+    position: absolute;
+    top: -60px;
+    right: -50px;
+    pointer-events: none;
+}
+
+.credential-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.13);
+}
+
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.website-logo {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 22px rgba(2, 6, 23, 0.22);
+}
+
+.credential-title h3 {
+    color: #f8fafc;
+}
+
+.credential-title span {
+    color: #cbd5e1;
+}
+
+.credential-menu-button {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+}
+
+.credential-menu-button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CREDENTIAL DETAILS
+========================================== */
+
+.credential-detail label {
+    color: #cbd5e1;
+}
+
+.credential-value-row {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.credential-value-row:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    background: rgba(15, 23, 42, 0.43);
+}
+
+.credential-value-row span {
+    color: #f1f5f9;
+}
+
+.credential-value-row button {
+    color: #c4b5fd;
+}
+
+.credential-value-row button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.credential-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.11);
+}
+
+.credential-card-footer > span {
+    color: #94a3b8;
+}
+
+.edit-credential-button {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.24);
+    color: #ddd6fe;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.edit-credential-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.delete-credential-button {
+    border: 1px solid rgba(251, 113, 133, 0.22);
+    background: rgba(239, 68, 68, 0.17);
+    color: #fda4af;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.delete-credential-button:hover {
+    background: #ef4444;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-credential-message i {
+    color: #a5b4fc;
+}
+
+.empty-credential-message h3 {
+    color: #f8fafc;
+}
+
+.empty-credential-message p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ==========================================
+   ADD CREDENTIAL MODAL
+========================================== */
+
+.credential-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.modal-header h2,
+.credential-modal label {
+    color: #f8fafc;
+}
+
+.modal-header p {
+    color: #cbd5e1;
+}
+
+.modal-header button {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ddd6fe;
+}
+
+.modal-header button:hover {
+    background: rgba(124, 58, 237, 0.45);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   MODAL FIELDS
+========================================== */
+
+.modal-input-box,
+.credential-modal select,
+.credential-modal textarea {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+.modal-input-box input,
+.credential-modal textarea {
+    color: #ffffff;
+}
+
+.modal-input-box input::placeholder,
+.credential-modal textarea::placeholder {
+    color: #94a3b8;
+}
+
+.modal-input-box:focus-within,
+.credential-modal select:focus,
+.credential-modal textarea:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.modal-input-box > i,
+.modal-password-button {
+    color: #c4b5fd;
+}
+
+.modal-password-button:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+.credential-modal select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   MODAL BUTTONS
+========================================== */
+
+.cancel-button {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.save-credential-button,
+#editCredentialModal .upload-document-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+}
+
+.save-credential-button:hover,
+#editCredentialModal .upload-document-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   DELETE CREDENTIAL MODAL
+========================================== */
+
+.delete-folder-modal {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+.delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+.delete-modal-icon {
+    border: 1px solid rgba(251, 113, 133, 0.26);
+    background: rgba(239, 68, 68, 0.18);
+    color: #fda4af;
+}
+
+.delete-folder-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.23);
+}
+
+.delete-folder-confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 36px rgba(239, 68, 68, 0.32);
+}
+
+
+/* ==========================================
+   EDIT CREDENTIAL MODAL
+========================================== */
+
+#editCredentialModal .upload-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+#editCredentialModal .modal-header h2,
+#editCredentialModal label {
+    color: #f8fafc;
+}
+
+#editCredentialModal .modal-header p {
+    color: #cbd5e1;
+}
+
+#editCredentialModal .modal-input-box,
+#editCredentialModal select {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+#editCredentialModal .modal-input-box:hover {
+    background: rgba(15, 23, 42, 0.38);
+}
+
+#editCredentialModal .modal-input-box input {
+    color: #ffffff;
+}
+
+#editCredentialModal .modal-input-box:focus-within,
+#editCredentialModal select:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+#editCredentialModal select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+#editCredentialModal .cancel-button {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.credential-modal::-webkit-scrollbar,
+#editCredentialModal .upload-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.credential-modal::-webkit-scrollbar-track,
+#editCredentialModal .upload-modal::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.25);
+}
+
+.credential-modal::-webkit-scrollbar-thumb,
+#editCredentialModal .upload-modal::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+}
+
+
+/* Keep dark mode compatible */
+
+body.dark-mode .vault-page,
+body.dark-mode .main-content {
+    background: transparent;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 650px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .vault-summary-card,
+    .credential-card {
+        border-radius: 18px;
+    }
+
+    .credential-modal,
+    #editCredentialModal .upload-modal,
+    .delete-folder-modal {
+        border-radius: 20px;
+    }
+}

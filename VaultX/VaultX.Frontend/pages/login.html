@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultX | Login</title>
+
+    
+    <link rel="stylesheet" href="../css/auth.css">
+    
+
+    <link rel="stylesheet" href="../css/toast.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Side -->
+        <div class="left-panel">
+
+            <div class="logo">
+                <h1>Vault<span>X</span></h1>
+            </div>
+
+            <img
+    src="../assets/images/login-image.png"
+    alt="VaultX Login Illustration"
+    class="login-image">
+
+            <h2>All your files & credentials<br>in one secure place.</h2>
+
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> Organize Documents</li>
+                <li><i class="fa-solid fa-circle-check"></i> Store Credentials Safely</li>
+                <li><i class="fa-solid fa-circle-check"></i> Access From Any Device</li>
+            </ul>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="right-panel">
+
+            <div class="login-card">
+
+                <h2>Welcome Back!</h2>
+                <p>Login to continue</p>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+
+                    <!-- Email -->
+                    <label>Email Address</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input type="email"
+                        id="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                    <!-- Password -->
+                    <label>Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <i class="fa-solid fa-eye eye-icon"
+                            onclick="showPassword()"></i>
+
+                    </div>
+
+                    <!-- Remember -->
+                    <div class="remember">
+
+                        <div>
+
+                            <input type="checkbox">
+
+                            Remember Me
+
+                        </div>
+
+                        <a href="forgot-password.html">
+    Forgot Password?
+</a>
+
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="login-btn" id="loginButton">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <div class="or">
+
+                    <span>OR</span>
+
+                </div>
+
+                <!-- Google Button -->
+                <button
+    type="button"
+    class="google-btn"
+    id="googleLoginButton">
+
+                    <i class="fa-brands fa-google"></i>
+
+                    Continue with Google
+
+                </button>
+
+                <p class="register">
+
+                    Don't have an account?
+
+                    <a href="register.html">Register</a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="../js/toast.js"></script>
+<script src="../js/auth.js"></script>
+
+</body>
+
+</html>
