@@ -9,6 +9,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // HTML ELEMENTS
     // ===============================================
 
+    const API_BASE_URL = "https://localhost:7241";
+
+const token = localStorage.getItem("vaultxToken");
+
+
     const openFolderModalButton =
         document.getElementById("openFolderModal");
 
@@ -402,16 +407,65 @@ let selectedRenameFolderId =
             folderCount
         );
     }
+async function getFolderFileCount(folderId) {
 
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/Document/folder/${folderId}`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401) {
+
+            localStorage.removeItem("vaultxToken");
+
+            window.location.href =
+                "login.html";
+
+            return 0;
+        }
+
+        if (!response.ok) {
+
+            console.error(
+                "Unable to load documents for folder."
+            );
+
+            return 0;
+        }
+
+        const documents =
+            await response.json();
+
+        return documents.length;
+
+    } catch (error) {
+
+        console.error(
+            "Folder file count error:",
+            error
+        );
+
+        return 0;
+    }
+}
 
     // ===============================================
     // CREATE FOLDER CARD
     // ===============================================
 
     function createFolderCard(
-        folder,
-        addToBeginning = true
-    ) {
+    folder,
+    fileCount = 0,
+    addToBeginning = true
+) {
 
         if (!folderGrid) {
             return;
@@ -433,9 +487,8 @@ let selectedRenameFolderId =
             folder.createdAt ||
             Date.now();
 
-        folderCard.dataset.files =
-            "0";
-
+       folderCard.dataset.files =
+    String(fileCount);
 
         folderCard.innerHTML = `
 
@@ -476,8 +529,9 @@ let selectedRenameFolderId =
             </h3>
 
             <p>
-                0 files
-            </p>
+    ${fileCount}
+    ${fileCount === 1 ? "file" : "files"}
+</p>
 
             <div class="folder-footer">
 
@@ -519,25 +573,98 @@ let selectedRenameFolderId =
     // LOAD SAVED FOLDERS
     // ===============================================
 
-    function loadSavedFolders() {
+async function loadSavedFolders() {
 
-        const savedFolders =
-            getSavedFolders();
+    if (!token) {
 
-        savedFolders.forEach(
-            function (folder) {
+        VaultXToast.error(
+            "Your session has expired. Please login again."
+        );
 
-                createFolderCard(
-                    folder,
-                    false
-                );
+        window.location.href =
+            "login.html";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/Folder`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
             }
         );
 
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
+            );
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load folders."
+            );
+        }
+
+
+        const folders =
+            await response.json();
+
+
+        if (folderGrid) {
+
+            folderGrid.innerHTML = "";
+        }
+
+
+        for (const folder of folders) {
+
+    const fileCount =
+        await getFolderFileCount(
+            folder.id
+        );
+
+    createFolderCard(
+        folder,
+        fileCount,
+        false
+    );
+}
+
+
         updateFolderCount();
+
+        applyFolderSearch();
+
+
+    } catch (error) {
+
+        console.error(
+            "Folder loading error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to load folders."
+        );
     }
-
-
+}
     loadSavedFolders();
 
 
@@ -545,155 +672,74 @@ let selectedRenameFolderId =
     // CREATE NEW FOLDER
     // ===============================================
 
-    if (folderForm) {
+if (folderForm) {
 
-        folderForm.addEventListener(
-            "submit",
-            function (event) {
+    folderForm.addEventListener(
+        "submit",
+        async function (event) {
 
-                event.preventDefault();
-                event.stopPropagation();
-
-
-                const folderName =
-                    folderNameInput
-                        ? folderNameInput.value.trim()
-                        : "";
-
-                const folderDescription =
-                    folderDescriptionInput
-                        ? folderDescriptionInput.value.trim()
-                        : "";
+            event.preventDefault();
+            event.stopPropagation();
 
 
-                // Empty folder name
+            const folderName =
+                folderNameInput
+                    ? folderNameInput.value.trim()
+                    : "";
 
-                if (folderName === "") {
 
-                   VaultXToast.warning(
-    "Please enter a folder name."
-);
+            if (folderName === "") {
 
-                    if (folderNameInput) {
+                VaultXToast.warning(
+                    "Please enter a folder name."
+                );
 
-                        folderNameInput.focus();
+                return;
+            }
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE_URL}/api/Folder`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+                        },
+
+                        body: JSON.stringify({
+                            name: folderName
+                        })
                     }
-
-                    return;
-                }
+                );
 
 
-                const savedFolders =
-                    getSavedFolders();
+                const data =
+                    await response.json();
 
 
-                // Check saved-folder duplicate
+                if (!response.ok) {
 
-                const duplicateSavedFolder =
-                    savedFolders.some(
-                        function (folder) {
-
-                            return (
-                                folder.name
-                                    .toLowerCase() ===
-                                folderName
-                                    .toLowerCase()
-                            );
-                        }
+                    VaultXToast.error(
+                        data.message ||
+                        "Unable to create folder."
                     );
 
-
-                // Check default-folder duplicate
-
-                const allFolderCards =
-                    folderGrid
-                        ? folderGrid.querySelectorAll(
-                            ".folder-card"
-                        )
-                        : [];
-
-                let duplicateDefaultFolder =
-                    false;
-
-
-                allFolderCards.forEach(
-                    function (folderCard) {
-
-                        const cardName =
-                            folderCard
-                                .querySelector("h3")
-                                ?.textContent
-                                .trim()
-                                .toLowerCase();
-
-                        if (
-                            cardName ===
-                            folderName.toLowerCase()
-                        ) {
-
-                            duplicateDefaultFolder =
-                                true;
-                        }
-                    }
-                );
-
-
-                if (
-                    duplicateSavedFolder ||
-                    duplicateDefaultFolder
-                ) {
-
-                    VaultXToast.warning(
-    "A folder with this name already exists."
-);
-
-                    if (folderNameInput) {
-
-                        folderNameInput.focus();
-                    }
-
                     return;
                 }
 
 
-                // New folder object
-
-                const newFolder = {
-
-                    id:
-                        Date.now().toString(),
-
-                    name:
-                        folderName,
-
-                    description:
-                        folderDescription,
-
-                    createdAt:
-                        Date.now()
-                };
-
-
-                // Save to localStorage
-
-                savedFolders.unshift(
-                    newFolder
-                );
-
-                saveFolders(
-                    savedFolders
-                );
-
-
-                // Add folder card
-
                 createFolderCard(
-                    newFolder,
-                    true
-                );
-
-
-                // Add notification
+    data,
+    0,
+    true
+);
 
                 if (
                     window.VaultXNotifications &&
@@ -702,27 +748,38 @@ let selectedRenameFolderId =
                 ) {
 
                     window.VaultXNotifications.add(
-
                         "Folder Created",
-
-                        newFolder.name +
+                        data.name +
                         " folder was created successfully.",
-
                         "folder"
                     );
                 }
+
+
                 VaultXToast.success(
-    "Folder created successfully!"
-);
+                    "Folder created successfully!"
+                );
 
 
                 closeFolderModal();
 
                 applyFolderSearch();
-            }
-        );
-    }
 
+
+            } catch (error) {
+
+                console.error(
+                    "Create folder error:",
+                    error
+                );
+
+                VaultXToast.error(
+                    "Unable to connect to the server."
+                );
+            }
+        }
+    );
+}
 
     // ===============================================
     // SEARCH FOLDERS
@@ -1109,46 +1166,49 @@ if (folderGrid) {
 
 
     
-    // ===============================================
-    // DELETE FOLDER
-    // ===============================================
+// ===============================================
+// DELETE FOLDER - BACKEND API
+// ===============================================
 
-    function deleteFolder(
-        folderId,
-        folderCard
-    ) {
+async function deleteFolder(
+    folderId,
+    folderCard
+) {
 
-        const savedFolders =
-            getSavedFolders();
+    try {
 
-        const folderNameElement =
-            folderCard.querySelector(
-                "h3"
-            );
+        const response = await fetch(
+            `${API_BASE_URL}/api/Folder/${folderId}`,
+            {
+                method: "DELETE",
 
-        const deletedFolderName =
-            folderNameElement
-                ? folderNameElement
-                    .textContent
-                    .trim()
-                : "Folder";
-
-
-        const updatedFolders =
-            savedFolders.filter(
-                function (folder) {
-
-                    return (
-                        folder.id !==
-                        folderId
-                    );
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
                 }
+            }
+        );
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
             );
 
+            window.location.href =
+                "login.html";
 
-        saveFolders(
-            updatedFolders
-        );
+            return false;
+        }
+
+        if (!response.ok) {
+
+            VaultXToast.error(
+                "Unable to delete folder."
+            );
+
+            return false;
+        }
 
         folderCard.remove();
 
@@ -1156,28 +1216,22 @@ if (folderGrid) {
 
         applyFolderSearch();
 
+        return true;
 
-        // Delete notification
+    } catch (error) {
 
-        if (
-            window.VaultXNotifications &&
-            typeof window.VaultXNotifications.add ===
-            "function"
-        ) {
+        console.error(
+            "Delete folder error:",
+            error
+        );
 
-            window.VaultXNotifications.add(
+        VaultXToast.error(
+            "Unable to connect to the server."
+        );
 
-                "Folder Deleted",
-
-                deletedFolderName +
-                " folder was deleted.",
-
-                "folder"
-            );
-        }
+        return false;
     }
-
-
+}
     // ===============================================
     // INITIAL UPDATES
     // ===============================================
@@ -1251,15 +1305,16 @@ if (cancelRenameFolderButton) {
 }
 
 
-// ===============================================
-// CONFIRM RENAME FOLDER
+
+    // ===============================================
+// DELETE FOLDER MODAL BUTTONS
 // ===============================================
 
 if (confirmRenameFolderButton) {
 
     confirmRenameFolderButton.addEventListener(
         "click",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
@@ -1280,105 +1335,86 @@ if (confirmRenameFolderButton) {
                     "Folder name cannot be empty."
                 );
 
-                renameFolderInput.focus();
-
                 return;
             }
 
-            const savedFolders =
-                getSavedFolders();
+            try {
 
-            const duplicateFolder =
-                savedFolders.some(
-                    function (folder) {
+                const response = await fetch(
+                    `${API_BASE_URL}/api/Folder/${selectedRenameFolderId}`,
+                    {
+                        method: "PUT",
 
-                        return (
-                            folder.id !==
-                                selectedRenameFolderId &&
-                            folder.name
-                                .toLowerCase() ===
-                            newFolderName.toLowerCase()
-                        );
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+                        },
+
+                        body: JSON.stringify({
+                            name: newFolderName
+                        })
                     }
                 );
 
-            if (duplicateFolder) {
+                if (response.status === 401) {
 
-                VaultXToast.warning(
-                    "A folder with this name already exists."
-                );
+                    localStorage.removeItem(
+                        "vaultxToken"
+                    );
 
-                renameFolderInput.focus();
+                    window.location.href =
+                        "login.html";
 
-                return;
-            }
+                    return;
+                }
 
-            const oldFolderName =
+                if (!response.ok) {
+
+                    VaultXToast.error(
+                        "Unable to rename folder."
+                    );
+
+                    return;
+                }
+
+                const updatedFolder =
+                    await response.json();
+
                 selectedRenameFolderCard
                     .querySelector("h3")
-                    .textContent
-                    .trim();
+                    .textContent =
+                    updatedFolder.name;
 
-            const updatedFolders =
-                savedFolders.map(
-                    function (folder) {
+                selectedRenameFolderCard.dataset.name =
+                    updatedFolder.name.toLowerCase();
 
-                        if (
-                            folder.id ===
-                            selectedRenameFolderId
-                        ) {
-
-                            return {
-                                ...folder,
-                                name: newFolderName
-                            };
-                        }
-
-                        return folder;
-                    }
+                VaultXToast.success(
+                    "Folder renamed successfully!"
                 );
 
-            saveFolders(
-                updatedFolders
-            );
+                applyFolderSearch();
 
-            selectedRenameFolderCard
-                .querySelector("h3")
-                .textContent =
-                newFolderName;
+                closeRenameFolderModalBox();
 
-            selectedRenameFolderCard.dataset.name =
-                newFolderName.toLowerCase();
+            } catch (error) {
 
-            if (
-                window.VaultXNotifications &&
-                typeof window.VaultXNotifications.add ===
-                "function"
-            ) {
+                console.error(
+                    "Rename folder error:",
+                    error
+                );
 
-                window.VaultXNotifications.add(
-                    "Folder Renamed",
-                    oldFolderName +
-                        " was renamed to " +
-                        newFolderName +
-                        ".",
-                    "folder"
+                VaultXToast.error(
+                    "Unable to connect to the server."
                 );
             }
-
-            VaultXToast.success(
-                "Folder renamed successfully!"
-            );
-
-            applyFolderSearch();
-
-            closeRenameFolderModalBox();
         }
     );
 }
-
-    // ===============================================
-// DELETE FOLDER MODAL BUTTONS
+// ===============================================
+// CANCEL DELETE FOLDER
 // ===============================================
 
 if (cancelDeleteFolderButton) {
@@ -1389,22 +1425,24 @@ if (cancelDeleteFolderButton) {
 
             event.preventDefault();
 
-            deleteFolderModal.classList.remove(
-                "active"
-            );
+            if (deleteFolderModal) {
+                deleteFolderModal.classList.remove(
+                    "active"
+                );
+            }
+
+            document.body.style.overflow = "";
 
             selectedFolderCard = null;
             selectedFolderId = null;
         }
     );
 }
-
-
 if (confirmDeleteFolderButton) {
 
     confirmDeleteFolderButton.addEventListener(
         "click",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
@@ -1415,23 +1453,26 @@ if (confirmDeleteFolderButton) {
                 return;
             }
 
-            deleteFolder(
-                selectedFolderId,
-                selectedFolderCard
-            );
+            const deleted =
+                await deleteFolder(
+                    selectedFolderId,
+                    selectedFolderCard
+                );
 
-            VaultXToast.success(
-    "Folder deleted successfully!"
-);
+            if (deleted) {
 
-            deleteFolderModal.classList.remove(
-                "active"
-            );
+                VaultXToast.success(
+                    "Folder deleted successfully!"
+                );
 
-            selectedFolderCard = null;
-            selectedFolderId = null;
+                deleteFolderModal.classList.remove(
+                    "active"
+                );
+
+                selectedFolderCard = null;
+                selectedFolderId = null;
+            }
         }
     );
 }
-
 });

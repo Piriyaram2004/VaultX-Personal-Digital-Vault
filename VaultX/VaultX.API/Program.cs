@@ -111,8 +111,19 @@ namespace VaultX.API
     });
             });
 
-            var app = builder.Build();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("FrontendPolicy", policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
 
+            var app = builder.Build();
+            app.UseCors("FrontendPolicy");
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {

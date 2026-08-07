@@ -3,7 +3,11 @@
 // auth.js
 // ===============================================
 
+// ===============================================
+// API CONFIGURATION
+// ===============================================
 
+const API_BASE_URL = "https://localhost:7241";
 // ===============================================
 // STORAGE KEYS
 // ===============================================
@@ -335,211 +339,266 @@ if (
 // LOGIN FORM
 // ===============================================
 
-var loginForm =
-    document.getElementById(
-        "loginForm"
-    );
+// ===============================================
+// LOGIN FORM - BACKEND API
+// ===============================================
+
+var loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
 
-    loginForm.addEventListener(
-        "submit",
-        function (event) {
+    loginForm.addEventListener("submit", async function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
+        var emailInput =
+            document.getElementById("email");
 
-            var emailInput =
-                document.getElementById(
-                    "email"
-                );
+        var passwordInput =
+            document.getElementById("password");
 
-            var passwordInput =
-                document.getElementById(
-                    "password"
-                );
+        var loginButton =
+            document.getElementById("loginButton");
 
-            var loginButton =
-                document.getElementById(
-                    "loginButton"
-                );
+        var rememberMeCheckbox =
+            document.getElementById("rememberMe");
 
+        var email =
+            emailInput
+                ? emailInput.value.trim().toLowerCase()
+                : "";
 
-            var email =
-                emailInput
-                    ? emailInput.value
-                        .trim()
-                        .toLowerCase()
-                    : "";
+        var password =
+            passwordInput
+                ? passwordInput.value
+                : "";
 
-            var password =
-                passwordInput
-                    ? passwordInput.value
-                    : "";
-
-            var rememberUser =
-                rememberMeCheckbox
-                    ? rememberMeCheckbox.checked
-                    : false;
+        var rememberUser =
+            rememberMeCheckbox
+                ? rememberMeCheckbox.checked
+                : false;
 
 
-            if (
-                email === "" ||
-                password === ""
-            ) {
+        // -------------------------------
+        // BASIC VALIDATION
+        // -------------------------------
 
-                VaultXToast.warning(
-    "Please enter your email and password."
-);
+        if (email === "" || password === "") {
 
-                return;
-            }
+            VaultXToast.warning(
+                "Please enter your email and password."
+            );
 
-
-            if (password.length < 6) {
-
-               VaultXToast.warning(
-    "Password must contain at least 6 characters."
-);
-
-                return;
-            }
+            return;
+        }
 
 
-            var registeredUsers =
-                getRegisteredUsers();
+        var originalButtonContent =
+            loginButton
+                ? loginButton.innerHTML
+                : "Login";
 
 
-            var matchedUser =
-                registeredUsers.find(
-                    function (user) {
+        if (loginButton) {
 
-                        return (
-                            user.email
-                                .toLowerCase() ===
-                                email &&
-                            user.password ===
-                                password
-                        );
-                    }
-                );
+            loginButton.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Logging in...
+            `;
+
+            loginButton.disabled = true;
+        }
 
 
-            if (!matchedUser) {
+        try {
+
+            // -------------------------------
+            // CALL BACKEND LOGIN API
+            // -------------------------------
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/Auth/login`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            // -------------------------------
+            // LOGIN FAILED
+            // -------------------------------
+
+            if (!response.ok) {
 
                 VaultXToast.error(
-    "Invalid email or password. Please register first or check your login details."
-);
+                    data.message ||
+                    "Invalid email or password."
+                );
 
                 return;
             }
 
 
-            var originalButtonContent =
-                loginButton
-                    ? loginButton.innerHTML
-                    : "Login";
+            // -------------------------------
+            // SAVE JWT TOKEN
+            // -------------------------------
+
+            localStorage.setItem(
+                "vaultxToken",
+                data.token
+            );
 
 
-            if (loginButton) {
+            // -------------------------------
+            // SAVE USER INFORMATION
+            // -------------------------------
 
-                loginButton.innerHTML = `
-                    <i class="fa-solid fa-spinner fa-spin"></i>
-                    Logging in...
-                `;
+            var user = {
 
-                loginButton.disabled =
-                    true;
+                id: data.user.id,
+
+                name:
+                    data.user.firstName +
+                    " " +
+                    data.user.lastName,
+
+                email:
+                    data.user.email,
+
+                role:
+                    data.user.role,
+
+                initials:
+                    createUserInitials(
+                        data.user.firstName +
+                        " " +
+                        data.user.lastName
+                    ),
+
+                loginMethod:
+                    "email",
+
+                profileImage:
+                    ""
+            };
+
+
+            saveLoginSession(
+                user,
+                rememberUser
+            );
+
+
+            // -------------------------------
+            // REMEMBER EMAIL
+            // -------------------------------
+
+            if (rememberUser) {
+
+                localStorage.setItem(
+                    REMEMBERED_EMAIL_KEY,
+                    email
+                );
+
+            } else {
+
+                localStorage.removeItem(
+                    REMEMBERED_EMAIL_KEY
+                );
             }
 
+
+            VaultXToast.success(
+                "Login successful!"
+            );
+
+
+            // -------------------------------
+            // REDIRECT
+            // -------------------------------
 
             setTimeout(function () {
 
-                saveLoginSession(
-                    matchedUser,
-                    rememberUser
-                );
-
-
-                VaultXToast.success(
-    "Login successful!"
-);
-
-setTimeout(function () {
-
-    window.location.href =
-        "dashboard.html";
-
-}, 1200);
+                window.location.href =
+                    "dashboard.html";
 
             }, 1000);
 
 
-            setTimeout(function () {
+        } catch (error) {
 
-                if (loginButton) {
+            console.error(
+                "Login API error:",
+                error
+            );
 
-                    loginButton.innerHTML =
-                        originalButtonContent;
+            VaultXToast.error(
+                "Unable to connect to the server."
+            );
 
-                    loginButton.disabled =
-                        false;
-                }
+        } finally {
 
-            }, 2000);
+            if (loginButton) {
 
+                loginButton.innerHTML =
+                    originalButtonContent;
+
+                loginButton.disabled =
+                    false;
+            }
         }
-    );
-}
 
+    });
+}
 
 // ===============================================
 // REGISTER FORM
 // ===============================================
 
+// ===============================================
+// REGISTER FORM - BACKEND API
+// ===============================================
+
 var registerForm =
-    document.getElementById(
-        "registerForm"
-    );
+    document.getElementById("registerForm");
 
 if (registerForm) {
 
     registerForm.addEventListener(
         "submit",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
-
             var fullNameInput =
-                document.getElementById(
-                    "fullName"
-                );
+                document.getElementById("fullName");
 
             var emailInput =
-                document.getElementById(
-                    "registerEmail"
-                );
+                document.getElementById("registerEmail");
 
             var passwordInput =
-                document.getElementById(
-                    "registerPassword"
-                );
+                document.getElementById("registerPassword");
 
             var confirmPasswordInput =
-                document.getElementById(
-                    "confirmPassword"
-                );
+                document.getElementById("confirmPassword");
 
             var termsInput =
-                document.getElementById(
-                    "terms"
-                );
+                document.getElementById("terms");
 
             var registerButton =
-                document.getElementById(
-                    "registerButton"
-                );
+                document.getElementById("registerButton");
 
 
             var fullName =
@@ -549,9 +608,7 @@ if (registerForm) {
 
             var email =
                 emailInput
-                    ? emailInput.value
-                        .trim()
-                        .toLowerCase()
+                    ? emailInput.value.trim().toLowerCase()
                     : "";
 
             var password =
@@ -570,6 +627,10 @@ if (registerForm) {
                     : false;
 
 
+            // ===============================================
+            // VALIDATION
+            // ===============================================
+
             if (
                 fullName === "" ||
                 email === "" ||
@@ -578,20 +639,18 @@ if (registerForm) {
             ) {
 
                 VaultXToast.warning(
-    "Please complete all fields."
-);
+                    "Please complete all fields."
+                );
 
                 return;
             }
 
 
-            if (
-                fullName.length < 2
-            ) {
+            if (fullName.length < 2) {
 
                 VaultXToast.warning(
-    "Please enter a valid full name."
-);
+                    "Please enter a valid full name."
+                );
 
                 return;
             }
@@ -600,39 +659,31 @@ if (registerForm) {
             var emailPattern =
                 /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
-            if (
-                !emailPattern.test(email)
-            ) {
+            if (!emailPattern.test(email)) {
 
                 VaultXToast.warning(
-    "Please enter a valid email address."
-);
+                    "Please enter a valid email address."
+                );
 
                 return;
             }
 
 
-            if (
-                password.length < 6
-            ) {
+            if (password.length < 6) {
 
                 VaultXToast.warning(
-    "Password must contain at least 6 characters."
-);
+                    "Password must contain at least 6 characters."
+                );
 
                 return;
             }
 
 
-            if (
-                password !==
-                confirmPassword
-            ) {
+            if (password !== confirmPassword) {
 
                 VaultXToast.warning(
-    "Passwords do not match."
-);
+                    "Passwords do not match."
+                );
 
                 return;
             }
@@ -641,78 +692,27 @@ if (registerForm) {
             if (!termsAccepted) {
 
                 VaultXToast.warning(
-    "Please agree to the Terms and Privacy Policy."
-);
-
-                return;
-            }
-
-
-            var registeredUsers =
-                getRegisteredUsers();
-
-
-            var userAlreadyExists =
-                registeredUsers.some(
-                    function (user) {
-
-                        return (
-                            user.email
-                                .toLowerCase() ===
-                            email
-                        );
-                    }
+                    "Please agree to the Terms and Privacy Policy."
                 );
 
-
-            if (userAlreadyExists) {
-
-                VaultXToast.error(
-    "An account with this email already exists. Please login."
-);
-
                 return;
             }
 
 
-            var newUser = {
+            // ===============================================
+            // SPLIT FULL NAME
+            // ===============================================
 
-                id:
-                    Date.now().toString(),
+            var nameParts =
+                fullName.split(/\s+/);
 
-                name:
-                    fullName,
+            var firstName =
+                nameParts[0];
 
-                email:
-                    email,
-
-                password:
-                    password,
-
-                initials:
-                    createUserInitials(
-                        fullName
-                    ),
-
-                loginMethod:
-                    "email",
-
-                profileImage:
-                    "",
-
-                createdAt:
-                    Date.now()
-            };
-
-
-            registeredUsers.push(
-                newUser
-            );
-
-
-            saveRegisteredUsers(
-                registeredUsers
-            );
+            var lastName =
+                nameParts.length > 1
+                    ? nameParts.slice(1).join(" ")
+                    : "-";
 
 
             var originalButtonContent =
@@ -728,12 +728,58 @@ if (registerForm) {
                     Creating Account...
                 `;
 
-                registerButton.disabled =
-                    true;
+                registerButton.disabled = true;
             }
 
 
-            setTimeout(function () {
+            try {
+
+                // ===============================================
+                // CALL BACKEND REGISTER API
+                // ===============================================
+
+                const response = await fetch(
+                    `${API_BASE_URL}/api/Auth/register`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            firstName: firstName,
+                            lastName: lastName,
+                            email: email,
+                            password: password,
+                            confirmPassword: confirmPassword
+                        })
+                    }
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                // ===============================================
+                // REGISTER FAILED
+                // ===============================================
+
+                if (!response.ok) {
+
+                    VaultXToast.error(
+                        data.message ||
+                        "Unable to create account."
+                    );
+
+                    return;
+                }
+
+
+                // ===============================================
+                // REGISTER SUCCESS
+                // ===============================================
 
                 localStorage.setItem(
                     REMEMBERED_EMAIL_KEY,
@@ -742,20 +788,31 @@ if (registerForm) {
 
 
                 VaultXToast.success(
-    "Account created successfully! Please login."
-);
-
-setTimeout(function () {
-
-    window.location.href =
-        "login.html";
-
-}, 1200);
-
-            }, 1000);
+                    data.message ||
+                    "Account created successfully!"
+                );
 
 
-            setTimeout(function () {
+                setTimeout(function () {
+
+                    window.location.href =
+                        "login.html";
+
+                }, 1200);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Registration API error:",
+                    error
+                );
+
+                VaultXToast.error(
+                    "Unable to connect to the server."
+                );
+
+            } finally {
 
                 if (registerButton) {
 
@@ -765,13 +822,11 @@ setTimeout(function () {
                     registerButton.disabled =
                         false;
                 }
-
-            }, 2000);
+            }
 
         }
     );
 }
-
 
 // ===============================================
 // GOOGLE LOGIN - DEMO

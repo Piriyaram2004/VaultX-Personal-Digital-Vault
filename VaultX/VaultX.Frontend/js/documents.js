@@ -3,7 +3,15 @@
 // documents.js
 // ===============================================
 
+const API_BASE_URL = "https://localhost:7241";
 
+const token =
+    localStorage.getItem("vaultxToken");
+
+    if (!token) {
+    window.location.href = "login.html";
+}
+var folderNameMap = {};
 // =================================
 // GET ELEMENTS
 // =================================
@@ -314,7 +322,444 @@ if (
     );
 }
 
+// ===============================================
+// LOAD REAL FOLDERS FROM BACKEND
+// ===============================================
 
+async function loadFoldersForDocuments() {
+
+    var documentFolderInput =
+        document.getElementById(
+            "documentFolder"
+        );
+
+    var folderFilterInput =
+        document.getElementById(
+            "folderFilter"
+        );
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/Folder`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
+            );
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load folders."
+            );
+        }
+
+        const folders =
+            await response.json();
+
+            folderNameMap = {};
+
+folders.forEach(function (folder) {
+
+    folderNameMap[folder.id] =
+        folder.name;
+});
+
+
+        // ===============================================
+        // UPLOAD DOCUMENT FOLDER DROPDOWN
+        // ===============================================
+
+        if (documentFolderInput) {
+
+            documentFolderInput.innerHTML = `
+                <option value="">
+                    Select folder
+                </option>
+            `;
+
+            folders.forEach(
+                function (folder) {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        folder.id;
+
+                    option.textContent =
+                        folder.name;
+
+                    documentFolderInput.appendChild(
+                        option
+                    );
+                }
+            );
+        }
+
+
+        // ===============================================
+        // DOCUMENT PAGE FILTER DROPDOWN
+        // ===============================================
+
+        if (folderFilterInput) {
+
+            folderFilterInput.innerHTML = `
+                <option value="all">
+                    All Folders
+                </option>
+            `;
+
+            folders.forEach(
+                function (folder) {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        folder.id;
+
+                    option.textContent =
+                        folder.name;
+
+                    folderFilterInput.appendChild(
+                        option
+                    );
+                }
+            );
+        }
+await loadDocumentsFromBackend(
+    "all"
+);
+    } catch (error) {
+
+        console.error(
+            "Folder loading error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to load folders."
+        );
+    }
+}
+
+
+loadFoldersForDocuments();
+// ===============================================
+// CREATE DOCUMENT ROW FROM BACKEND
+// ===============================================
+
+function createBackendDocumentRow(
+    documentItem
+) {
+
+    if (!documentTableBody) {
+        return;
+    }
+
+    var fileName =
+        documentItem.fileName || "";
+
+    var fileExtension =
+        fileName.includes(".")
+            ? fileName
+                .split(".")
+                .pop()
+                .toLowerCase()
+            : "";
+
+    var fileType =
+        getFileType(
+            fileExtension
+        );
+
+    var iconClass =
+        getDocumentIcon(
+            fileType
+        );
+
+    var colourClass =
+        getDocumentColour(
+            fileType
+        );
+
+    var folderName =
+        folderNameMap[
+            documentItem.folderId
+        ] || "Unknown Folder";
+
+    var fileSize =
+        convertFileSize(
+            documentItem.fileSize
+        );
+
+    var uploadedDate =
+        documentItem.uploadedAt
+            ? new Date(
+                documentItem.uploadedAt
+            ).toLocaleDateString()
+            : "";
+
+    var newRow =
+        document.createElement("tr");
+
+    newRow.className =
+        "document-row";
+
+    newRow.setAttribute(
+        "data-id",
+        documentItem.id
+    );
+
+    newRow.setAttribute(
+        "data-name",
+        fileName.toLowerCase()
+    );
+
+    newRow.setAttribute(
+        "data-type",
+        fileType
+    );
+
+    newRow.setAttribute(
+        "data-folder",
+        documentItem.folderId
+    );
+
+    newRow.setAttribute(
+        "data-size-bytes",
+        documentItem.fileSize
+    );
+
+    newRow.innerHTML = `
+
+        <td>
+
+            <div class="document-name">
+
+                <div class="document-icon ${colourClass}">
+
+                    <i class="${iconClass}"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${escapeDocumentHtml(
+                            fileName
+                        )}
+                    </strong>
+
+                    <span>
+                        ${getDocumentLabel(
+                            fileType
+                        )}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </td>
+
+        <td>
+
+            <span class="folder-badge">
+                ${escapeDocumentHtml(
+                    folderName
+                )}
+            </span>
+
+        </td>
+
+        <td class="document-size">
+            ${escapeDocumentHtml(
+                fileSize
+            )}
+        </td>
+
+        <td>
+            ${escapeDocumentHtml(
+                uploadedDate
+            )}
+        </td>
+
+        <td>
+
+            <div class="document-actions">
+
+                <button
+                    type="button"
+                    class="action-button view-button"
+                    title="View">
+
+                    <i class="fa-regular fa-eye"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button download-button"
+                    title="Download">
+
+                    <i class="fa-solid fa-download"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button rename-button"
+                    title="Rename">
+
+                    <i class="fa-regular fa-pen-to-square"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button delete-button"
+                    title="Delete">
+
+                    <i class="fa-regular fa-trash-can"></i>
+
+                </button>
+
+            </div>
+
+        </td>
+    `;
+
+    documentTableBody.appendChild(
+        newRow
+    );
+}
+// ===============================================
+// LOAD DOCUMENTS FROM BACKEND
+// ===============================================
+
+async function loadDocumentsFromBackend(
+    folderId = "all"
+) {
+
+    try {
+
+        var url;
+
+        if (folderId === "all") {
+
+            url =
+                `${API_BASE_URL}/api/Document/search`;
+
+        } else {
+
+            url =
+                `${API_BASE_URL}/api/Document/folder/${folderId}`;
+        }
+
+
+        const response =
+            await fetch(
+                url,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
+            );
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load documents."
+            );
+        }
+
+
+        const documents =
+            await response.json();
+
+
+        // Remove Hapi's demo/static rows
+        documentTableBody
+            .querySelectorAll(
+                ".document-row"
+            )
+            .forEach(
+                function (row) {
+
+                    row.remove();
+                }
+            );
+
+
+        // Add real SQL documents
+        documents.forEach(
+            function (documentItem) {
+
+                createBackendDocumentRow(
+                    documentItem
+                );
+            }
+        );
+
+
+        updateDocumentCount();
+
+        filterDocuments();
+
+
+    } catch (error) {
+
+        console.error(
+            "Document loading error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to load documents."
+        );
+    }
+}
 // =================================
 // UPLOAD DOCUMENT
 // =================================
@@ -326,7 +771,7 @@ if (
 ) {
     uploadForm.addEventListener(
         "submit",
-        function (event) {
+       async function (event) {
 
             event.preventDefault();
 
@@ -349,6 +794,14 @@ if (
                 documentFolderInput
                     ? documentFolderInput.value
                     : "";
+
+                    var documentFolderName =
+    documentFolderInput &&
+    documentFolderInput.selectedIndex >= 0
+        ? documentFolderInput.options[
+              documentFolderInput.selectedIndex
+          ].textContent.trim()
+        : "";
 
 
             if (
@@ -417,16 +870,85 @@ if (
                     fileType
                 );
 
-            var folderValue =
-                getFolderFilterValue(
-                    documentFolder
-                );
+           var folderValue =
+    documentFolder;
 
             var fullDocumentName =
                 documentName +
                 "." +
                 fileExtension;
 
+                try {
+
+    const response = await fetch(
+        `${API_BASE_URL}/api/Document`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify({
+                folderId: documentFolder,
+                fileName: fullDocumentName,
+                filePath: "documents/" + fullDocumentName,
+                fileSize: selectedFile.size
+            })
+        }
+    );
+
+    if (response.status === 401) {
+
+        localStorage.removeItem(
+            "vaultxToken"
+        );
+
+        window.location.href =
+            "login.html";
+
+        return;
+    }
+
+    if (!response.ok) {
+
+        const errorText =
+            await response.text();
+
+        console.error(
+            "Upload failed:",
+            errorText
+        );
+
+        VaultXToast.error(
+            "Unable to save document."
+        );
+
+        return;
+    }
+
+    const savedDocument =
+        await response.json();
+
+    console.log(
+        "Document saved:",
+        savedDocument
+    );
+
+} catch (error) {
+
+    console.error(
+        "Document upload error:",
+        error
+    );
+
+    VaultXToast.error(
+        "Unable to connect to the server."
+    );
+
+    return;
+}
 
             var newRow =
                 document.createElement("tr");
@@ -491,9 +1013,9 @@ if (
 
                     <span class="folder-badge">
 
-                        ${escapeDocumentHtml(
-                            documentFolder
-                        )}
+                       ${escapeDocumentHtml(
+    documentFolderName
+)}
 
                     </span>
 
@@ -1119,7 +1641,12 @@ if (folderFilter) {
 
     folderFilter.addEventListener(
         "change",
-        filterDocuments
+        async function () {
+
+            await loadDocumentsFromBackend(
+                folderFilter.value
+            );
+        }
     );
 }
 
@@ -1380,7 +1907,7 @@ if (confirmRenameDocumentButton) {
 
     confirmRenameDocumentButton.addEventListener(
         "click",
-        function (event) {
+       async function (event) {
 
             event.preventDefault();
 
@@ -1413,35 +1940,106 @@ if (confirmRenameDocumentButton) {
 
                 return;
             }
+var documentId =
+    selectedDocumentRow.getAttribute(
+        "data-id"
+    );
 
+if (!documentId) {
 
-            selectedDocumentTitle.textContent =
-                renamedDocument;
+    VaultXToast.error(
+        "Document ID not found."
+    );
 
-            selectedDocumentRow.setAttribute(
-                "data-name",
-                renamedDocument.toLowerCase()
-            );
+    return;
+}
 
+           try {
 
-            addDocumentNotification(
-                "Document Renamed",
-                oldDocumentName +
-                " was renamed to " +
-                renamedDocument +
-                ".",
-                "document"
-            );
+    const response = await fetch(
+        `${API_BASE_URL}/api/Document/${documentId}`,
+        {
+            method: "PUT",
 
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
 
-            VaultXToast.success(
-                "Document renamed successfully!"
-            );
+            body: JSON.stringify({
+                fileName: renamedDocument
+            })
+        }
+    );
 
+    if (response.status === 401) {
 
-            filterDocuments();
+        localStorage.removeItem(
+            "vaultxToken"
+        );
 
-            closeRenameModal();
+        window.location.href =
+            "login.html";
+
+        return;
+    }
+
+    if (!response.ok) {
+
+        const errorText =
+            await response.text();
+
+        console.error(
+            "Rename failed:",
+            errorText
+        );
+
+        VaultXToast.error(
+            "Unable to rename document."
+        );
+
+        return;
+    }
+
+    const updatedDocument =
+        await response.json();
+
+    selectedDocumentTitle.textContent =
+        updatedDocument.fileName;
+
+    selectedDocumentRow.setAttribute(
+        "data-name",
+        updatedDocument.fileName.toLowerCase()
+    );
+
+    addDocumentNotification(
+        "Document Renamed",
+        oldDocumentName +
+        " was renamed to " +
+        updatedDocument.fileName +
+        ".",
+        "document"
+    );
+
+    VaultXToast.success(
+        "Document renamed successfully!"
+    );
+
+    filterDocuments();
+ 
+    closeRenameModal();
+
+} catch (error) {
+
+    console.error(
+        "Rename error:",
+        error
+    );
+
+    VaultXToast.error(
+        "Unable to connect to the server."
+    );
+}
         }
     );
 }
@@ -1541,7 +2139,7 @@ if (confirmDeleteDocumentButton) {
 
     confirmDeleteDocumentButton.addEventListener(
         "click",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
@@ -1549,31 +2147,97 @@ if (confirmDeleteDocumentButton) {
                 return;
             }
 
-            selectedDeleteRow.remove();
+            const documentId =
+                selectedDeleteRow.getAttribute(
+                    "data-id"
+                );
 
-            updateDocumentCount();
+            if (!documentId) {
 
-            filterDocuments();
+                VaultXToast.error(
+                    "Document ID not found."
+                );
 
+                return;
+            }
 
-            addDocumentNotification(
-                "Document Deleted",
-                selectedDeleteName +
-                " was deleted.",
-                "delete"
-            );
+            try {
 
+                const response = await fetch(
+                    `${API_BASE_URL}/api/Document/${documentId}`,
+                    {
+                        method: "DELETE",
 
-            VaultXToast.success(
-                "Document deleted successfully!"
-            );
+                        headers: {
+                            "Authorization":
+                                `Bearer ${token}`
+                        }
+                    }
+                );
 
+                if (response.status === 401) {
 
-            closeDeleteDocumentModal();
+                    localStorage.removeItem(
+                        "vaultxToken"
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+                if (!response.ok) {
+
+                    const errorText =
+                        await response.text();
+
+                    console.error(
+                        "Delete document failed:",
+                        errorText
+                    );
+
+                    VaultXToast.error(
+                        "Unable to delete document."
+                    );
+
+                    return;
+                }
+
+                // Backend deletion succeeded
+                selectedDeleteRow.remove();
+
+                updateDocumentCount();
+
+                filterDocuments();
+
+                addDocumentNotification(
+                    "Document Deleted",
+                    selectedDeleteName +
+                    " was deleted.",
+                    "delete"
+                );
+
+                VaultXToast.success(
+                    "Document deleted successfully!"
+                );
+
+                closeDeleteDocumentModal();
+
+            } catch (error) {
+
+                console.error(
+                    "Delete document error:",
+                    error
+                );
+
+                VaultXToast.error(
+                    "Unable to connect to the server."
+                );
+            }
         }
     );
 }
-
 
 // =================================
 // CLOSE DELETE MODAL OUTSIDE CLICK
