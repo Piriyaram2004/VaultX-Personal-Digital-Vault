@@ -2,8 +2,90 @@
 // VaultX - Credential Vault
 // credential-vault.js / vault.js
 // ======================================
+const API_BASE_URL = "https://localhost:7241";
+
+const token =
+    localStorage.getItem("vaultxToken");
+    async function loadCredentials() {
+    try {
 
 
+        const response = await fetch(
+            `${API_BASE_URL}/api/PasswordVault`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
+            );
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to load credentials"
+            );
+        }
+
+        const credentials =
+            await response.json();
+
+        console.log(
+            "Real credentials:",
+            credentials
+        );
+
+        if (!credentialGrid) {
+            return;
+        }
+
+        // Remove Hapi's static/demo cards
+        credentialGrid.innerHTML = "";
+
+        // Create cards using real backend data
+        credentials.forEach(
+            function (credential) {
+
+                createCredentialCard(
+                    credential.id,
+                    credential.websiteName,
+                    credential.category || "Other",
+                    credential.username,
+                    credential.password
+                );
+            }
+        );
+
+  updateCredentialStats(credentials);
+
+        filterCredentials();
+
+    } catch (error) {
+
+        console.error(
+            "Credential loading error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to load credentials."
+        );
+    }
+}
 // ======================================
 // GET ELEMENTS
 // ======================================
@@ -59,11 +141,11 @@ var cancelDeleteCredentialButton =
     document.getElementById(
         "cancelDeleteCredentialButton"
     );
-
 var confirmDeleteCredentialButton =
     document.getElementById(
         "confirmDeleteCredentialButton"
     );
+
 
 var selectedCredentialCard = null;
 
@@ -287,36 +369,28 @@ if (
 
 
 // ======================================
-// ADD NEW CREDENTIAL
+// ADD NEW CREDENTIAL - BACKEND API
 // ======================================
 
 if (credentialForm) {
 
     credentialForm.addEventListener(
         "submit",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
             var websiteInput =
-                document.getElementById(
-                    "websiteName"
-                );
+                document.getElementById("websiteName");
 
             var categoryInput =
-                document.getElementById(
-                    "credentialCategory"
-                );
+                document.getElementById("credentialCategory");
 
             var usernameInput =
-                document.getElementById(
-                    "credentialUsername"
-                );
+                document.getElementById("credentialUsername");
 
             var passwordInput =
-                document.getElementById(
-                    "credentialPassword"
-                );
+                document.getElementById("credentialPassword");
 
 
             var website =
@@ -348,72 +422,133 @@ if (credentialForm) {
             ) {
 
                 VaultXToast.warning(
-    "Please fill all required fields."
-);
+                    "Please fill all required fields."
+                );
 
                 return;
             }
 
 
-            createCredentialCard(
-                website,
-                category,
-                username,
-                password
-            );
+            try {
+
+                const response = await fetch(
+                    `${API_BASE_URL}/api/PasswordVault`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization":
+                                `Bearer ${token}`
+                        },
+
+                        body: JSON.stringify({
+                            websiteName: website,
+                            websiteUrl: "",
+                            username: username,
+                            password: password,
+                            notes: "",
+                            category: category
+                        })
+                    }
+                );
 
 
-            credentialForm.reset();
+                if (response.status === 401) {
+
+                    localStorage.removeItem(
+                        "vaultxToken"
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
 
 
-            if (credentialPassword) {
+                if (!response.ok) {
 
-                credentialPassword.type =
-                    "password";
+                    const errorText =
+                        await response.text();
+
+                    console.error(
+                        "Credential creation failed:",
+                        errorText
+                    );
+
+                    throw new Error(
+                        "Failed to create credential"
+                    );
+                }
+
+
+                const newCredential =
+                    await response.json();
+
+
+                console.log(
+                    "Credential saved:",
+                    newCredential
+                );
+
+
+                credentialForm.reset();
+
+                if (credentialPassword) {
+
+                    credentialPassword.type =
+                        "password";
+                }
+
+
+                if (modalPasswordButton) {
+
+                    modalPasswordButton.innerHTML =
+                        '<i class="fa-regular fa-eye"></i>';
+                }
+
+
+                closeModal();
+
+
+                // IMPORTANT:
+                // Reload everything from the backend
+                await loadCredentials();
+
+
+                addVaultNotification(
+                    "Credential Added",
+                    website +
+                    " credential was saved securely.",
+                    "credential"
+                );
+
+
+                VaultXToast.success(
+                    "Credential added successfully!"
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Add credential error:",
+                    error
+                );
+
+                VaultXToast.error(
+                    "Unable to add credential."
+                );
             }
-
-
-            if (modalPasswordButton) {
-
-                modalPasswordButton.innerHTML =
-                    '<i class="fa-regular fa-eye"></i>';
-            }
-
-
-            closeModal();
-
-            updateCredentialCount();
-
-            filterCredentials();
-
-
-            // Credential added notification
-
-            addVaultNotification(
-
-                "Credential Added",
-
-                website +
-                " credential was saved securely.",
-
-                "credential"
-
-            );
-
-
-            VaultXToast.success(
-    "Credential added successfully!"
-);
         }
     );
 }
-
-
 // ======================================
 // CREATE CREDENTIAL CARD
 // ======================================
 
 function createCredentialCard(
+    id,
     website,
     category,
     username,
@@ -430,11 +565,28 @@ function createCredentialCard(
 
     card.className =
         "credential-card";
-
+      
+card.setAttribute(
+    "data-id",
+    id || ""
+);
     card.setAttribute(
         "data-name",
         website.toLowerCase()
     );
+    card.setAttribute(
+    "data-username",
+    username.toLowerCase()
+);
+
+card.setAttribute(
+    "data-search",
+    (
+        website + " " +
+        username + " " +
+        category
+    ).toLowerCase()
+);
 
     card.setAttribute(
         "data-category",
@@ -462,13 +614,6 @@ function createCredentialCard(
 
             </div>
 
-            <button
-                type="button"
-                class="credential-menu-button">
-
-                <i class="fa-solid fa-ellipsis-vertical"></i>
-
-            </button>
 
         </div>
 
@@ -594,26 +739,64 @@ function escapeCredentialHtml(value) {
 // UPDATE CREDENTIAL COUNT
 // ======================================
 
-function updateCredentialCount() {
-
-    var total =
-        document.querySelectorAll(
-            ".credential-card"
-        ).length;
+function updateCredentialStats(credentials = []) {
 
     var totalCredentials =
-        document.getElementById(
-            "totalCredentials"
-        );
+        document.getElementById("totalCredentials");
+
+    var protectedAccounts =
+        document.getElementById("protectedAccounts");
+
+    var recentlyUpdated =
+        document.getElementById("recentlyUpdated");
+
+    var total = credentials.length;
+
+    // All saved PasswordVault credentials are encrypted/protected
+    var protectedCount = total;
+
+    // Credentials created or updated within last 7 days
+    var now = new Date();
+
+    var recentCount = credentials.filter(
+        function (credential) {
+
+            var dateValue =
+                credential.updatedAt ||
+                credential.createdAt;
+
+            if (!dateValue) {
+                return false;
+            }
+
+            var credentialDate =
+                new Date(dateValue);
+
+            var difference =
+                now - credentialDate;
+
+            var sevenDays =
+                7 * 24 * 60 * 60 * 1000;
+
+            return difference <= sevenDays;
+        }
+    ).length;
 
     if (totalCredentials) {
-
-        totalCredentials.innerText =
+        totalCredentials.textContent =
             total;
     }
+
+    if (protectedAccounts) {
+        protectedAccounts.textContent =
+            protectedCount;
+    }
+
+    if (recentlyUpdated) {
+        recentlyUpdated.textContent =
+            recentCount;
+    }
 }
-
-
 // ======================================
 // SEARCH AND CATEGORY FILTER
 // ======================================
@@ -648,21 +831,20 @@ function filterCredentials() {
     credentialCards.forEach(
         function (card) {
 
-            var credentialName =
-                card.getAttribute(
-                    "data-name"
-                ) || "";
+          var credentialSearchText =
+    card.getAttribute(
+        "data-search"
+    ) || "";
 
-            var credentialCategory =
-                card.getAttribute(
-                    "data-category"
-                ) || "";
+var credentialCategory =
+    card.getAttribute(
+        "data-category"
+    ) || "";
 
-            var matchesSearch =
-                credentialName.includes(
-                    searchValue
-                );
-
+var matchesSearch =
+    credentialSearchText.includes(
+        searchValue
+    );
             var matchesCategory =
                 selectedCategory === "all" ||
                 credentialCategory ===
@@ -1060,7 +1242,17 @@ if (
     selectedEditCredentialCard =
         credentialCard;
 
-
+if (
+    !editWebsiteName ||
+    !editCredentialCategory ||
+    !editCredentialUsername ||
+    !editCredentialPassword ||
+    !editCredentialModal
+) {
+    console.error("Edit credential modal elements are missing from HTML.");
+    VaultXToast.error("Edit form is not configured correctly.");
+    return;
+}
     editWebsiteName.value =
         titleElement
             ? titleElement.textContent.trim()
@@ -1195,6 +1387,126 @@ if (cancelDeleteCredentialButton) {
 }
 
 
+// // ======================================
+// DELETE CREDENTIAL FROM BACKEND
+// ======================================
+
+async function deleteSelectedCredential() {
+
+    if (!selectedCredentialCard) {
+
+        VaultXToast.error(
+            "No credential selected."
+        );
+
+        return;
+    }
+
+
+    const credentialId =
+        selectedCredentialCard.dataset.id;
+
+
+    if (!credentialId) {
+
+        VaultXToast.error(
+            "Credential ID not found."
+        );
+
+        return;
+    }
+
+
+    var credentialNameElement =
+        selectedCredentialCard.querySelector(
+            ".credential-title h3"
+        );
+
+
+    var credentialName =
+        credentialNameElement
+            ? credentialNameElement.textContent.trim()
+            : "Credential";
+
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/PasswordVault/${credentialId}`,
+            {
+                method: "DELETE",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+
+        if (response.status === 401) {
+
+            localStorage.removeItem(
+                "vaultxToken"
+            );
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+        if (!response.ok) {
+
+            const errorText =
+                await response.text();
+
+            console.error(
+                "Delete failed:",
+                errorText
+            );
+
+            throw new Error(
+                "Failed to delete credential."
+            );
+        }
+
+
+        closeDeleteCredentialModal();
+
+
+        await loadCredentials();
+
+
+        addVaultNotification(
+            "Credential Deleted",
+            credentialName +
+            " credential was deleted.",
+            "delete"
+        );
+
+
+        VaultXToast.success(
+            "Credential deleted successfully!"
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Delete credential error:",
+            error
+        );
+
+
+        VaultXToast.error(
+            "Unable to delete credential."
+        );
+    }
+}
+
+
 // ======================================
 // CONFIRM DELETE CREDENTIAL
 // ======================================
@@ -1203,53 +1515,14 @@ if (confirmDeleteCredentialButton) {
 
     confirmDeleteCredentialButton.addEventListener(
         "click",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
-            if (!selectedCredentialCard) {
-                return;
-            }
-
-            var credentialNameElement =
-                selectedCredentialCard.querySelector(
-                    ".credential-title h3"
-                );
-
-            var credentialName =
-                credentialNameElement
-                    ? credentialNameElement
-                        .textContent
-                        .trim()
-                    : "Credential";
-
-
-            selectedCredentialCard.remove();
-
-            updateCredentialCount();
-
-            filterCredentials();
-
-
-            addVaultNotification(
-                "Credential Deleted",
-                credentialName +
-                " credential was deleted.",
-                "delete"
-            );
-
-
-            VaultXToast.success(
-                "Credential deleted successfully!"
-            );
-
-
-            closeDeleteCredentialModal();
+            await deleteSelectedCredential();
         }
     );
 }
-
-
 // ======================================
 // CLOSE DELETE MODAL OUTSIDE CLICK
 // ======================================
@@ -1334,20 +1607,41 @@ if (cancelEditCredentialButton) {
 
 
 // ======================================
-// UPDATE CREDENTIAL
+// UPDATE CREDENTIAL - BACKEND API
 // ======================================
 
 if (editCredentialForm) {
 
     editCredentialForm.addEventListener(
         "submit",
-        function (event) {
+        async function (event) {
 
             event.preventDefault();
 
+
             if (!selectedEditCredentialCard) {
+
+                VaultXToast.error(
+                    "No credential selected."
+                );
+
                 return;
             }
+
+
+            const credentialId =
+                selectedEditCredentialCard.dataset.id;
+
+
+            if (!credentialId) {
+
+                VaultXToast.error(
+                    "Credential ID not found."
+                );
+
+                return;
+            }
+
 
             var website =
                 editWebsiteName.value.trim();
@@ -1377,110 +1671,96 @@ if (editCredentialForm) {
             }
 
 
-            var titleElement =
-                selectedEditCredentialCard.querySelector(
-                    ".credential-title h3"
+            try {
+
+                const response = await fetch(
+                    `${API_BASE_URL}/api/PasswordVault/${credentialId}`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+                        },
+
+                        body: JSON.stringify({
+                            websiteName: website,
+                            websiteUrl: "",
+                            username: username,
+                            password: password,
+                            notes: "",
+                            category: category
+                        })
+                    }
                 );
 
-            var categoryElement =
-                selectedEditCredentialCard.querySelector(
-                    ".credential-title span"
+
+                if (response.status === 401) {
+
+                    localStorage.removeItem(
+                        "vaultxToken"
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+                if (!response.ok) {
+
+                    const errorText =
+                        await response.text();
+
+                    console.error(
+                        "Credential update failed:",
+                        errorText
+                    );
+
+                    throw new Error(
+                        "Failed to update credential."
+                    );
+                }
+
+
+                closeEditCredentialModalBox();
+
+
+                await loadCredentials();
+
+
+                addVaultNotification(
+                    "Credential Updated",
+                    website +
+                    " credential was updated successfully.",
+                    "credential"
                 );
 
-            var usernameElement =
-                selectedEditCredentialCard.querySelector(
-                    ".username-value"
-                );
 
-            var passwordElement =
-                selectedEditCredentialCard.querySelector(
-                    ".password-value"
+                VaultXToast.success(
+                    "Credential updated successfully!"
                 );
 
 
-            titleElement.textContent =
-                website;
+            } catch (error) {
 
-            categoryElement.textContent =
-                category;
-
-            usernameElement.textContent =
-                username;
-
-            passwordElement.setAttribute(
-                "data-password",
-                password
-            );
-
-            passwordElement.textContent =
-                "••••••••••";
-
-
-            selectedEditCredentialCard.setAttribute(
-                "data-name",
-                website.toLowerCase()
-            );
-
-            selectedEditCredentialCard.setAttribute(
-                "data-category",
-                category
-                    .toLowerCase()
-                    .replaceAll(" ", "")
-            );
-
-
-            var eyeButton =
-                selectedEditCredentialCard.querySelector(
-                    ".show-password-button"
+                console.error(
+                    "Update credential error:",
+                    error
                 );
 
-            var eyeIcon =
-                eyeButton
-                    ? eyeButton.querySelector("i")
-                    : null;
 
-
-            if (eyeIcon) {
-
-                eyeIcon.classList.remove(
-                    "fa-eye-slash"
-                );
-
-                eyeIcon.classList.add(
-                    "fa-eye"
+                VaultXToast.error(
+                    "Unable to update credential."
                 );
             }
-
-
-            if (eyeButton) {
-
-                eyeButton.title =
-                    "Show password";
-            }
-
-
-            filterCredentials();
-
-
-            addVaultNotification(
-                "Credential Updated",
-                website +
-                " credential was updated successfully.",
-                "credential"
-            );
-
-
-            VaultXToast.success(
-                "Credential updated successfully!"
-            );
-
-
-            closeEditCredentialModalBox();
         }
     );
 }
-
-
 // ======================================
 // CLOSE EDIT MODAL OUTSIDE CLICK
 // ======================================
@@ -1502,11 +1782,9 @@ if (editCredentialModal) {
     );
 }
 
-
-// ======================================
-// INITIAL UPDATE
-// ======================================
-
-updateCredentialCount();
-
-filterCredentials();
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+        loadCredentials();
+    }
+);
