@@ -379,34 +379,51 @@ let selectedRenameFolderId =
     // UPDATE FOLDER COUNT
     // ===============================================
 
-    function updateFolderCount() {
+function updateFolderCount() {
 
-        if (!folderGrid) {
-            return;
-        }
+    var totalFiles =
+        document.getElementById("totalFiles");
 
-        const allFolderCards =
-            folderGrid.querySelectorAll(
-                ".folder-card"
-            );
-
-        const folderCount =
-            allFolderCards.length;
-
-
-        if (totalFolders) {
-
-            totalFolders.textContent =
-                folderCount;
-        }
-
-
-        // Dashboard count sync
-
-        updateDashboardFolderCount(
-            folderCount
-        );
+    if (!folderGrid) {
+        return;
     }
+
+    const allFolderCards =
+        folderGrid.querySelectorAll(
+            ".folder-card"
+        );
+
+    const folderCount =
+        allFolderCards.length;
+
+    let totalFileCount = 0;
+
+    allFolderCards.forEach(
+        function (folderCard) {
+
+            totalFileCount +=
+                Number(
+                    folderCard.dataset.files || 0
+                );
+        }
+    );
+
+    if (totalFolders) {
+
+        totalFolders.textContent =
+            folderCount;
+    }
+
+    if (totalFiles) {
+
+        totalFiles.textContent =
+            totalFileCount;
+    }
+
+    updateDashboardFolderCount(
+        folderCount
+    );
+}
 async function getFolderFileCount(folderId) {
 
     try {
@@ -984,35 +1001,37 @@ if (folderGrid) {
             // OPEN FOLDER
             // ===============================================
 
-            if (openButton) {
+ if (openButton) {
 
-                event.preventDefault();
+    event.preventDefault();
+    event.stopPropagation();
 
-                const folderCard =
-                    openButton.closest(
-                        ".folder-card"
-                    );
+    const folderCard =
+        openButton.closest(
+            ".folder-card"
+        );
 
-                if (!folderCard) {
-                    return;
-                }
+    if (!folderCard) {
+        return;
+    }
 
-                const folderNameElement =
-                    folderCard.querySelector("h3");
+    const folderId =
+        folderCard.dataset.id;
 
-                const folderName =
-                    folderNameElement
-                        ? folderNameElement.textContent.trim()
-                        : "Folder";
+    if (!folderId) {
 
-                VaultXToast.info(
-                    folderName +
-                    " folder opened."
-                );
+        VaultXToast.error(
+            "Folder ID not found."
+        );
 
-                return;
-            }
+        return;
+    }
 
+    window.location.href =
+        `documents.html?folderId=${encodeURIComponent(folderId)}`;
+
+    return;
+}
 
             // ===============================================
             // RENAME FOLDER

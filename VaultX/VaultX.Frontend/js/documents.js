@@ -12,6 +12,15 @@ const token =
     window.location.href = "login.html";
 }
 var folderNameMap = {};
+const documentPageParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const openedFolderId =
+    documentPageParams.get(
+        "folderId"
+    );
 // =================================
 // GET ELEMENTS
 // =================================
@@ -449,9 +458,23 @@ folders.forEach(function (folder) {
                 }
             );
         }
-await loadDocumentsFromBackend(
-    "all"
-);
+if (openedFolderId) {
+
+    if (folderFilterInput) {
+        folderFilterInput.value =
+            openedFolderId;
+    }
+
+    await loadDocumentsFromBackend(
+        openedFolderId
+    );
+
+} else {
+
+    await loadDocumentsFromBackend(
+        "all"
+    );
+}
     } catch (error) {
 
         console.error(
@@ -877,28 +900,39 @@ if (
                 documentName +
                 "." +
                 fileExtension;
+let savedDocument;
 
                 try {
 
-    const response = await fetch(
-        `${API_BASE_URL}/api/Document`,
-        {
-            method: "POST",
+   const formData = new FormData();
 
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
+formData.append(
+    "file",
+    selectedFile
+);
 
-            body: JSON.stringify({
-                folderId: documentFolder,
-                fileName: fullDocumentName,
-                filePath: "documents/" + fullDocumentName,
-                fileSize: selectedFile.size
-            })
-        }
-    );
+formData.append(
+    "folderId",
+    documentFolder
+);
 
+formData.append(
+    "documentName",
+    fullDocumentName
+);
+
+const response = await fetch(
+    `${API_BASE_URL}/api/Document/upload`,
+    {
+        method: "POST",
+
+        headers: {
+            "Authorization": `Bearer ${token}`
+        },
+
+        body: formData
+    }
+);
     if (response.status === 401) {
 
         localStorage.removeItem(
@@ -928,7 +962,7 @@ if (
         return;
     }
 
-    const savedDocument =
+     savedDocument =
         await response.json();
 
     console.log(
@@ -950,17 +984,22 @@ if (
     return;
 }
 
-            var newRow =
-                document.createElement("tr");
+ var newRow =
+    document.createElement("tr");
 
-            newRow.className =
-                "document-row";
+newRow.className =
+    "document-row";
 
-            newRow.setAttribute(
-                "data-name",
-                fullDocumentName.toLowerCase()
-            );
+// IMPORTANT - save real database document ID
+newRow.setAttribute(
+    "data-id",
+    savedDocument.id
+);
 
+newRow.setAttribute(
+    "data-name",
+    fullDocumentName.toLowerCase()
+);
             newRow.setAttribute(
                 "data-type",
                 fileType
@@ -1482,6 +1521,20 @@ function updateDocumentCount() {
         document.getElementById(
             "totalDocuments"
         );
+        var documentStorageUsed =
+    document.getElementById(
+        "documentStorageUsed"
+    );
+
+    var uploadedThisMonth =
+        document.getElementById(
+            "uploadedThisMonth"
+        );
+
+    var storageUsed =
+        document.getElementById(
+            "storageUsed"
+        );
 
     var documentRows =
         document.querySelectorAll(
@@ -1491,32 +1544,114 @@ function updateDocumentCount() {
     var documentCount =
         documentRows.length;
 
-    var totalStorageBytes =
-        0;
+    var totalStorageBytes = 0;
+    var uploadedThisMonthCount = 0;
+
+    var currentDate = new Date();
+    var currentMonth =
+        currentDate.getMonth();
+
+    var currentYear =
+        currentDate.getFullYear();
 
 
     documentRows.forEach(
         function (documentRow) {
 
+            // -------------------------
+            // Calculate storage
+            // -------------------------
+
             totalStorageBytes +=
                 getDocumentRowSizeBytes(
                     documentRow
                 );
+
+
+            // -------------------------
+            // Calculate uploaded month
+            // -------------------------
+
+            var cells =
+                documentRow.querySelectorAll(
+                    "td"
+                );
+
+            if (cells.length >= 4) {
+
+                var uploadedDateText =
+                    cells[3].textContent.trim();
+
+                var uploadedDate =
+                    new Date(
+                        uploadedDateText
+                    );
+
+                if (
+                    !Number.isNaN(
+                        uploadedDate.getTime()
+                    ) &&
+                    uploadedDate.getMonth() ===
+                        currentMonth &&
+                    uploadedDate.getFullYear() ===
+                        currentYear
+                ) {
+                    uploadedThisMonthCount++;
+                }
+            }
         }
     );
 
+
+    // -------------------------
+    // Total Documents
+    // -------------------------
 
     if (totalDocuments) {
 
         totalDocuments.innerText =
             documentCount;
     }
+if (documentStorageUsed) {
 
+    documentStorageUsed.innerText =
+        convertFileSize(
+            totalStorageBytes
+        );
+}
+
+    // -------------------------
+    // Uploaded This Month
+    // -------------------------
+
+    if (uploadedThisMonth) {
+
+        uploadedThisMonth.innerText =
+            uploadedThisMonthCount;
+    }
+
+
+    // -------------------------
+    // Storage Used
+    // -------------------------
+
+    if (storageUsed) {
+
+        storageUsed.innerText =
+            convertFileSize(
+                totalStorageBytes
+            );
+    }
+
+
+    // -------------------------
+    // Dashboard sync
+    // -------------------------
 
     if (
         window.VaultXDashboardStats &&
         typeof window.VaultXDashboardStats.set ===
-        "function"
+            "function"
     ) {
 
         window.VaultXDashboardStats.set(
@@ -1530,7 +1665,6 @@ function updateDocumentCount() {
         );
     }
 }
-
 
 // =================================
 // SEARCH AND FILTER
@@ -1666,7 +1800,7 @@ if (fileTypeFilter) {
 
 document.addEventListener(
     "click",
-    function (event) {
+     async function (event) {
 
         var actionButton =
             event.target.closest(
@@ -1706,53 +1840,181 @@ document.addEventListener(
         // VIEW
         // =================================
 
-        if (
-            actionButton.classList.contains(
-                "view-button"
-            )
-        ) {
+if (
+    actionButton.classList.contains(
+        "view-button"
+    )
+) {
+    const documentId =
+        documentRow.getAttribute(
+            "data-id"
+        );
 
-            addDocumentNotification(
-                "Document Viewed",
-                currentDocumentName +
-                " was opened for preview.",
-                "document"
+    if (!documentId) {
+        VaultXToast.error(
+            "Document ID not found."
+        );
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/Document/${documentId}/view`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401) {
+            localStorage.removeItem(
+                "vaultxToken"
             );
 
- VaultXToast.info(
-    "Opening " +
-    currentDocumentName
-);
+            window.location.href =
+                "login.html";
 
             return;
         }
 
+        if (!response.ok) {
+            VaultXToast.error(
+                "Unable to open document."
+            );
+            return;
+        }
+
+        const blob =
+            await response.blob();
+
+        const fileUrl =
+            URL.createObjectURL(blob);
+
+        window.open(
+            fileUrl,
+            "_blank"
+        );
+
+        VaultXToast.info(
+            "Opening " +
+            currentDocumentName
+        );
+
+    } catch (error) {
+        console.error(
+            "View document error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to open document."
+        );
+    }
+
+    return;
+}
 
         // =================================
         // DOWNLOAD
         // =================================
 
-        if (
-            actionButton.classList.contains(
-                "download-button"
-            )
-        ) {
+if (
+    actionButton.classList.contains(
+        "download-button"
+    )
+) {
+    const documentId =
+        documentRow.getAttribute(
+            "data-id"
+        );
 
-            addDocumentNotification(
-                "Document Downloaded",
-                currentDocumentName +
-                " download was started.",
-                "document"
+    if (!documentId) {
+        VaultXToast.error(
+            "Document ID not found."
+        );
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/Document/${documentId}/download`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401) {
+            localStorage.removeItem(
+                "vaultxToken"
             );
 
-            VaultXToast.success(
-    currentDocumentName +
-    " download started."
-);
+            window.location.href =
+                "login.html";
+
             return;
         }
 
+        if (!response.ok) {
+            VaultXToast.error(
+                "Unable to download document."
+            );
+            return;
+        }
 
+        const blob =
+            await response.blob();
+
+        const fileUrl =
+            URL.createObjectURL(blob);
+
+        const downloadLink =
+            document.createElement(
+                "a"
+            );
+
+        downloadLink.href =
+            fileUrl;
+
+        downloadLink.download =
+            currentDocumentName;
+
+        document.body.appendChild(
+            downloadLink
+        );
+
+        downloadLink.click();
+
+        downloadLink.remove();
+
+        URL.revokeObjectURL(
+            fileUrl
+        );
+
+        VaultXToast.success(
+            currentDocumentName +
+            " download started."
+        );
+
+    } catch (error) {
+        console.error(
+            "Download document error:",
+            error
+        );
+
+        VaultXToast.error(
+            "Unable to download document."
+        );
+    }
+
+    return;
+}
 // =================================
 // RENAME
 // =================================

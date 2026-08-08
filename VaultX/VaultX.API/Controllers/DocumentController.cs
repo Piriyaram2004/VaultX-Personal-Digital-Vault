@@ -52,6 +52,84 @@ namespace VaultX.API.Controllers
         }
 
         // =========================================================
+        // UPLOAD PHYSICAL DOCUMENT
+        // POST: api/Document/upload
+        // =========================================================
+        [HttpPost("upload")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UploadDocument(
+           IFormFile file,
+           [FromForm] Guid folderId,
+           [FromForm] string documentName)
+        {
+            var userId = GetUserId();
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            if (file == null || file.Length == 0)
+            {
+                return BadRequest("No file selected.");
+            }
+
+            var uploadsFolder = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                "uploads");
+
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            var extension = Path.GetExtension(file.FileName);
+
+            var storedFileName =
+                $"{Guid.NewGuid()}{extension}";
+
+            var fullPath = Path.Combine(
+                uploadsFolder,
+                storedFileName);
+
+            using (var stream =
+                new FileStream(fullPath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            var request = new CreateDocumentRequestDto
+            {
+                FolderId = folderId,
+                FileName = documentName,
+                FilePath = $"uploads/{storedFileName}",
+                FileSize = file.Length
+            };
+
+            var document =
+                await _documentService.CreateDocumentAsync(
+                    userId.Value,
+                    request);
+
+            if (document == null)
+            {
+                if (System.IO.File.Exists(fullPath))
+                {
+                    System.IO.File.Delete(fullPath);
+                }
+
+                return BadRequest(
+                    "Folder not found or does not belong to the user.");
+            }
+
+            return CreatedAtAction(
+                nameof(GetDocumentById),
+                new { id = document.Id },
+                document);
+        }
+
+        // =========================================================
         // GET DOCUMENTS BY FOLDER
         // GET: api/Document/folder/{folderId}
         // =========================================================
@@ -122,7 +200,96 @@ namespace VaultX.API.Controllers
 
             return Ok(document);
         }
+        // =========================================================
+        // VIEW PHYSICAL DOCUMENT
+        // GET: api/Document/{id}/view
+        // =========================================================
+        [HttpGet("{id:guid}/view")]
+        public async Task<IActionResult> ViewDocument(Guid id)
+        {
+            var userId = GetUserId();
 
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            var document =
+                await _documentService.GetDocumentByIdAsync(
+                    id,
+                    userId.Value);
+
+            if (document == null)
+            {
+                return NotFound();
+            }
+
+            var fullPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                document.FilePath);
+
+            if (!System.IO.File.Exists(fullPath))
+            {
+                return NotFound("Physical file not found.");
+            }
+
+            var bytes =
+                await System.IO.File.ReadAllBytesAsync(fullPath);
+
+            var contentType =
+                GetContentType(document.FileName);
+
+            return File(
+                bytes,
+                contentType);
+        }
+
+        // =========================================================
+        // DOWNLOAD PHYSICAL DOCUMENT
+        // GET: api/Document/{id}/download
+        // =========================================================
+        [HttpGet("{id:guid}/download")]
+        public async Task<IActionResult> DownloadDocument(Guid id)
+        {
+            var userId = GetUserId();
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            var document =
+                await _documentService.GetDocumentByIdAsync(
+                    id,
+                    userId.Value);
+
+            if (document == null)
+            {
+                return NotFound();
+            }
+
+            var fullPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                document.FilePath);
+
+            if (!System.IO.File.Exists(fullPath))
+            {
+                return NotFound("Physical file not found.");
+            }
+
+            var bytes =
+                await System.IO.File.ReadAllBytesAsync(fullPath);
+
+            var contentType =
+                GetContentType(document.FileName);
+
+            return File(
+                bytes,
+                contentType,
+                document.FileName);
+        }
         // =========================================================
         // UPDATE DOCUMENT
         // PUT: api/Document/{id}
@@ -180,6 +347,32 @@ namespace VaultX.API.Controllers
             return NoContent();
         }
 
+        private string GetContentType(string fileName)
+        {
+            var extension =
+                Path.GetExtension(fileName).ToLower();
+
+            return extension switch
+            {
+                ".pdf" => "application/pdf",
+
+                ".png" => "image/png",
+
+                ".jpg" or ".jpeg"
+                    => "image/jpeg",
+
+                ".txt"
+                    => "text/plain",
+
+                ".doc"
+                    => "application/msword",
+
+                ".docx"
+                    => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+                _ => "application/octet-stream"
+            };
+        }
         // =========================================================
         // GET LOGGED-IN USER ID FROM JWT TOKEN
         // =========================================================
