@@ -30,6 +30,7 @@ public class PasswordVaultService : IPasswordVaultService
             Username = request.Username,
             EncryptedPassword = _encryptionService.Encrypt(request.Password),
             Notes = request.Notes,
+            Category = request.Category,
             UserId = userId
         };
 
@@ -45,6 +46,7 @@ public class PasswordVaultService : IPasswordVaultService
             Username = credential.Username,
             Password = request.Password,
             Notes = credential.Notes,
+            Category = credential.Category,
             CreatedAt = credential.CreatedAt,
             UpdatedAt = credential.UpdatedAt
         };
@@ -68,6 +70,7 @@ public class PasswordVaultService : IPasswordVaultService
                 Password = _encryptionService.Decrypt(
                     credential.EncryptedPassword),
                 Notes = credential.Notes,
+                Category = credential.Category,
                 CreatedAt = credential.CreatedAt,
                 UpdatedAt = credential.UpdatedAt
             });
@@ -96,6 +99,7 @@ public class PasswordVaultService : IPasswordVaultService
             Password = _encryptionService.Decrypt(
                 credential.EncryptedPassword),
             Notes = credential.Notes,
+            Category = credential.Category,
             CreatedAt = credential.CreatedAt,
             UpdatedAt = credential.UpdatedAt
         };
@@ -122,6 +126,7 @@ public class PasswordVaultService : IPasswordVaultService
         credential.EncryptedPassword =
             _encryptionService.Encrypt(request.Password);
         credential.Notes = request.Notes;
+        credential.Category = request.Category;
         credential.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
@@ -134,6 +139,7 @@ public class PasswordVaultService : IPasswordVaultService
             Username = credential.Username,
             Password = request.Password,
             Notes = credential.Notes,
+            Category = credential.Category,
             CreatedAt = credential.CreatedAt,
             UpdatedAt = credential.UpdatedAt
         };

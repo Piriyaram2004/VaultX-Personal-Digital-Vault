@@ -30,6 +30,10 @@ namespace VaultX.API.Services.Profile
                 Id = user.Id,
                 FullName = $"{user.FirstName} {user.LastName}".Trim(),
                 Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                DateOfBirth = user.DateOfBirth,
+                Address = user.Address,
+                ProfileImageUrl = user.ProfileImagePath,
                 CreatedAt = user.CreatedAt
             };
         }
@@ -58,6 +62,14 @@ namespace VaultX.API.Services.Profile
             user.LastName = nameParts.Length > 1
                 ? nameParts[1]
                 : string.Empty;
+            if (!string.IsNullOrWhiteSpace(request.Email))
+            {
+                user.Email = request.Email.Trim();
+            }
+
+            user.PhoneNumber = request.PhoneNumber;
+            user.DateOfBirth = request.DateOfBirth;
+            user.Address = request.Address;
 
             await _context.SaveChangesAsync();
 
@@ -66,8 +78,59 @@ namespace VaultX.API.Services.Profile
                 Id = user.Id,
                 FullName = $"{user.FirstName} {user.LastName}".Trim(),
                 Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                DateOfBirth = user.DateOfBirth,
+                Address = user.Address,
                 CreatedAt = user.CreatedAt
             };
+        }
+        public async Task<bool> ChangePasswordAsync(
+    Guid userId,
+    ChangePasswordDto request)
+        {
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            bool currentPasswordCorrect =
+                BCrypt.Net.BCrypt.Verify(
+                    request.CurrentPassword,
+                    user.PasswordHash);
+
+            if (!currentPasswordCorrect)
+            {
+                return false;
+            }
+
+            user.PasswordHash =
+                BCrypt.Net.BCrypt.HashPassword(
+                    request.NewPassword);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+        public async Task<string?> UpdateProfileImageAsync(
+    Guid userId,
+    string imagePath)
+        {
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            user.ProfileImagePath = imagePath;
+
+            await _context.SaveChangesAsync();
+
+            return user.ProfileImagePath;
         }
     }
 }

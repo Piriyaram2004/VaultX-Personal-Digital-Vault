@@ -125,94 +125,132 @@ document.addEventListener("DOMContentLoaded", function () {
     // LOAD USER INTO TOPBAR
     // ===============================================
 
-    function loadCurrentUserDetails() {
+async function loadCurrentUserDetails() {
 
-        const currentUser =
-            getCurrentUser();
+    const currentUser = getCurrentUser();
 
-        if (!currentUser) {
+    if (!currentUser) {
+        console.warn("No logged-in user found.");
+        return;
+    }
 
-            console.warn(
-                "No logged-in user found."
+    const topUserName =
+        document.getElementById("topUserName");
+
+    const topUserAvatar =
+        document.getElementById("topUserAvatar");
+
+    const topUserRole =
+        document.getElementById("topUserRole");
+
+    const welcomeMessage =
+        document.getElementById("welcomeMessage");
+
+    // Start with locally stored information
+    let userName =
+        currentUser.name || "User";
+
+    let profileImage =
+        currentUser.profileImage || null;
+
+    try {
+
+const token =
+    localStorage.getItem("vaultxToken");
+        if (token) {
+
+            const response = await fetch(
+                "https://localhost:7241/api/Profile",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization":
+                            "Bearer " + token
+                    }
+                }
             );
 
-            return;
-        }
+            if (response.ok) {
 
-        const topUserName =
-            document.getElementById(
-                "topUserName"
-            );
+                const profile =
+                    await response.json();
 
-        const topUserAvatar =
-            document.getElementById(
-                "topUserAvatar"
-            );
+                userName =
+                    profile.fullName ||
+                    userName;
 
-        const topUserRole =
-            document.getElementById(
-                "topUserRole"
-            );
-
-        const welcomeMessage =
-            document.getElementById(
-                "welcomeMessage"
-            );
-
-        const userName =
-            currentUser.name ||
-            "User";
-
-        const userInitials =
-            currentUser.initials ||
-            createInitials(
-                userName
-            );
-
-
-        if (topUserName) {
-
-            topUserName.textContent =
-                userName;
-        }
-
-
-        if (topUserRole) {
-
-            topUserRole.textContent =
-                currentUser.loginMethod ===
-                "google"
-                    ? "Google User"
-                    : "User";
-        }
-
-
-        if (topUserAvatar) {
-
-            if (currentUser.profileImage) {
-
-                topUserAvatar.innerHTML = `
-                    <img
-                        src="${currentUser.profileImage}"
-                        alt="${userName}">
-                `;
-
-            } else {
-
-                topUserAvatar.textContent =
-                    userInitials;
+                profileImage =
+                    profile.profileImageUrl ||
+                    profile.profileImage ||
+                    profileImage;
             }
         }
 
+    } catch (error) {
 
-        if (welcomeMessage) {
+        console.error(
+            "Unable to load profile from API:",
+            error
+        );
+    }
 
-            welcomeMessage.textContent =
-                "Welcome back, " +
-                getFirstName(userName) +
-                "! 👋";
+    if (topUserName) {
+        topUserName.textContent =
+            userName;
+    }
+
+    if (topUserRole) {
+        topUserRole.textContent =
+            "User";
+    }
+
+    if (topUserAvatar) {
+
+        if (profileImage) {
+
+            let imageUrl =
+                profileImage;
+
+            if (
+                !profileImage.startsWith("http") &&
+                !profileImage.startsWith("data:")
+            ) {
+                imageUrl =
+                    "https://localhost:7241" +
+                    profileImage;
+            }
+
+            topUserAvatar.innerHTML = `
+                <img
+                    src="${imageUrl}"
+                    alt="${userName}"
+                    style="
+                        width:100%;
+                        height:100%;
+                        object-fit:cover;
+                        border-radius:50%;
+                        display:block;
+                    ">
+            `;
+
+            topUserAvatar.style.overflow =
+                "hidden";
+
+        } else {
+
+            topUserAvatar.textContent =
+                createInitials(userName);
         }
     }
+
+    if (welcomeMessage) {
+
+        welcomeMessage.textContent =
+            "Welcome back, " +
+            getFirstName(userName) +
+            "! 👋";
+    }
+}
 
 
     loadCurrentUserDetails();

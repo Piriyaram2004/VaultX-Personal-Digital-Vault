@@ -9,5 +9,13 @@ namespace VaultX.API.Interfaces
         Task<ProfileResponseDto?> UpdateProfileAsync(
             Guid userId,
             UpdateProfileDto request);
+
+        Task<bool> ChangePasswordAsync(
+    Guid userId,
+    ChangePasswordDto request);
+
+        Task<string?> UpdateProfileImageAsync(
+    Guid userId,
+    string imagePath);
     }
 }
