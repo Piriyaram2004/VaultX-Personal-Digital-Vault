@@ -4,6 +4,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using VaultX.API.DTOs.Document;
 using VaultX.API.Interfaces.Document;
+using VaultX.API.Interfaces.Security;
+using System.Security.Cryptography;
 
 namespace VaultX.API.Controllers
 {
@@ -13,12 +15,15 @@ namespace VaultX.API.Controllers
     public class DocumentController : ControllerBase
     {
         private readonly IDocumentService _documentService;
+        private readonly IEncryptionService _encryptionService;
 
-        public DocumentController(IDocumentService documentService)
+        public DocumentController(
+       IDocumentService documentService,
+       IEncryptionService encryptionService)
         {
             _documentService = documentService;
+            _encryptionService = encryptionService;
         }
-
         // =========================================================
         // CREATE DOCUMENT
         // POST: api/Document
@@ -76,8 +81,7 @@ namespace VaultX.API.Controllers
 
             var uploadsFolder = Path.Combine(
                 Directory.GetCurrentDirectory(),
-                "wwwroot",
-                "uploads");
+                "PrivateUploads");
 
             if (!Directory.Exists(uploadsFolder))
             {
@@ -93,18 +97,35 @@ namespace VaultX.API.Controllers
                 uploadsFolder,
                 storedFileName);
 
-            using (var stream =
-                new FileStream(fullPath, FileMode.Create))
-            {
-                await file.CopyToAsync(stream);
-            }
+            using var memoryStream =
+          new MemoryStream();
+
+            await file.CopyToAsync(
+                memoryStream);
+
+            byte[] originalBytes =
+                memoryStream.ToArray();
+            byte[] hashBytes =
+    SHA256.HashData(originalBytes);
+
+            string integrityHash =
+                Convert.ToHexString(hashBytes)
+                    .ToLowerInvariant();
+
+            byte[] encryptedBytes =
+                _encryptionService.EncryptBytes(originalBytes);
+
+            await System.IO.File.WriteAllBytesAsync(
+                fullPath,
+                encryptedBytes);
 
             var request = new CreateDocumentRequestDto
             {
                 FolderId = folderId,
                 FileName = documentName,
-                FilePath = $"uploads/{storedFileName}",
-                FileSize = file.Length
+                FilePath = storedFileName,
+                FileSize = file.Length,
+                IntegrityHash = integrityHash
             };
 
             var document =
@@ -226,7 +247,7 @@ namespace VaultX.API.Controllers
 
             var fullPath = Path.Combine(
                 Directory.GetCurrentDirectory(),
-                "wwwroot",
+                "PrivateUploads",
                 document.FilePath);
 
             if (!System.IO.File.Exists(fullPath))
@@ -236,13 +257,35 @@ namespace VaultX.API.Controllers
 
             var bytes =
                 await System.IO.File.ReadAllBytesAsync(fullPath);
+            byte[] decryptedBytes =
+    _encryptionService
+        .DecryptBytes(bytes);
+            byte[] currentHashBytes =
+    SHA256.HashData(decryptedBytes);
 
+            string currentHash =
+                Convert.ToHexString(currentHashBytes)
+                    .ToLowerInvariant();
+
+            if (!string.Equals(
+                currentHash,
+                document.IntegrityHash,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return StatusCode(
+                    StatusCodes.Status409Conflict,
+                    new
+                    {
+                        message =
+                            "File integrity verification failed. The stored file may have been altered."
+                    });
+            }
             var contentType =
                 GetContentType(document.FileName);
 
             return File(
-                bytes,
-                contentType);
+           decryptedBytes,
+           contentType);
         }
 
         // =========================================================
@@ -270,25 +313,45 @@ namespace VaultX.API.Controllers
             }
 
             var fullPath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "wwwroot",
-                document.FilePath);
+               Directory.GetCurrentDirectory(),
+               "PrivateUploads",
+               document.FilePath);
 
             if (!System.IO.File.Exists(fullPath))
             {
                 return NotFound("Physical file not found.");
             }
 
-            var bytes =
-                await System.IO.File.ReadAllBytesAsync(fullPath);
+            byte[] encryptedBytes =
+    await System.IO.File
+        .ReadAllBytesAsync(fullPath);
+            byte[] decryptedBytes =
+    _encryptionService
+        .DecryptBytes(encryptedBytes);
+            byte[] currentHashBytes =
+                SHA256.HashData(decryptedBytes);
 
-            var contentType =
-                GetContentType(document.FileName);
+            string currentHash =
+                Convert.ToHexString(currentHashBytes)
+                    .ToLowerInvariant();
 
+            if (!string.Equals(
+                currentHash,
+                document.IntegrityHash,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return StatusCode(
+                    StatusCodes.Status409Conflict,
+                    new
+                    {
+                        message =
+                            "File integrity verification failed. The stored file may have been altered."
+                    });
+            }
             return File(
-                bytes,
-                contentType,
-                document.FileName);
+      decryptedBytes,
+      "application/octet-stream",
+      document.FileName);
         }
         // =========================================================
         // UPDATE DOCUMENT
@@ -334,6 +397,18 @@ namespace VaultX.API.Controllers
                 return Unauthorized();
             }
 
+            // Get document first so we know its physical file path
+            var document =
+                await _documentService.GetDocumentByIdAsync(
+                    id,
+                    userId.Value);
+
+            if (document == null)
+            {
+                return NotFound();
+            }
+
+            // Delete database record
             var deleted =
                 await _documentService.DeleteDocumentAsync(
                     id,
@@ -344,33 +419,50 @@ namespace VaultX.API.Controllers
                 return NotFound();
             }
 
+            // Delete physical encrypted file
+            var fullPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "PrivateUploads",
+                document.FilePath);
+
+            if (System.IO.File.Exists(fullPath))
+            {
+                System.IO.File.Delete(fullPath);
+            }
+
             return NoContent();
         }
-
+        // =========================================================
+        // GET FILE CONTENT TYPE
+        // =========================================================
         private string GetContentType(string fileName)
         {
             var extension =
-                Path.GetExtension(fileName).ToLower();
+                Path.GetExtension(fileName)
+                    .ToLowerInvariant();
 
             return extension switch
             {
-                ".pdf" => "application/pdf",
+                ".pdf" =>
+                    "application/pdf",
 
-                ".png" => "image/png",
+                ".png" =>
+                    "image/png",
 
-                ".jpg" or ".jpeg"
-                    => "image/jpeg",
+                ".jpg" or ".jpeg" =>
+                    "image/jpeg",
 
-                ".txt"
-                    => "text/plain",
+                ".txt" =>
+                    "text/plain",
 
-                ".doc"
-                    => "application/msword",
+                ".doc" =>
+                    "application/msword",
 
-                ".docx"
-                    => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                ".docx" =>
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 
-                _ => "application/octet-stream"
+                _ =>
+                    "application/octet-stream"
             };
         }
         // =========================================================

@@ -15,6 +15,10 @@ namespace VaultX.API.Models
         public string FilePath { get; set; } = string.Empty;
 
         public long FileSize { get; set; }
+        [Required]
+        [MaxLength(64)]
+        public string IntegrityHash { get; set; }
+    = string.Empty;
 
         public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
 

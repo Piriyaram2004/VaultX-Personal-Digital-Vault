@@ -221,5 +221,42 @@ namespace VaultX.API.Controllers
                     savedPath
             });
         }
+        [HttpDelete]
+        public async Task<IActionResult> DeleteAccount()
+        {
+            string? userIdValue =
+                User.FindFirstValue(
+                    ClaimTypes.NameIdentifier);
+
+            if (!Guid.TryParse(
+                userIdValue,
+                out Guid userId))
+            {
+                return Unauthorized(new
+                {
+                    message =
+                        "Invalid or missing user identity."
+                });
+            }
+
+            var deleted =
+                await _profileService
+                    .DeleteAccountAsync(userId);
+
+            if (!deleted)
+            {
+                return NotFound(new
+                {
+                    message =
+                        "User account not found."
+                });
+            }
+
+            return Ok(new
+            {
+                message =
+                    "Account deleted successfully."
+            });
+        }
     }
 }

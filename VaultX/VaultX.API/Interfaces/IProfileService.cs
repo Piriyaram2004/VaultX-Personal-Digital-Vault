@@ -17,5 +17,7 @@ namespace VaultX.API.Interfaces
         Task<string?> UpdateProfileImageAsync(
     Guid userId,
     string imagePath);
+
+        Task<bool> DeleteAccountAsync(Guid userId);
     }
 }

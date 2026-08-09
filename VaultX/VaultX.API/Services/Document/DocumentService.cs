@@ -35,6 +35,7 @@ namespace VaultX.API.Services.Document
                 FileName = request.FileName,
                 FilePath = request.FilePath,
                 FileSize = request.FileSize,
+                IntegrityHash = request.IntegrityHash,
                 FolderId = request.FolderId
             };
 
@@ -106,6 +107,7 @@ namespace VaultX.API.Services.Document
                     FileName = document.FileName,
                     FilePath = document.FilePath,
                     FileSize = document.FileSize,
+                    IntegrityHash = document.IntegrityHash,
                     UploadedAt = document.UploadedAt
                 })
                 .FirstOrDefaultAsync();

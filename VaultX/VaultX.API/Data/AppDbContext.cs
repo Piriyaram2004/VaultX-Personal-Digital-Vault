@@ -19,10 +19,25 @@ namespace VaultX.API.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            // User -> Password Credentials
             modelBuilder.Entity<PasswordCredential>()
                 .HasOne(pc => pc.User)
                 .WithMany(u => u.PasswordCredentials)
                 .HasForeignKey(pc => pc.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // User -> Folders
+            modelBuilder.Entity<Folder>()
+                .HasOne(f => f.User)
+                .WithMany()
+                .HasForeignKey(f => f.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Folder -> Documents
+            modelBuilder.Entity<Document>()
+                .HasOne(d => d.Folder)
+                .WithMany(f => f.Documents)
+                .HasForeignKey(d => d.FolderId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

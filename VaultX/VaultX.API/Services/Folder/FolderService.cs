@@ -35,23 +35,45 @@ namespace VaultX.API.Services.Folder
             };
         }
 
-        public async Task<bool> DeleteFolderAsync(Guid id, Guid userId)
+        public async Task<bool> DeleteFolderAsync(
+           Guid id,
+           Guid userId)
         {
+            // Get the folder together with all documents inside it
             var folder = await _context.Folders
-    .FirstOrDefaultAsync(folder => folder.Id == id && folder.UserId == userId);
+                .Include(folder => folder.Documents)
+                .FirstOrDefaultAsync(folder =>
+                    folder.Id == id &&
+                    folder.UserId == userId);
 
             if (folder == null)
             {
                 return false;
             }
 
+            // Delete every physical encrypted document
+            // stored inside PrivateUploads
+            foreach (var document in folder.Documents)
+            {
+                var fullPath = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "PrivateUploads",
+                    document.FilePath);
+
+                if (System.IO.File.Exists(fullPath))
+                {
+                    System.IO.File.Delete(fullPath);
+                }
+            }
+
+            // Delete folder from database.
+            // Related document records are cascade deleted.
             _context.Folders.Remove(folder);
 
             await _context.SaveChangesAsync();
 
             return true;
         }
-
         public  async Task<FolderResponseDto?> GetFolderByIdAsync(Guid id, Guid userId)
         {
             var folder = await _context.Folders

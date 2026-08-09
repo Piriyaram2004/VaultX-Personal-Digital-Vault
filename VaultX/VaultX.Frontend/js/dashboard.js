@@ -997,5 +997,130 @@ const token =
             }
         );
     }
+    // ===============================================
+// GLOBAL AUTO LOGOUT
+// ===============================================
+
+(function () {
+
+    const SETTINGS_KEY =
+        "vaultxSettings";
+
+    let logoutTimer = null;
+
+    function getAutoLogoutMinutes() {
+
+        try {
+
+            const savedSettings =
+                JSON.parse(
+                    localStorage.getItem(
+                        SETTINGS_KEY
+                    ) || "{}"
+                );
+
+            const minutes =
+                Number(
+                    savedSettings.autoLogout || 15
+                );
+
+            if (
+                Number.isNaN(minutes) ||
+                minutes <= 0
+            ) {
+                return 15;
+            }
+
+            return minutes;
+
+        } catch (error) {
+
+            console.error(
+                "Unable to read auto logout setting:",
+                error
+            );
+
+            return 15;
+        }
+    }
+
+
+    function logoutUser() {
+
+        // Remove authentication token
+        localStorage.removeItem(
+            "vaultxToken"
+        );
+
+        // Remove current-user data
+        localStorage.removeItem(
+            "vaultxCurrentUser"
+        );
+
+        sessionStorage.removeItem(
+            "vaultxLoggedInUser"
+        );
+
+        // Redirect to login
+        window.location.href =
+            "login.html";
+    }
+
+
+    function startAutoLogoutTimer() {
+
+        clearTimeout(
+            logoutTimer
+        );
+
+        const minutes =
+            getAutoLogoutMinutes();
+
+        logoutTimer =
+            setTimeout(
+                logoutUser,
+                minutes * 60 * 1000
+            );
+    }
+
+
+    function resetAutoLogoutTimer() {
+
+        startAutoLogoutTimer();
+    }
+
+
+    const activityEvents = [
+        "mousedown",
+        "keydown",
+        "scroll",
+        "touchstart"
+    ];
+
+
+    activityEvents.forEach(
+        function (eventName) {
+
+            document.addEventListener(
+                eventName,
+                resetAutoLogoutTimer,
+                { passive: true }
+            );
+        }
+    );
+
+
+    // Allow settings.js to restart timer
+    window.VaultXSessionTimer = {
+
+        restart:
+            startAutoLogoutTimer
+
+    };
+
+
+    startAutoLogoutTimer();
+
+})();
 
 });

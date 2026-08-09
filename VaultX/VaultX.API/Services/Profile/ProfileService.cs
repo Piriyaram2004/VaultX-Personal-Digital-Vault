@@ -132,5 +132,21 @@ namespace VaultX.API.Services.Profile
 
             return user.ProfileImagePath;
         }
+        public async Task<bool> DeleteAccountAsync(Guid userId)
+        {
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            _context.Users.Remove(user);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

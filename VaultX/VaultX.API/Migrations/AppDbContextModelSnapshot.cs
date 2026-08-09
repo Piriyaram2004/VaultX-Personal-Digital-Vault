@@ -43,6 +43,11 @@ namespace VaultX.API.Migrations
                     b.Property<Guid>("FolderId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("IntegrityHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<DateTime>("UploadedAt")
                         .HasColumnType("datetime2");
 

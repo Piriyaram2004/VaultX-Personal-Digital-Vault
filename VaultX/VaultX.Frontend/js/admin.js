@@ -1,104 +1,536 @@
 // ======================================
-// GET ELEMENTS
+// API CONFIG
 // ======================================
 
-var adminSearch =
+const ADMIN_API =
+    "https://localhost:7241/api/admin/users";
+
+const token =
+    localStorage.getItem("vaultxToken");
+
+
+// ======================================
+// ELEMENTS
+// ======================================
+
+const adminSearch =
     document.getElementById("adminSearch");
 
-var userStatusFilter =
+const userStatusFilter =
     document.getElementById("userStatusFilter");
 
-var userTableBody =
+const userTableBody =
     document.getElementById("userTableBody");
 
-var emptyUserMessage =
+const emptyUserMessage =
     document.getElementById("emptyUserMessage");
 
-var totalUsers =
+const totalUsers =
     document.getElementById("totalUsers");
 
-var addUserButton =
-    document.getElementById("addUserButton");
+const totalDocuments =
+    document.getElementById("totalDocuments");
 
-var activityPeriod =
-    document.getElementById("activityPeriod");
+const activeUsers =
+    document.getElementById("activeUsers");
+
+const activeUsersPercent =
+    document.getElementById("activeUsersPercent");
+
+const adminName =
+    document.getElementById("adminName");
+const adminAvatar =
+    document.getElementById("adminAvatar");
+
 
 
 // ======================================
-// UPDATE USER COUNT
+// AUTH CHECK
+// ======================================
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
+
+// ======================================
+// LOAD USERS
+// ======================================
+
+async function loadUsers() {
+
+    try {
+
+        const response =
+            await fetch(
+                ADMIN_API,
+                {
+                    headers: {
+                        Authorization:
+                            "Bearer " + token
+                    }
+                }
+            );
+
+        if (response.status === 401 ||
+            response.status === 403) {
+
+            alert(
+                "You are not authorized to access the admin area."
+            );
+
+            window.location.href =
+                "dashboard.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load users."
+            );
+        }
+
+        const users =
+            await response.json();
+
+        renderUsers(users);
+
+    } catch (error) {
+
+        console.error(
+            "Admin users load error:",
+            error
+        );
+
+        alert(
+            "Unable to load users from server."
+        );
+    }
+}
+
+
+// ======================================
+// RENDER USERS
+// ======================================
+
+function renderUsers(users) {
+
+    userTableBody.innerHTML = "";
+
+    users.forEach(function (user) {
+
+        const fullName =
+            (
+                (user.firstName || "") +
+                " " +
+                (user.lastName || "")
+            ).trim();
+
+        const row =
+            document.createElement("tr");
+
+        row.className = "user-row";
+
+        row.dataset.id =
+            user.id;
+
+        row.dataset.name =
+            fullName.toLowerCase();
+
+        row.dataset.status =
+            user.isActive
+                ? "active"
+                : "blocked";
+
+        const initials =
+            getInitials(fullName);
+
+        const joinedDate =
+            new Date(
+                user.createdAt
+            ).toLocaleDateString();
+
+        row.innerHTML = `
+            <td>
+                <div class="admin-user-cell">
+                    <div class="table-user-avatar">
+                        ${initials}
+                    </div>
+
+                    <div>
+                        <strong>${fullName}</strong>
+                        <span>${user.email}</span>
+                    </div>
+                </div>
+            </td>
+
+            <td>
+                ${user.role}
+            </td>
+
+<td>
+    ${user.documentCount ?? 0}
+</td>
+
+            <td>
+                ${joinedDate}
+            </td>
+
+            <td>
+                <span class="user-status
+                ${
+                    user.isActive
+                        ? "active-user-status"
+                        : "blocked-user-status"
+                }">
+                    ${
+                        user.isActive
+                            ? "Active"
+                            : "Blocked"
+                    }
+                </span>
+            </td>
+
+            <td>
+                <div class="admin-actions">
+
+                    <button
+                        type="button"
+                        class="admin-action-button view-user-button"
+                        title="View">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-action-button block-user-button"
+                        title="${
+                            user.isActive
+                                ? "Block"
+                                : "Unblock"
+                        }">
+
+                        <i class="fa-solid
+                        ${
+                            user.isActive
+                                ? "fa-ban"
+                                : "fa-unlock"
+                        }">
+                        </i>
+
+                    </button>
+
+                </div>
+            </td>
+        `;
+
+        userTableBody.appendChild(
+            row
+        );
+     
+    });
+
+    // Calculate total documents from all users
+    let documentTotal = 0;
+
+    users.forEach(function (user) {
+        documentTotal += user.documentCount || 0;
+    });
+
+    if (totalDocuments) {
+        totalDocuments.innerText = documentTotal;
+    }
+
+    updateUserCount();
+
+    filterUsers();
+}
+
+
+// ======================================
+// USER COUNT
 // ======================================
 
 function updateUserCount() {
 
-    var userRows =
+    const rows =
         document.querySelectorAll(".user-row");
 
     if (totalUsers) {
-        totalUsers.innerText = userRows.length;
+        totalUsers.innerText = rows.length;
     }
 
+    let activeCount = 0;
+
+    rows.forEach(function (row) {
+        if (row.dataset.status === "active") {
+            activeCount++;
+        }
+    });
+
+    if (activeUsers) {
+        activeUsers.innerText = activeCount;
+    }
+    if (activeUsersPercent) {
+    const percentage =
+        rows.length === 0
+            ? 0
+            : Math.round(
+                (activeCount / rows.length) * 100
+            );
+
+    activeUsersPercent.innerText =
+        percentage + "% active";
+}
 }
 
 
 // ======================================
-// SEARCH AND FILTER USERS
+// SEARCH / FILTER
 // ======================================
 
 function filterUsers() {
 
-    var searchValue =
-        adminSearch.value.toLowerCase();
+    const searchValue =
+        adminSearch
+            ? adminSearch.value
+                .trim()
+                .toLowerCase()
+            : "";
 
-    var selectedStatus =
-        userStatusFilter.value;
+    const selectedStatus =
+        userStatusFilter
+            ? userStatusFilter.value
+            : "all";
 
-    var userRows =
-        document.querySelectorAll(".user-row");
+    const userRows =
+        document.querySelectorAll(
+            ".user-row"
+        );
 
-    var visibleUsers = 0;
+    let visibleUsers = 0;
 
-    userRows.forEach(function (row) {
+    userRows.forEach(
+        function (row) {
 
-        var userName =
-            row.getAttribute("data-name").toLowerCase();
+            const name =
+                row.dataset.name || "";
 
-        var userStatus =
-            row.getAttribute("data-status");
+            const status =
+                row.dataset.status || "";
 
-        var matchesSearch =
-            userName.includes(searchValue);
+            const emailElement =
+                row.querySelector(
+                    ".admin-user-cell span"
+                );
 
-        var matchesStatus =
-            selectedStatus === "all" ||
-            userStatus === selectedStatus;
+            const email =
+                emailElement
+                    ? emailElement
+                        .innerText
+                        .toLowerCase()
+                    : "";
 
-        if (matchesSearch && matchesStatus) {
+            const matchesSearch =
+                name.includes(
+                    searchValue
+                ) ||
+                email.includes(
+                    searchValue
+                );
 
-            row.style.display = "table-row";
+            const matchesStatus =
+                selectedStatus === "all" ||
+                status ===
+                    selectedStatus;
 
-            visibleUsers++;
+            const visible =
+                matchesSearch &&
+                matchesStatus;
 
-        } else {
+            row.style.display =
+                visible
+                    ? "table-row"
+                    : "none";
 
-            row.style.display = "none";
-
+            if (visible) {
+                visibleUsers++;
+            }
         }
+    );
 
-    });
+    if (emptyUserMessage) {
 
-
-    if (visibleUsers === 0) {
-
-        emptyUserMessage.style.display = "block";
-
-    } else {
-
-        emptyUserMessage.style.display = "none";
-
+        emptyUserMessage.style.display =
+            visibleUsers === 0
+                ? "block"
+                : "none";
     }
-
 }
 
+
+// ======================================
+// VIEW / BLOCK USER
+// ======================================
+
+document.addEventListener(
+    "click",
+    async function (event) {
+
+        const button =
+            event.target.closest(
+                ".admin-action-button"
+            );
+
+        if (!button) {
+            return;
+        }
+
+        const row =
+            button.closest(
+                ".user-row"
+            );
+
+        if (!row) {
+            return;
+        }
+
+        const userId =
+            row.dataset.id;
+
+        const nameElement =
+            row.querySelector(
+                ".admin-user-cell strong"
+            );
+
+        const emailElement =
+            row.querySelector(
+                ".admin-user-cell span"
+            );
+
+        const userName =
+            nameElement
+                ? nameElement.innerText
+                : "";
+
+        const userEmail =
+            emailElement
+                ? emailElement.innerText
+                : "";
+
+
+        // VIEW USER
+
+        if (
+            button.classList.contains(
+                "view-user-button"
+            )
+        ) {
+
+            alert(
+                "User Name: " +
+                userName +
+                "\nEmail: " +
+                userEmail +
+                "\nStatus: " +
+                row.dataset.status
+            );
+
+            return;
+        }
+
+
+        // BLOCK / UNBLOCK
+
+        if (
+            button.classList.contains(
+                "block-user-button"
+            )
+        ) {
+
+            const currentlyActive =
+                row.dataset.status ===
+                "active";
+
+            const newActiveStatus =
+                !currentlyActive;
+
+            const confirmed =
+                confirm(
+                    newActiveStatus
+                        ? "Activate " +
+                          userName +
+                          "?"
+                        : "Deactivate " +
+                          userName +
+                          "?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${ADMIN_API}/${userId}/status`,
+                        {
+                            method: "PATCH",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    "Bearer " +
+                                    token
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    isActive:
+                                        newActiveStatus
+                                })
+                        }
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to update user status."
+                    );
+                }
+
+                await loadUsers();
+
+                alert(
+                    newActiveStatus
+                        ? "User activated successfully."
+                        : "User deactivated successfully."
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Status update error:",
+                    error
+                );
+
+                alert(
+                    "Unable to update user status."
+                );
+            }
+        }
+    }
+);
+
+
+// ======================================
+// SEARCH EVENTS
+// ======================================
 
 if (adminSearch) {
 
@@ -106,9 +538,7 @@ if (adminSearch) {
         "input",
         filterUsers
     );
-
 }
-
 
 if (userStatusFilter) {
 
@@ -116,450 +546,76 @@ if (userStatusFilter) {
         "change",
         filterUsers
     );
-
 }
 
 
-// ======================================
-// VIEW USER
-// ======================================
-
-document.addEventListener("click", function (event) {
-
-    var actionButton =
-        event.target.closest(".admin-action-button");
-
-    if (!actionButton) {
-        return;
-    }
-
-    var userRow =
-        actionButton.closest(".user-row");
-
-    if (!userRow) {
-        return;
-    }
-
-    var userNameElement =
-        userRow.querySelector(
-            ".admin-user-cell strong"
-        );
-
-    var userEmailElement =
-        userRow.querySelector(
-            ".admin-user-cell span"
-        );
-
-    var userName =
-        userNameElement.innerText;
-
-    var userEmail =
-        userEmailElement.innerText;
-
-
-    // ======================================
-    // VIEW USER DETAILS
-    // ======================================
-
-    if (
-        actionButton.classList.contains(
-            "view-user-button"
-        )
-    ) {
-
-        var userStatus =
-            userRow.getAttribute("data-status");
-
-        alert(
-            "User Name: " + userName +
-            "\nEmail: " + userEmail +
-            "\nStatus: " + userStatus
-        );
-
-    }
-
-
-    // ======================================
-    // BLOCK OR UNBLOCK USER
-    // ======================================
-
-    if (
-        actionButton.classList.contains(
-            "block-user-button"
-        )
-    ) {
-
-        var currentStatus =
-            userRow.getAttribute("data-status");
-
-        var statusBadge =
-            userRow.querySelector(".user-status");
-
-        var buttonIcon =
-            actionButton.querySelector("i");
-
-
-        // Block user
-
-        if (currentStatus === "active") {
-
-            var confirmBlock =
-                confirm(
-                    "Are you sure you want to block " +
-                    userName +
-                    "?"
-                );
-
-            if (!confirmBlock) {
-                return;
-            }
-
-            userRow.setAttribute(
-                "data-status",
-                "blocked"
-            );
-
-            statusBadge.innerText =
-                "Blocked";
-
-            statusBadge.classList.remove(
-                "active-user-status"
-            );
-
-            statusBadge.classList.add(
-                "blocked-user-status"
-            );
-
-            buttonIcon.classList.remove(
-                "fa-ban"
-            );
-
-            buttonIcon.classList.add(
-                "fa-unlock"
-            );
-
-            actionButton.title =
-                "Unblock";
-
-            alert(
-                userName +
-                " has been blocked."
-            );
-
-        }
-
-        // Unblock user
-
-        else {
-
-            var confirmUnblock =
-                confirm(
-                    "Are you sure you want to unblock " +
-                    userName +
-                    "?"
-                );
-
-            if (!confirmUnblock) {
-                return;
-            }
-
-            userRow.setAttribute(
-                "data-status",
-                "active"
-            );
-
-            statusBadge.innerText =
-                "Active";
-
-            statusBadge.classList.remove(
-                "blocked-user-status"
-            );
-
-            statusBadge.classList.add(
-                "active-user-status"
-            );
-
-            buttonIcon.classList.remove(
-                "fa-unlock"
-            );
-
-            buttonIcon.classList.add(
-                "fa-ban"
-            );
-
-            actionButton.title =
-                "Block";
-
-            alert(
-                userName +
-                " has been unblocked."
-            );
-
-        }
-
-        filterUsers();
-
-    }
-
-
-    // ======================================
-    // DELETE USER
-    // ======================================
-
-    if (
-        actionButton.classList.contains(
-            "delete-user-button"
-        )
-    ) {
-
-        var confirmDelete =
-            confirm(
-                "Are you sure you want to delete " +
-                userName +
-                "?"
-            );
-
-        if (!confirmDelete) {
-            return;
-        }
-
-        userRow.remove();
-
-        updateUserCount();
-
-        filterUsers();
-
-        alert(
-            userName +
-            " has been deleted."
-        );
-
-    }
-
-});
-
 
 // ======================================
-// ADD USER - FRONTEND DEMO
-// ======================================
-
-if (addUserButton) {
-
-    addUserButton.addEventListener(
-        "click",
-        function () {
-
-            var newUserName =
-                prompt("Enter user name:");
-
-            if (
-                newUserName === null ||
-                newUserName.trim() === ""
-            ) {
-                return;
-            }
-
-            var newUserEmail =
-                prompt("Enter user email:");
-
-            if (
-                newUserEmail === null ||
-                newUserEmail.trim() === ""
-            ) {
-                return;
-            }
-
-            var initials =
-                getInitials(newUserName);
-
-            var newRow =
-                document.createElement("tr");
-
-            newRow.className =
-                "user-row";
-
-            newRow.setAttribute(
-                "data-name",
-                newUserName
-            );
-
-            newRow.setAttribute(
-                "data-status",
-                "active"
-            );
-
-            newRow.innerHTML = `
-                <td>
-                    <div class="admin-user-cell">
-
-                        <div class="table-user-avatar">
-                            ${initials}
-                        </div>
-
-                        <div>
-                            <strong>${newUserName}</strong>
-                            <span>${newUserEmail}</span>
-                        </div>
-
-                    </div>
-                </td>
-
-                <td>
-                    Standard User
-                </td>
-
-                <td>
-                    0
-                </td>
-
-                <td>
-                    ${getCurrentDate()}
-                </td>
-
-                <td>
-                    <span class="user-status active-user-status">
-                        Active
-                    </span>
-                </td>
-
-                <td>
-                    <div class="admin-actions">
-
-                        <button
-                            type="button"
-                            class="admin-action-button view-user-button"
-                            title="View">
-
-                            <i class="fa-regular fa-eye"></i>
-
-                        </button>
-
-                        <button
-                            type="button"
-                            class="admin-action-button block-user-button"
-                            title="Block">
-
-                            <i class="fa-solid fa-ban"></i>
-
-                        </button>
-
-                        <button
-                            type="button"
-                            class="admin-action-button delete-user-button"
-                            title="Delete">
-
-                            <i class="fa-regular fa-trash-can"></i>
-
-                        </button>
-
-                    </div>
-                </td>
-            `;
-
-            userTableBody.prepend(newRow);
-
-            updateUserCount();
-
-            filterUsers();
-
-            alert(
-                "User added successfully!"
-            );
-
-        }
-    );
-
-}
-
-
-// ======================================
-// GET INITIALS
+// INITIALS
 // ======================================
 
 function getInitials(name) {
 
-    var words =
-        name.trim().split(" ");
+    const parts =
+        name
+            .trim()
+            .split(/\s+/);
 
-    var initials = "";
+    let initials = "";
 
-    words.forEach(function (word) {
+    parts.forEach(
+        function (part) {
 
-        if (word.length > 0) {
-
-            initials +=
-                word.charAt(0).toUpperCase();
-
-        }
-
-    });
-
-    return initials.substring(0, 2);
-
-}
-
-
-// ======================================
-// GET CURRENT DATE
-// ======================================
-
-function getCurrentDate() {
-
-    var today = new Date();
-
-    var day = today.getDate();
-
-    var months = [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec"
-    ];
-
-    var month =
-        months[today.getMonth()];
-
-    var year =
-        today.getFullYear();
-
-    return day + " " + month + " " + year;
-
-}
-
-
-// ======================================
-// ACTIVITY PERIOD DEMO
-// ======================================
-
-if (activityPeriod) {
-
-    activityPeriod.addEventListener(
-        "change",
-        function () {
-
-            alert(
-                "Activity period changed to " +
-                activityPeriod.options[
-                    activityPeriod.selectedIndex
-                ].text
-            );
-
+            if (part.length > 0) {
+                initials +=
+                    part
+                        .charAt(0)
+                        .toUpperCase();
+            }
         }
     );
 
+    return initials
+        .substring(0, 2) ||
+        "U";
 }
 
+function loadAdminIdentity() {
 
+    const savedUser =
+        localStorage.getItem(
+            "vaultxCurrentUser"
+        );
+
+    if (!savedUser) {
+        return;
+    }
+
+    try {
+
+        const user =
+            JSON.parse(savedUser);
+
+        if (adminName) {
+            adminName.innerText =
+                user.name || "Administrator";
+        }
+
+        if (adminAvatar) {
+            adminAvatar.innerText =
+                user.initials || "AD";
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load admin identity:",
+            error
+        );
+    }
+}
 // ======================================
 // PAGE LOAD
 // ======================================
-
-updateUserCount();
+loadAdminIdentity();
+loadUsers();

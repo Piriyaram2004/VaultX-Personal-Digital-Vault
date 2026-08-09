@@ -1118,3 +1118,89 @@ body.dark-mode .folder-card {
     backdrop-filter: blur(22px) !important;
     -webkit-backdrop-filter: blur(22px) !important;
 }
+/* =========================================================
+   VAULTX UNIFIED DARK THEME - FOLDERS
+========================================================= */
+
+body.dark-mode .folder-summary-card,
+body.dark-mode .folder-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 39, 72, 0.97),
+            rgba(17, 30, 57, 0.97)
+        ) !important;
+
+    border:
+        1px solid rgba(99, 102, 241, 0.20) !important;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* Folder Hover */
+
+body.dark-mode .folder-card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+body.dark-mode .folder-card:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(56, 189, 248, 0.42) !important;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.30),
+        0 0 24px rgba(56, 189, 248, 0.08) !important;
+}
+
+
+/* Folder Toolbar */
+
+body.dark-mode .folder-toolbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Folder Sort Dropdown */
+
+body.dark-mode .folder-toolbar select {
+    background:
+        rgba(18, 34, 64, 0.95) !important;
+
+    border:
+        1px solid rgba(99, 102, 241, 0.25) !important;
+
+    color: #f8fafc !important;
+}
+
+body.dark-mode .folder-toolbar select option {
+    background: #101c36 !important;
+    color: #ffffff !important;
+}
+
+
+/* Folder Text */
+
+body.dark-mode .folder-card h3,
+body.dark-mode .folder-summary-card h2 {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .folder-card p,
+body.dark-mode .folder-card span,
+body.dark-mode .folder-summary-card p,
+body.dark-mode .folder-summary-card span {
+    color: #9fb0c9 !important;
+}

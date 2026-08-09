@@ -11,11 +11,10 @@
     <title>VaultX | Admin Dashboard</title>
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/admin.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/admin.css">
     <!-- Google Font -->
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -75,25 +74,8 @@
 
                 </a>
 
-                <a
-                    href="#systemActivity"
-                    class="menu-link">
+     
 
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-
-                    <span>System Activity</span>
-
-                </a>
-
-                <a
-                    href="#"
-                    class="menu-link">
-
-                    <i class="fa-solid fa-gear"></i>
-
-                    <span>Settings</span>
-
-                </a>
 
             </nav>
 
@@ -141,29 +123,25 @@
 
                 <div class="topbar-right">
 
-                    <button
-                        type="button"
-                        class="notification-button">
-
-                        <i class="fa-regular fa-bell"></i>
-
-                        <span class="notification-dot"></span>
-
-                    </button>
+                  
 
                     <div class="user-info">
 
-                        <div class="user-avatar admin-avatar">
-                            AD
-                        </div>
+                    <div
+    class="user-avatar admin-avatar"
+    id="adminAvatar">
+    AD
+</div>
 
-                        <div class="user-details">
+<div class="user-details">
 
-                            <strong>Admin User</strong>
+    <strong id="adminName">
+        Administrator
+    </strong>
 
-                            <span>Administrator</span>
+    <span>Administrator</span>
 
-                        </div>
+</div>
 
                     </div>
 
@@ -191,16 +169,7 @@
 
                     </div>
 
-                    <button
-                        type="button"
-                        class="primary-button"
-                        id="addUserButton">
-
-                        <i class="fa-solid fa-user-plus"></i>
-
-                        Add User
-
-                    </button>
+ 
 
                 </div>
 
@@ -221,42 +190,16 @@
 
                         <div>
 
-                            <p>Total Users</p>
+          <p>Total Users</p>
 
-                            <h2 id="totalUsers">
-                                128
-                            </h2>
-
-                            <span>
-                                12 new this month
-                            </span>
-
+<h2 id="totalUsers">
+    0
+</h2>
                         </div>
 
                     </div>
 
 
-                    <div class="admin-summary-card">
-
-                        <div class="admin-summary-icon blue-admin-icon">
-
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Total Uploads</p>
-
-                            <h2>1,842</h2>
-
-                            <span>
-                                126 this month
-                            </span>
-
-                        </div>
-
-                    </div>
 
 
                     <div class="admin-summary-card">
@@ -269,13 +212,13 @@
 
                         <div>
 
-                            <p>Stored Files</p>
+                          <p>Total Documents</p>
 
-                            <h2>1,610</h2>
+<h2 id="totalDocuments">0</h2>
 
-                            <span>
-                                Protected documents
-                            </span>
+<span>
+    Stored documents
+</span>
 
                         </div>
 
@@ -292,14 +235,13 @@
 
                         <div>
 
-                            <p>Active Users</p>
+ <p>Active Users</p>
 
-                            <h2>112</h2>
+<h2 id="activeUsers">0</h2>
 
-                            <span>
-                                87.5% active
-                            </span>
-
+<span id="activeUsersPercent">
+    0% active
+</span>
                         </div>
 
                     </div>
@@ -310,271 +252,6 @@
                 <!-- ==============================
                      ADMIN CONTENT GRID
                 =============================== -->
-
-                <div class="admin-content-grid">
-
-                    <!-- User Activity -->
-                    <div
-                        class="admin-content-card activity-chart-card"
-                        id="systemActivity">
-
-                        <div class="admin-card-header">
-
-                            <div>
-
-                                <h2>User Activity</h2>
-
-                                <p>
-                                    Monthly login and upload activity
-                                </p>
-
-                            </div>
-
-                            <select id="activityPeriod">
-
-                                <option value="6">
-                                    Last 6 Months
-                                </option>
-
-                                <option value="12">
-                                    Last 12 Months
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <div class="activity-chart">
-
-                            <div class="chart-row">
-
-                                <span>Mar</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 45%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>45</strong>
-
-                            </div>
-
-
-                            <div class="chart-row">
-
-                                <span>Apr</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 58%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>58</strong>
-
-                            </div>
-
-
-                            <div class="chart-row">
-
-                                <span>May</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 70%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>70</strong>
-
-                            </div>
-
-
-                            <div class="chart-row">
-
-                                <span>Jun</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 76%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>76</strong>
-
-                            </div>
-
-
-                            <div class="chart-row">
-
-                                <span>Jul</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 88%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>88</strong>
-
-                            </div>
-
-
-                            <div class="chart-row">
-
-                                <span>Aug</span>
-
-                                <div class="chart-bar-background">
-
-                                    <div
-                                        class="chart-bar"
-                                        style="width: 94%;">
-                                    </div>
-
-                                </div>
-
-                                <strong>94</strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- System Status -->
-                    <div class="admin-content-card system-status-card">
-
-                        <div class="admin-card-header">
-
-                            <div>
-
-                                <h2>System Status</h2>
-
-                                <p>
-                                    Current application status
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="system-status-list">
-
-                            <div class="system-status-item">
-
-                                <div>
-
-                                    <span class="status-dot active-dot"></span>
-
-                                    <div>
-
-                                        <strong>Application Server</strong>
-
-                                        <p>Running normally</p>
-
-                                    </div>
-
-                                </div>
-
-                                <span class="status-badge active-status">
-                                    Active
-                                </span>
-
-                            </div>
-
-
-                            <div class="system-status-item">
-
-                                <div>
-
-                                    <span class="status-dot active-dot"></span>
-
-                                    <div>
-
-                                        <strong>Database Server</strong>
-
-                                        <p>Connection stable</p>
-
-                                    </div>
-
-                                </div>
-
-                                <span class="status-badge active-status">
-                                    Active
-                                </span>
-
-                            </div>
-
-
-                            <div class="system-status-item">
-
-                                <div>
-
-                                    <span class="status-dot warning-dot"></span>
-
-                                    <div>
-
-                                        <strong>Storage Usage</strong>
-
-                                        <p>72% capacity used</p>
-
-                                    </div>
-
-                                </div>
-
-                                <span class="status-badge warning-status">
-                                    Warning
-                                </span>
-
-                            </div>
-
-
-                            <div class="system-status-item">
-
-                                <div>
-
-                                    <span class="status-dot active-dot"></span>
-
-                                    <div>
-
-                                        <strong>Security Service</strong>
-
-                                        <p>Protection enabled</p>
-
-                                    </div>
-
-                                </div>
-
-                                <span class="status-badge active-status">
-                                    Active
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
 
 
                 <!-- ==============================
@@ -642,339 +319,7 @@
 
                             <tbody id="userTableBody">
 
-                                <!-- User 1 -->
-                                <tr
-                                    class="user-row"
-                                    data-name="John Doe"
-                                    data-status="active">
-
-                                    <td>
-
-                                        <div class="admin-user-cell">
-
-                                            <div class="table-user-avatar">
-                                                JD
-                                            </div>
-
-                                            <div>
-
-                                                <strong>John Doe</strong>
-
-                                                <span>
-                                                    john.doe@gmail.com
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-                                    <td>
-                                        Standard User
-                                    </td>
-
-                                    <td>
-                                        48
-                                    </td>
-
-                                    <td>
-                                        10 Apr 2026
-                                    </td>
-
-                                    <td>
-
-                                        <span class="user-status active-user-status">
-                                            Active
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <div class="admin-actions">
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button view-user-button"
-                                                title="View">
-
-                                                <i class="fa-regular fa-eye"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button block-user-button"
-                                                title="Block">
-
-                                                <i class="fa-solid fa-ban"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button delete-user-button"
-                                                title="Delete">
-
-                                                <i class="fa-regular fa-trash-can"></i>
-
-                                            </button>
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-
-                                <!-- User 2 -->
-                                <tr
-                                    class="user-row"
-                                    data-name="Sarah Smith"
-                                    data-status="active">
-
-                                    <td>
-
-                                        <div class="admin-user-cell">
-
-                                            <div class="table-user-avatar blue-avatar">
-                                                SS
-                                            </div>
-
-                                            <div>
-
-                                                <strong>Sarah Smith</strong>
-
-                                                <span>
-                                                    sarah@gmail.com
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-                                    <td>
-                                        Standard User
-                                    </td>
-
-                                    <td>
-                                        32
-                                    </td>
-
-                                    <td>
-                                        18 May 2026
-                                    </td>
-
-                                    <td>
-
-                                        <span class="user-status active-user-status">
-                                            Active
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <div class="admin-actions">
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button view-user-button">
-
-                                                <i class="fa-regular fa-eye"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button block-user-button">
-
-                                                <i class="fa-solid fa-ban"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button delete-user-button">
-
-                                                <i class="fa-regular fa-trash-can"></i>
-
-                                            </button>
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-
-                                <!-- User 3 -->
-                                <tr
-                                    class="user-row"
-                                    data-name="Michael Lee"
-                                    data-status="blocked">
-
-                                    <td>
-
-                                        <div class="admin-user-cell">
-
-                                            <div class="table-user-avatar orange-avatar">
-                                                ML
-                                            </div>
-
-                                            <div>
-
-                                                <strong>Michael Lee</strong>
-
-                                                <span>
-                                                    michael@gmail.com
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-                                    <td>
-                                        Standard User
-                                    </td>
-
-                                    <td>
-                                        15
-                                    </td>
-
-                                    <td>
-                                        02 Jun 2026
-                                    </td>
-
-                                    <td>
-
-                                        <span class="user-status blocked-user-status">
-                                            Blocked
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <div class="admin-actions">
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button view-user-button">
-
-                                                <i class="fa-regular fa-eye"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button block-user-button">
-
-                                                <i class="fa-solid fa-unlock"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button delete-user-button">
-
-                                                <i class="fa-regular fa-trash-can"></i>
-
-                                            </button>
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-
-                                <!-- User 4 -->
-                                <tr
-                                    class="user-row"
-                                    data-name="Nimal Kumar"
-                                    data-status="active">
-
-                                    <td>
-
-                                        <div class="admin-user-cell">
-
-                                            <div class="table-user-avatar green-avatar">
-                                                NK
-                                            </div>
-
-                                            <div>
-
-                                                <strong>Nimal Kumar</strong>
-
-                                                <span>
-                                                    nimal@gmail.com
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-                                    <td>
-                                        Standard User
-                                    </td>
-
-                                    <td>
-                                        27
-                                    </td>
-
-                                    <td>
-                                        15 Jul 2026
-                                    </td>
-
-                                    <td>
-
-                                        <span class="user-status active-user-status">
-                                            Active
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <div class="admin-actions">
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button view-user-button">
-
-                                                <i class="fa-regular fa-eye"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button block-user-button">
-
-                                                <i class="fa-solid fa-ban"></i>
-
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="admin-action-button delete-user-button">
-
-                                                <i class="fa-regular fa-trash-can"></i>
-
-                                            </button>
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
+                               
 
                             </tbody>
 
@@ -1029,7 +374,7 @@
 
     <script src="../js/dashboard.js"></script>
     <script src="../js/admin.js"></script>
-    <script src="../js/notifications.js"></script>
+
 
 </body>
 

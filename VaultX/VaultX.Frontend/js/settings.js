@@ -14,8 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const loginAlertToggle =
         document.getElementById("loginAlertToggle");
 
-    const twoFactorToggle =
-        document.getElementById("twoFactorToggle");
 
     const autoLogoutSelect =
         document.getElementById("autoLogout");
@@ -48,14 +46,12 @@ const confirmDeleteAccountButton =
     // Default Settings
     // ===============================================
 
-    const defaultSettings = {
-        darkMode: false,
-        notifications: true,
-        loginAlerts: true,
-        twoFactor: false,
-        autoLogout: "15"
-    };
-
+const defaultSettings = {
+    darkMode: false,
+    notifications: true,
+    loginAlerts: true,
+    autoLogout: "15"
+};
 
     // ===============================================
     // Common Notification Function
@@ -164,10 +160,7 @@ const confirmDeleteAccountButton =
                 settings.loginAlerts;
         }
 
-        if (twoFactorToggle) {
-            twoFactorToggle.checked =
-                settings.twoFactor;
-        }
+     
 
         if (autoLogoutSelect) {
             autoLogoutSelect.value =
@@ -290,40 +283,6 @@ const confirmDeleteAccountButton =
 
 
     // ===============================================
-    // Two-Factor Authentication Toggle
-    // ===============================================
-
-    if (twoFactorToggle) {
-
-        twoFactorToggle.addEventListener(
-            "change",
-            function () {
-
-                const settings =
-                    getSavedSettings();
-
-                settings.twoFactor =
-                    twoFactorToggle.checked;
-
-                saveSettings(settings);
-
-                addSettingsNotification(
-                    twoFactorToggle.checked
-                        ? "Two-Factor Authentication Enabled"
-                        : "Two-Factor Authentication Disabled",
-
-                    twoFactorToggle.checked
-                        ? "Extra account security has been enabled."
-                        : "Two-factor authentication has been disabled.",
-
-                    "security"
-                );
-            }
-        );
-    }
-
-
-    // ===============================================
     // Auto Logout Change
     // ===============================================
 
@@ -353,7 +312,9 @@ const confirmDeleteAccountButton =
                     "settings"
                 );
 
-                startAutoLogoutTimer();
+               if (window.VaultXSessionTimer) {
+    window.VaultXSessionTimer.restart();
+}
             }
         );
     }
@@ -386,10 +347,7 @@ const confirmDeleteAccountButton =
                             ? loginAlertToggle.checked
                             : true,
 
-                    twoFactor:
-                        twoFactorToggle
-                            ? twoFactorToggle.checked
-                            : false,
+
 
                     autoLogout:
                         autoLogoutSelect
@@ -477,148 +435,94 @@ if (confirmDeleteAccountButton) {
 
     confirmDeleteAccountButton.addEventListener(
         "click",
-        function () {
+        async function () {
 
-            localStorage.removeItem(
-                SETTINGS_KEY
-            );
+            const token =
+                localStorage.getItem(
+                    "vaultxToken"
+                );
 
-            localStorage.removeItem(
-                "vaultxCreatedFolders"
-            );
+            if (!token) {
 
-            localStorage.removeItem(
-                "vaultxCurrentUser"
-            );
+                VaultXToast.error(
+                    "Authentication token not found."
+                );
 
-            localStorage.removeItem(
-                "vaultxDocuments"
-            );
+                return;
+            }
 
-            localStorage.removeItem(
-                "vaultxCredentials"
-            );
+            confirmDeleteAccountButton.disabled =
+                true;
 
-            localStorage.removeItem(
-                "vaultxNotifications"
-            );
+            try {
 
-            localStorage.removeItem(
-                "vaultxRecentActivities"
-            );
+                const response =
+                    await fetch(
+                        "https://localhost:7241/api/Profile",
+                        {
+                            method: "DELETE",
 
-            localStorage.removeItem(
-                "vaultxDashboardStats"
-            );
+                            headers: {
+                                "Authorization":
+                                    "Bearer " + token
+                            }
+                        }
+                    );
 
-            sessionStorage.removeItem(
-                "vaultxLoggedInUser"
-            );
+                if (!response.ok) {
 
-            deleteAccountModal.classList.remove(
-                "active"
-            );
+                    const errorData =
+                        await response.json()
+                            .catch(() => ({}));
 
-            VaultXToast.success(
-                "Your account data has been deleted."
-            );
+                    throw new Error(
+                        errorData.message ||
+                        "Unable to delete account."
+                    );
+                }
 
-            setTimeout(
-                function () {
+                // Clear browser data only AFTER
+                // backend deletion succeeds
 
-                    window.location.href =
-                        "login.html";
+                localStorage.clear();
+                sessionStorage.clear();
 
-                },
-                1200
-            );
+                deleteAccountModal
+                    .classList
+                    .remove("active");
+
+                VaultXToast.success(
+                    "Your account has been permanently deleted."
+                );
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "login.html";
+
+                    },
+                    1200
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Delete account failed:",
+                    error
+                );
+
+                VaultXToast.error(
+                    error.message ||
+                    "Unable to delete account."
+                );
+
+                confirmDeleteAccountButton.disabled =
+                    false;
+            }
         }
     );
 }
 
-
-    // ===============================================
-    // Auto Logout
-    // ===============================================
-
-    let logoutTimer;
-
-
-    function startAutoLogoutTimer() {
-
-        clearTimeout(
-            logoutTimer
-        );
-
-        const savedSettings =
-            getSavedSettings();
-
-        const minutes =
-            Number(
-                savedSettings.autoLogout
-            );
-
-        if (
-            Number.isNaN(minutes) ||
-            minutes <= 0
-        ) {
-            return;
-        }
-
-        logoutTimer = setTimeout(
-    function () {
-
-        sessionStorage.removeItem(
-            "vaultxLoggedInUser"
-        );
-
-        VaultXToast.warning(
-            "You have been logged out due to inactivity."
-        );
-
-        setTimeout(
-            function () {
-
-                window.location.href =
-                    "login.html";
-
-            },
-            1200
-        );
-
-    },
-    minutes * 60 * 1000
-);
-    }
-
-
-    function resetAutoLogoutTimer() {
-
-        startAutoLogoutTimer();
-    }
-
-
-    const activityEvents = [
-        "mousemove",
-        "mousedown",
-        "keydown",
-        "scroll",
-        "touchstart"
-    ];
-
-
-    activityEvents.forEach(
-        function (eventName) {
-
-            document.addEventListener(
-                eventName,
-                resetAutoLogoutTimer,
-                { passive: true }
-            );
-        }
-    );
-
-
-    startAutoLogoutTimer();
 
 });
