@@ -13,6 +13,7 @@ public class PasswordCredentialResponseDto
     public string Password { get; set; } = string.Empty;
 
     public string? Notes { get; set; }
+    public string Category { get; set; } = string.Empty;
 
     public DateTime CreatedAt { get; set; }
 

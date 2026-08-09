@@ -727,8 +727,8 @@ a {
 ========================================== */
 
 body.dark-mode {
-    background-color: #15121f;
-    color: #f4f1ff;
+    background-color: #07111f;
+    color: #f8fafc;
 }
 
 body.dark-mode .dashboard-layout,
@@ -740,15 +740,26 @@ body.dark-mode .vault-page,
 body.dark-mode .profile-page,
 body.dark-mode .settings-page,
 body.dark-mode .admin-page {
-    background-color: #181522;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(34, 211, 238, 0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #081225 0%,
+            #0b1730 50%,
+            #0d1b36 100%
+        );
 }
 
 /* Sidebar and Topbar */
 
 body.dark-mode .sidebar,
 body.dark-mode .topbar {
-    background-color: #211d2e;
-    border-color: #373048;
+    background: rgba(8, 18, 37, 0.96);
+    border-color: rgba(100, 116, 139, 0.22);
 }
 
 body.dark-mode .sidebar-logo h2,
@@ -770,8 +781,9 @@ body.dark-mode .menu-link.active {
 /* Search */
 
 body.dark-mode .search-box {
-    background-color: #292438;
-    border-color: #3d3650;
+    background-color: rgba(20, 35, 65, 0.88);
+    border-color: rgba(99, 102, 241, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
 }
 
 body.dark-mode .search-box input {
@@ -788,8 +800,32 @@ body.dark-mode .stat-card,
 body.dark-mode .content-card,
 body.dark-mode .activity-item,
 body.dark-mode .quick-action {
-    background-color: #211d2e;
-    border-color: #373048;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 39, 72, 0.96),
+            rgba(17, 30, 57, 0.96)
+        );
+
+    border: 1px solid rgba(99, 102, 241, 0.20);
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255,255,255,0.035);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+body.dark-mode .stat-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(56, 189, 248, 0.45);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.30),
+        0 0 25px rgba(56, 189, 248, 0.08);
 }
 
 body.dark-mode .welcome-section h1,
@@ -806,7 +842,7 @@ body.dark-mode .stat-card span,
 body.dark-mode .card-header p,
 body.dark-mode .activity-details span,
 body.dark-mode .quick-action span {
-    color: #aaa2b8;
+color: #9fb0c9;
 }
 
 body.dark-mode .activity-item {
@@ -815,9 +851,17 @@ body.dark-mode .activity-item {
 
 body.dark-mode .activity-item:hover,
 body.dark-mode .quick-action:hover {
-    background-color: #2a2538;
-}
+    background:
+        linear-gradient(
+            90deg,
+            rgba(99, 102, 241, 0.12),
+            rgba(34, 211, 238, 0.06)
+        );
 
+    border-color: rgba(56, 189, 248, 0.30);
+
+    transform: translateX(4px);
+}
 /* Storage */
 
 body.dark-mode .storage-inner {
@@ -831,7 +875,7 @@ body.dark-mode .storage-row strong {
 
 body.dark-mode .storage-inner span,
 body.dark-mode .storage-row {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 /* Folder Page */
@@ -846,7 +890,7 @@ body.dark-mode .folder-page-header p,
 body.dark-mode .folder-toolbar p,
 body.dark-mode .folder-card p,
 body.dark-mode .folder-footer span {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .folder-summary-card,
@@ -868,7 +912,7 @@ body.dark-mode .document-page-header p,
 body.dark-mode .document-toolbar p,
 body.dark-mode .document-name span,
 body.dark-mode .document-table td {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .document-summary-card,
@@ -903,7 +947,7 @@ body.dark-mode .vault-toolbar p,
 body.dark-mode .credential-title span,
 body.dark-mode .credential-detail label,
 body.dark-mode .credential-card-footer span {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 body.dark-mode .vault-summary-card,
@@ -926,7 +970,7 @@ body.dark-mode .profile-page-header p,
 body.dark-mode .profile-summary-card p,
 body.dark-mode .profile-card-header p,
 body.dark-mode .account-info-item span {
-    color: #aaa2b8;
+  color: #9fb0c9;
 }
 
 body.dark-mode .profile-summary-card,
@@ -968,7 +1012,7 @@ body.dark-mode #folderForm label {
 }
 
 body.dark-mode .modal-header p {
-    color: #aaa2b8;
+  color: #9fb0c9;
 }
 
 body.dark-mode .modal-input-box,
@@ -1147,7 +1191,7 @@ body.dark-mode .notification-item-content strong {
 body.dark-mode .notification-panel-header p,
 body.dark-mode .notification-item-content p,
 body.dark-mode .notification-item-content span {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .notification-item.unread {
@@ -1215,7 +1259,7 @@ body.dark-mode .notification-item:hover {
 }
 
 body.dark-mode .empty-activity-message {
-    color: #aaa2b8;
+  color: #9fb0c9;
 }
 
 /* ===============================================
@@ -2590,10 +2634,25 @@ body.dark-mode .logout-link {
     color: #b9b2c8;
 }
 
-body.dark-mode .menu-link:hover,
+body.dark-mode .menu-link:hover {
+    background: rgba(99, 102, 241, 0.10);
+    color: #c4d4ff;
+}
+
 body.dark-mode .menu-link.active {
-    background: #302944;
-    color: #a88cff;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(109, 94, 252, 0.28),
+            rgba(34, 211, 238, 0.12)
+        );
+
+    color: #ffffff;
+
+    border: 1px solid rgba(96, 165, 250, 0.22);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.15);
 }
 
 /* Search */
@@ -2635,7 +2694,7 @@ body.dark-mode .stat-card span,
 body.dark-mode .card-header p,
 body.dark-mode .activity-details span,
 body.dark-mode .quick-action span {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .activity-item {
@@ -2660,7 +2719,7 @@ body.dark-mode .storage-row strong {
 
 body.dark-mode .storage-inner span,
 body.dark-mode .storage-row {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 /* Folder Page */
@@ -2675,7 +2734,7 @@ body.dark-mode .folder-page-header p,
 body.dark-mode .folder-toolbar p,
 body.dark-mode .folder-card p,
 body.dark-mode .folder-footer span {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 body.dark-mode .folder-summary-card,
@@ -2697,7 +2756,7 @@ body.dark-mode .document-page-header p,
 body.dark-mode .document-toolbar p,
 body.dark-mode .document-name span,
 body.dark-mode .document-table td {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 body.dark-mode .document-summary-card,
@@ -2732,7 +2791,7 @@ body.dark-mode .vault-toolbar p,
 body.dark-mode .credential-title span,
 body.dark-mode .credential-detail label,
 body.dark-mode .credential-card-footer span {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .vault-summary-card,
@@ -2755,7 +2814,7 @@ body.dark-mode .profile-page-header p,
 body.dark-mode .profile-summary-card p,
 body.dark-mode .profile-card-header p,
 body.dark-mode .account-info-item span {
-    color: #aaa2b8;
+  color: #9fb0c9;
 }
 
 body.dark-mode .profile-summary-card,
@@ -2797,7 +2856,7 @@ body.dark-mode #folderForm label {
 }
 
 body.dark-mode .modal-header p {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 body.dark-mode .modal-input-box,
@@ -2806,7 +2865,25 @@ body.dark-mode #folderDescription {
     border-color: #3d3650;
     color: #f5f2ff;
 }
+body.dark-mode .primary-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7157f5 0%,
+            #4f8df7 50%,
+            #22b8d8 100%
+        );
 
+    box-shadow:
+        0 12px 30px rgba(79, 141, 247, 0.25);
+}
+
+body.dark-mode .primary-button:hover {
+    transform: translateY(-3px) scale(1.015);
+
+    box-shadow:
+        0 16px 38px rgba(34, 184, 216, 0.28);
+}
 
 /* =================================
    NOTIFICATION DROPDOWN
@@ -2976,7 +3053,7 @@ body.dark-mode .notification-item-content strong {
 body.dark-mode .notification-panel-header p,
 body.dark-mode .notification-item-content p,
 body.dark-mode .notification-item-content span {
-    color: #aaa2b8;
+    color: #9fb0c9;
 }
 
 body.dark-mode .notification-item.unread {
@@ -3044,7 +3121,7 @@ body.dark-mode .notification-item:hover {
 }
 
 body.dark-mode .empty-activity-message {
-    color: #aaa2b8;
+   color: #9fb0c9;
 }
 
 /* ===============================================
@@ -3791,4 +3868,190 @@ body.dark-mode .dashboard-content {
     .delete-folder-confirm-button {
         width: 100%;
     }
+}
+/* =========================================================
+   VAULTX DARK THEME QUICK OVERRIDE
+   Folder + Document + Credential pages only
+========================================================= */
+
+/* ---------- SHARED DARK PAGE BACKGROUND ---------- */
+
+body.dark-mode .folder-page,
+body.dark-mode .document-page,
+body.dark-mode .vault-page {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(34, 211, 238, 0.07),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #081225 0%,
+            #0b1730 50%,
+            #0d1b36 100%
+        ) !important;
+}
+
+
+/* ---------- FOLDER PAGE ---------- */
+
+body.dark-mode .folder-summary-card,
+body.dark-mode .folder-toolbar,
+body.dark-mode .folder-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 39, 72, 0.97),
+            rgba(17, 30, 57, 0.97)
+        ) !important;
+
+    border: 1px solid rgba(99, 102, 241, 0.20) !important;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+body.dark-mode .folder-card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+body.dark-mode .folder-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(56, 189, 248, 0.42) !important;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.30),
+        0 0 24px rgba(56, 189, 248, 0.08) !important;
+}
+
+
+/* ---------- DOCUMENT PAGE ---------- */
+
+body.dark-mode .document-summary-card,
+body.dark-mode .document-toolbar,
+body.dark-mode .document-table-card,
+body.dark-mode .document-table {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 39, 72, 0.97),
+            rgba(17, 30, 57, 0.97)
+        ) !important;
+
+    border-color: rgba(99, 102, 241, 0.20) !important;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.dark-mode .document-table thead,
+body.dark-mode .document-table th {
+    background: rgba(10, 22, 45, 0.95) !important;
+    color: #dbe7ff !important;
+}
+
+body.dark-mode .document-table td {
+    color: #e5ecf8 !important;
+}
+
+body.dark-mode .document-table tr {
+    border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+body.dark-mode .document-table tbody tr:hover {
+    background: rgba(56, 189, 248, 0.05) !important;
+}
+
+
+/* ---------- CREDENTIAL PAGE ---------- */
+
+body.dark-mode .vault-summary-card,
+body.dark-mode .vault-toolbar,
+body.dark-mode .credential-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 39, 72, 0.97),
+            rgba(17, 30, 57, 0.97)
+        ) !important;
+
+    border: 1px solid rgba(99, 102, 241, 0.20) !important;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+body.dark-mode .credential-card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+body.dark-mode .credential-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(56, 189, 248, 0.42) !important;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.30),
+        0 0 24px rgba(56, 189, 248, 0.08) !important;
+}
+
+body.dark-mode .credential-value-row {
+    background: rgba(8, 20, 42, 0.72) !important;
+    border-color: rgba(100, 116, 139, 0.25) !important;
+}
+
+body.dark-mode .credential-value-row span {
+    color: #e5ecf8 !important;
+}
+
+
+/* ---------- SHARED TEXT ---------- */
+
+body.dark-mode .folder-page h1,
+body.dark-mode .folder-page h2,
+body.dark-mode .folder-page h3,
+body.dark-mode .document-page h1,
+body.dark-mode .document-page h2,
+body.dark-mode .document-page h3,
+body.dark-mode .vault-page h1,
+body.dark-mode .vault-page h2,
+body.dark-mode .vault-page h3 {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .folder-page p,
+body.dark-mode .folder-page span,
+body.dark-mode .document-page p,
+body.dark-mode .document-page span,
+body.dark-mode .vault-page p,
+body.dark-mode .vault-page span {
+    color: #9fb0c9;
+}
+
+
+/* ---------- SELECT BOXES ---------- */
+
+body.dark-mode .folder-page select,
+body.dark-mode .document-page select,
+body.dark-mode .vault-page select {
+    background: rgba(18, 34, 64, 0.95) !important;
+    border-color: rgba(99, 102, 241, 0.22) !important;
+    color: #e8eefb !important;
+}
+
+body.dark-mode .folder-page select option,
+body.dark-mode .document-page select option,
+body.dark-mode .vault-page select option {
+    background: #101c36;
+    color: #ffffff;
 }

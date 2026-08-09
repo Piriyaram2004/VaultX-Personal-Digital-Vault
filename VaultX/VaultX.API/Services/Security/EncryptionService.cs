@@ -147,4 +147,121 @@ public class EncryptionService : IEncryptionService
 
         return Convert.ToBase64String(encryptedData);
     }
+    public byte[] EncryptBytes(byte[] plainBytes)
+    {
+        if (plainBytes == null || plainBytes.Length == 0)
+        {
+            throw new ArgumentException(
+                "File data cannot be empty.",
+                nameof(plainBytes));
+        }
+
+        byte[] iv = RandomNumberGenerator.GetBytes(12);
+        byte[] cipherBytes = new byte[plainBytes.Length];
+        byte[] tag = new byte[16];
+
+        using var aes = new AesGcm(_key, 16);
+
+        aes.Encrypt(
+            iv,
+            plainBytes,
+            cipherBytes,
+            tag);
+
+        byte[] encryptedData =
+            new byte[
+                iv.Length +
+                tag.Length +
+                cipherBytes.Length];
+
+        Buffer.BlockCopy(
+            iv,
+            0,
+            encryptedData,
+            0,
+            iv.Length);
+
+        Buffer.BlockCopy(
+            tag,
+            0,
+            encryptedData,
+            iv.Length,
+            tag.Length);
+
+        Buffer.BlockCopy(
+            cipherBytes,
+            0,
+            encryptedData,
+            iv.Length + tag.Length,
+            cipherBytes.Length);
+
+        return encryptedData;
+    }
+
+    public byte[] DecryptBytes(byte[] encryptedBytes)
+    {
+        if (encryptedBytes == null ||
+            encryptedBytes.Length == 0)
+        {
+            throw new ArgumentException(
+                "Encrypted file data cannot be empty.",
+                nameof(encryptedBytes));
+        }
+
+        const int ivLength = 12;
+        const int tagLength = 16;
+
+        if (encryptedBytes.Length <=
+            ivLength + tagLength)
+        {
+            throw new InvalidOperationException(
+                "Encrypted file data is invalid.");
+        }
+
+        byte[] iv = new byte[ivLength];
+        byte[] tag = new byte[tagLength];
+
+        int cipherLength =
+            encryptedBytes.Length -
+            ivLength -
+            tagLength;
+
+        byte[] cipherBytes =
+            new byte[cipherLength];
+
+        byte[] plainBytes =
+            new byte[cipherLength];
+
+        Buffer.BlockCopy(
+            encryptedBytes,
+            0,
+            iv,
+            0,
+            ivLength);
+
+        Buffer.BlockCopy(
+            encryptedBytes,
+            ivLength,
+            tag,
+            0,
+            tagLength);
+
+        Buffer.BlockCopy(
+            encryptedBytes,
+            ivLength + tagLength,
+            cipherBytes,
+            0,
+            cipherLength);
+
+        using var aes =
+            new AesGcm(_key, tagLength);
+
+        aes.Decrypt(
+            iv,
+            cipherBytes,
+            tag,
+            plainBytes);
+
+        return plainBytes;
+    }
 }

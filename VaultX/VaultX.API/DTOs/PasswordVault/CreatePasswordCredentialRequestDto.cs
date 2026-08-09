@@ -20,4 +20,6 @@ public class CreatePasswordCredentialRequestDto
 
     [MaxLength(500)]
     public string? Notes { get; set; }
+
+    public string Category { get; set; } = string.Empty;
 }

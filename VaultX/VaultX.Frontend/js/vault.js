@@ -543,6 +543,19 @@ if (credentialForm) {
         }
     );
 }
+function getCategoryDisplayName(category) {
+    const categoryNames = {
+        social: "Social Media",
+        email: "Email",
+        education: "Education",
+        work: "Work",
+        finance: "Finance"
+    };
+
+    return categoryNames[
+        String(category).toLowerCase()
+    ] || "Other";
+}
 // ======================================
 // CREATE CREDENTIAL CARD
 // ======================================
@@ -610,7 +623,7 @@ card.setAttribute(
 
                 <h3>${escapeCredentialHtml(website)}</h3>
 
-                <span>${escapeCredentialHtml(category)}</span>
+<span>${escapeCredentialHtml(getCategoryDisplayName(category))}</span>
 
             </div>
 
@@ -1258,10 +1271,8 @@ if (
             ? titleElement.textContent.trim()
             : "";
 
-    editCredentialCategory.value =
-        categoryElement
-            ? categoryElement.textContent.trim()
-            : "";
+editCredentialCategory.value =
+    credentialCard.getAttribute("data-category") || "";
 
     editCredentialUsername.value =
         usernameElement

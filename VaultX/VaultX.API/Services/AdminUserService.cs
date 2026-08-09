@@ -26,7 +26,10 @@ namespace VaultX.API.Services
                     Email = user.Email,
                     Role = user.Role,
                     CreatedAt = user.CreatedAt,
-                    IsActive = user.IsActive
+                    IsActive = user.IsActive,
+                    DocumentCount = _context.Documents
+    .Count(document =>
+        document.Folder.UserId == user.Id)
                 })
                 .ToListAsync();
         }
@@ -44,7 +47,10 @@ namespace VaultX.API.Services
                     Email = user.Email,
                     Role = user.Role,
                     CreatedAt = user.CreatedAt,
-                    IsActive = user.IsActive
+                    IsActive = user.IsActive,
+                    DocumentCount = _context.Documents
+    .Count(document =>
+        document.Folder.UserId == user.Id)
                 })
                 .FirstOrDefaultAsync();
         }

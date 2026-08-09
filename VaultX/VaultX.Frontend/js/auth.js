@@ -113,31 +113,33 @@ function saveLoginSession(
     rememberUser
 ) {
 
-    var sessionUser = {
+var sessionUser = {
 
-        id:
-            user.id,
+    id:
+        user.id,
 
-        name:
-            user.name,
+    name:
+        user.name,
 
-        email:
-            user.email,
+    email:
+        user.email,
 
-        initials:
-            user.initials ||
-            createUserInitials(user.name),
+    role:
+        user.role || "User",
 
-        loginMethod:
-            user.loginMethod || "email",
+    initials:
+        user.initials ||
+        createUserInitials(user.name),
 
-        profileImage:
-            user.profileImage || "",
+    loginMethod:
+        user.loginMethod || "email",
 
-        loggedInAt:
-            Date.now()
-    };
+    profileImage:
+        user.profileImage || "",
 
+    loggedInAt:
+        Date.now()
+};
 
     localStorage.setItem(
         CURRENT_USER_KEY,
@@ -529,13 +531,20 @@ if (loginForm) {
             // REDIRECT
             // -------------------------------
 
-            setTimeout(function () {
+setTimeout(function () {
 
-                window.location.href =
-                    "dashboard.html";
+    if (
+        data.user.role &&
+        data.user.role.toLowerCase() === "admin"
+    ) {
+        window.location.href =
+            "admin-dashboard.html";
+    } else {
+        window.location.href =
+            "dashboard.html";
+    }
 
-            }, 1000);
-
+}, 1000);
 
         } catch (error) {
 

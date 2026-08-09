@@ -28,6 +28,8 @@ namespace VaultX.API.Models
 
         public DateTime? UpdatedAt { get; set; }
 
+        public string Category { get; set; } = string.Empty;
+
         [Required]
         public Guid UserId { get; set; }
 

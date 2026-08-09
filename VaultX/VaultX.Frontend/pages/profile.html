@@ -158,21 +158,21 @@
 <i class="fa-regular fa-folder"></i>
 <span>Folders</span>
 </div>
-<strong>12</strong>
+<strong id="profileFolderCount">0</strong>
 </div>
 <div class="profile-stat-item">
 <div>
 <i class="fa-regular fa-file-lines"></i>
 <span>Documents</span>
 </div>
-<strong>48</strong>
+<strong id="profileDocumentCount">0</strong>
 </div>
 <div class="profile-stat-item">
 <div>
 <i class="fa-solid fa-key"></i>
 <span>Credentials</span>
 </div>
-<strong>23</strong>
+<strong id="profileCredentialCount">0</strong>
 </div>
 </div>
 </div>
@@ -337,26 +337,32 @@
 </div>
 </div>
 <div class="account-info-grid">
-<div class="account-info-item">
-<span>Account Type</span>
-<strong>Standard User</strong>
-</div>
-<div class="account-info-item">
-<span>Member Since</span>
-<strong>April 2026</strong>
-</div>
-<div class="account-info-item">
-<span>Last Login</span>
-<strong>Today, 10:30 AM</strong>
-</div>
-<div class="account-info-item">
-<span>Account Status</span>
-<strong class="active-text">
-                                        Active
-                                    </strong>
-</div>
-</div>
-</div>
+
+    <div class="account-info-item">
+        <span>Account Type</span>
+        <strong id="accountType">User</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Member Since</span>
+        <strong id="memberSince">-</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Last Login</span>
+        <strong id="lastLogin">Current Session</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Account Status</span>
+        <strong
+            id="accountStatus"
+            class="active-text">
+            Active
+        </strong>
+    </div>
+
+</div></div>
 </div>
 </div>
 </section>
@@ -372,4 +378,5 @@
 <script src="../js/toast.js"></script>
 <script src="../js/profile.js"></script>
 
-</script></html>
+</body>
+</html>
