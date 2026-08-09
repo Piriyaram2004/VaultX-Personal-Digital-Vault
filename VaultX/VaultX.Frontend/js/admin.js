@@ -1,9 +1,8 @@
 // ======================================
 // API CONFIG
 // ======================================
-
 const ADMIN_API =
-    "https://localhost:7241/api/admin/users";
+    `${API_BASE_URL}/api/admin/users`;
 
 const token =
     localStorage.getItem("vaultxToken");

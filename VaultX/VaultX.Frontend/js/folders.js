@@ -9,8 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // HTML ELEMENTS
     // ===============================================
 
-    const API_BASE_URL = "https://localhost:7241";
-
 const token = localStorage.getItem("vaultxToken");
 
 
