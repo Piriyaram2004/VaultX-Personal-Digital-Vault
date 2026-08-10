@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VaultX | Settings</title>
+<!-- Main CSS -->
+<link href="../css/style.css" rel="stylesheet"/>
+<!-- Dashboard CSS -->
+<link href="../css/dashboard.css" rel="stylesheet"/>
+<!-- Settings CSS -->
+<link href="../css/settings.css" rel="stylesheet"/>
+
+<!-- Responsive CSS -->
+<link href="../css/responsive.css" rel="stylesheet"/>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="dashboard-layout">
+<!-- =====================================
+             SIDEBAR
+        ====================================== -->
+<aside class="sidebar">
+<div class="sidebar-logo">
+<div class="logo-icon">
+                    V
+                </div>
+<h2>
+                    Vault<span>X</span>
+</h2>
+</div>
+<nav class="sidebar-menu">
+<a class="menu-link" href="dashboard.html">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</a>
+<a class="menu-link" href="folders.html">
+<i class="fa-regular fa-folder"></i>
+<span>Folders</span>
+</a>
+<a class="menu-link" href="documents.html">
+<i class="fa-regular fa-file-lines"></i>
+<span>Documents</span>
+</a>
+<a class="menu-link" href="credential-vault.html">
+<i class="fa-solid fa-lock"></i>
+<span>Credentials</span>
+</a>
+<a class="menu-link" href="profile.html">
+<i class="fa-regular fa-user"></i>
+<span>Profile</span>
+</a>
+<a class="menu-link active" href="settings.html">
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</a>
+</nav>
+<a class="logout-link" href="login.html">
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+<span>Logout</span>
+</a>
+</aside>
+<!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+<main class="main-content">
+<!-- =====================================
+                 TOP BAR
+            ====================================== -->
+<header class="topbar">
+<button class="menu-button" id="menuButton" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input placeholder="Search settings..." type="text"/>
+</div>
+<div class="topbar-right">
+<div class="notification-wrapper">
+<button class="notification-button" id="notificationButton" type="button">
+<i class="fa-regular fa-bell"></i>
+<span class="notification-dot" id="notificationDot">
+</span>
+</button>
+<div class="notification-panel" id="notificationPanel">
+<div class="notification-panel-header">
+<div>
+<h3>Notifications</h3>
+<p>Your latest vault activity</p>
+</div>
+<button id="markAllReadButton" type="button">
+
+                Mark all read
+
+            </button>
+</div>
+<div class="notification-list" id="notificationList">
+</div>
+<div class="notification-panel-footer">
+<button id="clearNotificationsButton" type="button">
+<i class="fa-regular fa-trash-can"></i>
+                Clear All
+
+            </button>
+</div>
+</div>
+</div>
+<a class="user-info user-profile-link" href="profile.html"><div class="user-avatar" id="topUserAvatar">
+                            JD
+                        </div><div class="user-details">
+<strong id="topUserName">
+                                John Doe
+                            </strong>
+<span id="topUserRole">
+                                User
+                            </span>
+</div></a>
+</div>
+</header>
+<!-- =====================================
+                 SETTINGS PAGE
+            ====================================== -->
+<section class="settings-page">
+<!-- Page Header -->
+<div class="settings-page-header">
+<div>
+<h1>
+                            Settings
+                        </h1>
+<p>
+                            Manage your account preferences and security settings.
+                        </p>
+</div>
+</div>
+<!-- =====================================
+                     SETTINGS LAYOUT
+                ====================================== -->
+<div class="settings-layout">
+<!-- =====================================
+                         GENERAL SETTINGS
+                    ====================================== -->
+<div class="settings-card">
+<div class="settings-card-header">
+<div class="settings-header-icon purple-settings-icon">
+<i class="fa-solid fa-sliders"></i>
+</div>
+<div>
+<h2>
+                                    General Settings
+                                </h2>
+<p>
+                                    Customize your VaultX experience.
+                                </p>
+</div>
+</div>
+<div class="settings-list">
+<!-- Dark Mode -->
+<div class="settings-item">
+<div class="settings-item-info">
+<div class="settings-item-icon">
+<i class="fa-solid fa-moon"></i>
+</div>
+<div>
+<h3>
+                                            Dark Mode
+                                        </h3>
+<p>
+                                            Switch between light and dark theme.
+                                        </p>
+</div>
+</div>
+<label class="switch">
+<input id="darkModeToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<!-- Notifications -->
+<div class="settings-item">
+<div class="settings-item-info">
+<div class="settings-item-icon">
+<i class="fa-regular fa-bell"></i>
+</div>
+<div>
+<h3>
+                                            Notifications
+                                        </h3>
+<p>
+                                            Receive vault activity notifications.
+                                        </p>
+</div>
+</div>
+<label class="switch">
+<input checked="" id="notificationToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<!-- Login Alerts -->
+<div class="settings-item">
+<div class="settings-item-info">
+<div class="settings-item-icon">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<div>
+<h3>
+                                            Login Alerts
+                                        </h3>
+<p>
+                                            Receive alerts for new device logins.
+                                        </p>
+</div>
+</div>
+<label class="switch">
+<input checked="" id="loginAlertToggle" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- =====================================
+                         SECURITY SETTINGS
+                    ====================================== -->
+<div class="settings-card">
+<div class="settings-card-header">
+<div class="settings-header-icon blue-settings-icon">
+<i class="fa-solid fa-lock"></i>
+</div>
+<div>
+<h2>
+                                    Security Settings
+                                </h2>
+<p>
+                                    Control your account security preferences.
+                                </p>
+</div>
+</div>
+<div class="settings-form">
+<!-- Auto Logout -->
+<div class="settings-form-group">
+<label for="autoLogout">
+
+                                    Auto Logout Time
+
+                                </label>
+<select id="autoLogout">
+<option value="5">
+                                        After 5 minutes
+                                    </option>
+<option value="10">
+                                        After 10 minutes
+                                    </option>
+<option selected="" value="15">
+
+                                        After 15 minutes
+
+                                    </option>
+<option value="30">
+                                        After 30 minutes
+                                    </option>
+<option value="60">
+                                        After 1 hour
+                                    </option>
+</select>
+</div>
+<!-- Change Password -->
+<a class="settings-action-button" href="profile.html">
+<i class="fa-solid fa-key"></i>
+
+                                Change Password
+
+                            </a>
+</div>
+</div>
+<!-- =====================================
+                         DANGER ZONE
+                    ====================================== -->
+<div class="settings-card danger-card">
+<div class="settings-card-header">
+<div class="settings-header-icon red-settings-icon">
+<i class="fa-solid fa-triangle-exclamation"></i>
+</div>
+<div>
+<h2>
+                                    Danger Zone
+                                </h2>
+<p>
+                                    These actions may permanently affect your account.
+                                </p>
+</div>
+</div>
+<div class="danger-action">
+<div>
+<h3>
+                                    Delete Account
+                                </h3>
+<p>
+                                    Permanently delete your account and all stored data.
+                                </p>
+</div>
+<button class="delete-account-button" id="deleteAccountButton" type="button">
+<i class="fa-regular fa-trash-can"></i>
+
+                                Delete Account
+
+                            </button>
+</div>
+</div>
+</div>
+<!-- =====================================
+                     SAVE BUTTON
+                ====================================== -->
+<div class="settings-save-section">
+<button class="save-settings-button" id="saveSettingsButton" type="button">
+<i class="fa-regular fa-floppy-disk"></i>
+
+                        Save Settings
+
+                    </button>
+</div>
+
+<!-- Delete Account Modal -->
+
+<div
+    class="modal-overlay"
+    id="deleteAccountModal">
+
+    <div class="folder-modal delete-folder-modal">
+
+        <div class="delete-modal-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+        <h2>
+            Delete Account?
+        </h2>
+
+        <p>
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelDeleteAccountButton">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="delete-folder-confirm-button"
+                id="confirmDeleteAccountButton">
+
+                Delete Account
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+</main>
+</div>
+<!-- JavaScript -->
+
+
+
+<script src="../js/config.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/activity.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VaultX | Register</title>
+
+    <!-- CSS Files -->
+    
+    <link rel="stylesheet" href="../css/auth.css">
+    
+    <link rel="stylesheet" href="../css/toast.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Panel -->
+        <div class="left-panel">
+
+            <div class="logo">
+                <h1>Vault<span>X</span></h1>
+            </div>
+
+            <img
+                src="../assets/images/login-image.png"
+                alt="VaultX Register Illustration"
+                class="login-image">
+
+            <h2>Create your secure<br>digital vault today.</h2>
+
+            <ul>
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Store Documents Securely
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Manage Private Credentials
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Access Your Files Easily
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+
+            <div class="login-card register-card">
+
+                <h2>Create Account</h2>
+                <p>Register to start using VaultX</p>
+
+                <form id="registerForm">
+
+                    <!-- Full Name -->
+                    <label for="fullName">Full Name</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <!-- Email -->
+                    <label for="registerEmail">Email Address</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                    <!-- Password -->
+                    <label for="registerPassword">Password</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            required>
+
+                        <i
+                            class="fa-solid fa-eye eye-icon"
+                            id="registerEyeIcon"
+                            onclick="showRegisterPassword()">
+                        </i>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            required>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="terms-box">
+                        <input type="checkbox" id="terms">
+
+                        <label for="terms">
+                            I agree to the Terms and Privacy Policy
+                        </label>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="registerButton">
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <p class="register">
+
+                    Already have an account?
+
+                    <a href="login.html">Login</a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+<script src="../js/config.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

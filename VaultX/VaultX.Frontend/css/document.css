@@ -1,0 +1,1479 @@
+/* ==============================
+   DOCUMENT PAGE
+================================ */
+
+.document-page {
+    width: 100%;
+    padding: 30px 32px 40px;
+    overflow-x: hidden;
+}
+
+
+/* ==============================
+   PAGE HEADER
+================================ */
+
+.document-page-header {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.document-page-header h1 {
+    margin-bottom: 5px;
+    color: #29243d;
+    font-size: 26px;
+}
+
+.document-page-header p {
+    color: #8f899b;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+================================ */
+
+.document-summary-grid {
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.document-summary-card {
+    min-height: 110px;
+    padding: 20px;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+}
+
+.document-summary-card p {
+    margin-bottom: 5px;
+    color: #918b9e;
+    font-size: 12px;
+}
+
+.document-summary-card h2 {
+    color: #312b43;
+    font-size: 24px;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.purple-summary {
+    background-color: #eee9ff;
+    color: #6f50e8;
+}
+
+.blue-summary {
+    background-color: #e8f2ff;
+    color: #3f82e7;
+}
+
+.orange-summary {
+    background-color: #fff0dc;
+    color: #df9224;
+}
+
+
+/* ==============================
+   TOOLBAR
+================================ */
+
+.document-toolbar {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.document-toolbar h3 {
+    margin-bottom: 3px;
+    color: #302a43;
+    font-size: 17px;
+}
+
+.document-toolbar p {
+    color: #9993a5;
+    font-size: 11px;
+}
+
+.document-filter-group {
+    display: flex;
+    gap: 10px;
+}
+
+.document-filter-group select {
+    min-width: 155px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd8ea;
+    border-radius: 10px;
+    outline: none;
+    background-color: #ffffff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+.document-filter-group select:focus {
+    border-color: #7357e8;
+}
+
+
+/* ==============================
+   DOCUMENT TABLE
+================================ */
+
+.document-table-card {
+    width: 100%;
+    border: 1px solid #ebe8f3;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 22px rgba(64, 48, 113, 0.04);
+    overflow: hidden;
+}
+
+.document-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.document-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.document-table thead {
+    background-color: #faf9fd;
+}
+
+.document-table th {
+    padding: 15px 18px;
+    border-bottom: 1px solid #ebe8f3;
+    color: #777181;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.document-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0edf6;
+    color: #5e586b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.document-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.document-row {
+    transition: 0.25s;
+}
+
+.document-row:hover {
+    background-color: #fcfbff;
+}
+
+
+/* ==============================
+   DOCUMENT NAME
+================================ */
+
+.document-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.document-name > div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.document-name strong {
+    margin-bottom: 3px;
+    color: #332d46;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.document-name span {
+    color: #9a94a5;
+    font-size: 10px;
+}
+
+.document-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.pdf-document {
+    background-color: #fff0f1;
+    color: #e45b67;
+}
+
+.word-document {
+    background-color: #eaf2ff;
+    color: #3b82e6;
+}
+
+.image-document {
+    background-color: #eee9ff;
+    color: #7354e6;
+}
+
+
+/* ==============================
+   FOLDER BADGE
+================================ */
+
+.folder-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background-color: #f1edff;
+    color: #6c4de8;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   ACTION BUTTONS
+================================ */
+
+.document-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f7f5fb;
+    color: #817b8d;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.view-button:hover {
+    background-color: #eee9ff;
+    color: #6c4de8;
+}
+
+.download-button:hover {
+    background-color: #e7f2ff;
+    color: #347edc;
+}
+
+.rename-button:hover {
+    background-color: #fff0dc;
+    color: #dc8c1d;
+}
+
+.delete-button:hover {
+    background-color: #fff0f1;
+    color: #df5060;
+}
+
+
+/* ==============================
+   EMPTY MESSAGE
+================================ */
+
+.empty-document-message {
+    padding: 60px 20px;
+    text-align: center;
+    display: none;
+}
+
+.empty-document-message i {
+    margin-bottom: 15px;
+    color: #c2bbd3;
+    font-size: 48px;
+}
+
+.empty-document-message h3 {
+    margin-bottom: 5px;
+    color: #4c455d;
+    font-size: 18px;
+}
+
+.empty-document-message p {
+    color: #9993a5;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   MODAL OVERLAY
+================================ */
+
+.modal-overlay {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    background-color: rgba(35, 28, 60, 0.55);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.modal-overlay.show-modal {
+    display: flex;
+}
+
+
+/* ==============================
+   UPLOAD MODAL
+================================ */
+
+.upload-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 92vh;
+    padding: 25px;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(40, 30, 75, 0.28);
+    overflow-y: auto;
+}
+
+
+/* ==============================
+   MODAL HEADER
+================================ */
+
+.modal-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.modal-header h2 {
+    margin-bottom: 5px;
+    color: #2f2942;
+    font-size: 21px;
+}
+
+.modal-header p {
+    color: #9892a3;
+    font-size: 11px;
+}
+
+.modal-header button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5f2fb;
+    color: #756f81;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.modal-header button:hover {
+    background-color: #eee9ff;
+    color: #6d4ce6;
+}
+
+
+/* ==============================
+   MODAL LABELS
+================================ */
+
+.upload-modal label {
+    display: block;
+    margin-bottom: 8px;
+    color: #514a60;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   FILE UPLOAD BOX
+================================ */
+
+.file-upload-box {
+    min-height: 145px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 2px dashed #d8d0ee;
+    border-radius: 14px;
+    background-color: #fbfaff;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+}
+
+.file-upload-box:hover {
+    border-color: #8b6ce9;
+    background-color: #f8f5ff;
+}
+
+.file-upload-box i {
+    display: block;
+    margin-bottom: 10px;
+    color: #7658e8;
+    font-size: 34px;
+}
+
+.file-upload-box p {
+    color: #817a8e;
+    font-size: 12px;
+}
+
+.file-upload-box input {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+/* ==============================
+   MODAL INPUT
+================================ */
+
+.modal-input-box {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    background-color: #fbfaff;
+    display: flex;
+    align-items: center;
+}
+
+.modal-input-box:focus-within {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+.modal-input-box i {
+    margin-right: 10px;
+    color: #8e83bc;
+}
+
+.modal-input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   MODAL SELECT
+================================ */
+
+.upload-modal select {
+    width: 100%;
+    height: 49px;
+    padding: 0 13px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd8e8;
+    border-radius: 11px;
+    outline: none;
+    background-color: #fbfaff;
+    color: #5f596d;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+
+.upload-modal select:focus {
+    border-color: #7357e8;
+    box-shadow: 0 0 0 4px rgba(115, 87, 232, 0.1);
+    background-color: #ffffff;
+}
+
+
+/* ==============================
+   MODAL BUTTONS
+================================ */
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancel-button,
+.upload-document-button {
+    min-width: 135px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cancel-button {
+    background-color: #f2eff8;
+    color: #6d6679;
+}
+
+.cancel-button:hover {
+    background-color: #e9e5f1;
+}
+
+.upload-document-button {
+    background: linear-gradient(90deg, #6948e6, #8d69f4);
+    color: #ffffff;
+    box-shadow: 0 7px 18px rgba(104, 72, 230, 0.22);
+}
+
+.upload-document-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(104, 72, 230, 0.3);
+}
+
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media screen and (max-width: 850px) {
+
+    .document-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .document-filter-group {
+        width: 100%;
+    }
+
+    .document-filter-group select {
+        flex: 1;
+    }
+}
+
+@media screen and (max-width: 650px) {
+
+    .document-page {
+        padding: 24px 18px 35px;
+    }
+
+    .document-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .document-page-header h1 {
+        font-size: 22px;
+    }
+
+    .document-page-header .primary-button {
+        width: 100%;
+    }
+
+    .document-filter-group {
+        flex-direction: column;
+    }
+
+    .document-filter-group select {
+        width: 100%;
+    }
+
+    .upload-modal {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .upload-modal {
+        margin-top: 15px;
+        padding: 18px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .upload-document-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   RENAME DOCUMENT MODAL
+========================================== */
+
+.rename-document-modal {
+    width: 100%;
+    max-width: 460px;
+}
+
+.rename-document-modal .modal-input-box {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.rename-document-modal .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.rename-document-modal .cancel-button,
+.rename-document-modal .upload-document-button {
+    min-width: 140px;
+}
+
+
+/* Dark mode */
+
+body.dark-mode .rename-document-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .rename-document-modal .modal-header h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .rename-document-modal .modal-header p {
+    color: #cbd5e1;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 500px) {
+
+    .rename-document-modal {
+        padding: 24px 18px;
+    }
+
+    .rename-document-modal .modal-buttons {
+        flex-direction: column;
+    }
+
+    .rename-document-modal .cancel-button,
+    .rename-document-modal .upload-document-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   DELETE DOCUMENT MODAL
+========================================== */
+
+.delete-folder-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.show-modal .delete-folder-modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* Delete Icon */
+
+.delete-modal-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-modal-icon i {
+    font-size: 32px;
+}
+
+
+/* Delete Title */
+
+.delete-folder-modal h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* Delete Message */
+
+.delete-folder-modal p {
+    margin-bottom: 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Delete Modal Buttons */
+
+.delete-folder-modal .modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/* Cancel Button */
+
+.delete-folder-modal .cancel-button {
+    min-width: 135px;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    background-color: #ffffff;
+    color: #475569;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.delete-folder-modal .cancel-button:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+
+/* Confirm Delete Button */
+
+.delete-folder-confirm-button {
+    min-width: 150px;
+    height: 46px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 11px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.22);
+    transition: 0.25s;
+}
+
+.delete-folder-confirm-button:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 11px 24px rgba(239, 68, 68, 0.3);
+}
+
+.delete-folder-confirm-button:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   DELETE MODAL DARK MODE
+========================================== */
+
+body.dark-mode .delete-folder-modal {
+    background-color: #1e293b;
+}
+
+body.dark-mode .delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .delete-folder-modal .cancel-button {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode .delete-folder-modal .cancel-button:hover {
+    border-color: #64748b;
+    background-color: #172033;
+}
+
+
+/* ==========================================
+   DELETE MODAL RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 500px) {
+
+    .delete-folder-modal {
+        padding: 26px 20px;
+    }
+
+    .delete-folder-modal .modal-buttons {
+        flex-direction: column;
+    }
+
+    .delete-folder-modal .cancel-button,
+    .delete-folder-confirm-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* ==================================================
+   DOCUMENT PAGE GLASSMORPHISM FINAL OVERRIDE
+   Paste at the END of document.css
+================================================== */
+
+/* Page Background */
+
+.main-content {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 14% 14%,
+            rgba(124, 58, 237, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 88% 24%,
+            rgba(6, 182, 212, 0.24),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 55% 92%,
+            rgba(59, 130, 246, 0.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #172554 50%,
+            #312e81 100%
+        );
+    background-attachment: fixed;
+}
+
+.document-page {
+    min-height: calc(100vh - 78px);
+    background: transparent;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.document-page-header h1,
+.document-toolbar h3 {
+    color: #f8fafc;
+}
+
+.document-page-header p,
+.document-toolbar p {
+    color: #cbd5e1;
+}
+
+.document-page-header .primary-button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 14px 32px rgba(6, 182, 212, 0.22);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.document-page-header .primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.document-summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 20px 46px rgba(2, 6, 23, 0.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.document-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 28px 60px rgba(2, 6, 23, 0.42),
+        0 0 30px rgba(124, 58, 237, 0.14);
+}
+
+.document-summary-card p {
+    color: #cbd5e1;
+}
+
+.document-summary-card h2 {
+    color: #ffffff;
+}
+
+.summary-icon {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 24px rgba(2, 6, 23, 0.2);
+}
+
+.purple-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.36),
+            rgba(168, 85, 247, 0.17)
+        );
+    color: #ddd6fe;
+}
+
+.blue-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.34),
+            rgba(6, 182, 212, 0.18)
+        );
+    color: #bae6fd;
+}
+
+.orange-summary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.32),
+            rgba(249, 115, 22, 0.16)
+        );
+    color: #fde68a;
+}
+
+
+/* ==========================================
+   FILTERS
+========================================== */
+
+.document-filter-group select {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    box-shadow:
+        0 10px 25px rgba(2, 6, 23, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.document-filter-group select:focus {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 0 4px rgba(6, 182, 212, 0.14);
+}
+
+.document-filter-group select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   DOCUMENT TABLE CARD
+========================================== */
+
+.document-table-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.07)
+        );
+    box-shadow:
+        0 22px 50px rgba(2, 6, 23, 0.32);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.document-table {
+    background: transparent;
+}
+
+.document-table thead {
+    background: rgba(15, 23, 42, 0.36);
+}
+
+.document-table th {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+}
+
+.document-table td {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.document-row {
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.document-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ==========================================
+   DOCUMENT NAME
+========================================== */
+
+.document-name strong {
+    color: #f8fafc;
+}
+
+.document-name span {
+    color: #cbd5e1;
+}
+
+.document-icon {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    box-shadow:
+        0 9px 20px rgba(2, 6, 23, 0.2);
+}
+
+.pdf-document {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fda4af;
+}
+
+.word-document {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+.image-document {
+    background: rgba(124, 58, 237, 0.22);
+    color: #c4b5fd;
+}
+
+
+/* ==========================================
+   FOLDER BADGE
+========================================== */
+
+.folder-badge {
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    background: rgba(124, 58, 237, 0.22);
+    color: #ddd6fe;
+}
+
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.action-button {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.view-button:hover {
+    border-color: rgba(124, 58, 237, 0.35);
+    background: rgba(124, 58, 237, 0.28);
+    color: #ddd6fe;
+    transform: translateY(-2px);
+}
+
+.download-button:hover {
+    border-color: rgba(6, 182, 212, 0.35);
+    background: rgba(6, 182, 212, 0.22);
+    color: #a5f3fc;
+    transform: translateY(-2px);
+}
+
+.rename-button:hover {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    transform: translateY(-2px);
+}
+
+.delete-button:hover {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.22);
+    color: #fda4af;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-document-message i {
+    color: #a5b4fc;
+}
+
+.empty-document-message h3 {
+    color: #f8fafc;
+}
+
+.empty-document-message p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ==========================================
+   UPLOAD / RENAME MODALS
+========================================== */
+
+.upload-modal,
+.rename-document-modal {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    color: #f8fafc;
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.modal-header h2,
+.upload-modal label {
+    color: #f8fafc;
+}
+
+.modal-header p {
+    color: #cbd5e1;
+}
+
+.modal-header button {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ddd6fe;
+}
+
+.modal-header button:hover {
+    background: rgba(124, 58, 237, 0.45);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   FILE UPLOAD BOX
+========================================== */
+
+.file-upload-box {
+    border-color: rgba(196, 181, 253, 0.36);
+    background: rgba(15, 23, 42, 0.27);
+}
+
+.file-upload-box:hover {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.42);
+}
+
+.file-upload-box i {
+    color: #a5b4fc;
+}
+
+.file-upload-box p {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   MODAL INPUTS
+========================================== */
+
+.modal-input-box,
+.upload-modal select {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(15, 23, 42, 0.32);
+    color: #ffffff;
+}
+
+.modal-input-box input {
+    color: #ffffff;
+}
+
+.modal-input-box input::placeholder {
+    color: #94a3b8;
+}
+
+.modal-input-box:focus-within,
+.upload-modal select:focus {
+    border-color: #22d3ee;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(6, 182, 212, 0.13);
+}
+
+.modal-input-box i {
+    color: #c4b5fd;
+}
+
+.upload-modal select option {
+    background-color: #172554;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   MODAL BUTTONS
+========================================== */
+
+.cancel-button {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.cancel-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.upload-document-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+    color: #ffffff;
+    box-shadow:
+        0 12px 28px rgba(6, 182, 212, 0.22);
+}
+
+.upload-document-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.3);
+}
+
+
+/* ==========================================
+   DELETE DOCUMENT MODAL
+========================================== */
+
+.delete-folder-modal {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(49, 46, 129, 0.88)
+        );
+    box-shadow:
+        0 35px 90px rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.delete-folder-modal h2 {
+    color: #f8fafc;
+}
+
+.delete-folder-modal p {
+    color: #cbd5e1;
+}
+
+.delete-modal-icon {
+    border: 1px solid rgba(251, 113, 133, 0.26);
+    background: rgba(239, 68, 68, 0.18);
+    color: #fda4af;
+}
+
+.delete-folder-modal .cancel-button {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.delete-folder-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.23);
+}
+
+.delete-folder-confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 36px rgba(239, 68, 68, 0.32);
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.document-table-wrapper::-webkit-scrollbar,
+.upload-modal::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.document-table-wrapper::-webkit-scrollbar-track,
+.upload-modal::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.25);
+}
+
+.document-table-wrapper::-webkit-scrollbar-thumb,
+.upload-modal::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #06b6d4
+        );
+}
+
+
+/* Keep dark mode compatible */
+
+body.dark-mode .document-page,
+body.dark-mode .main-content {
+    background: transparent;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 650px) {
+
+    .main-content {
+        background-attachment: scroll;
+    }
+
+    .document-summary-card,
+    .document-table-card {
+        border-radius: 18px;
+    }
+
+    .upload-modal,
+    .rename-document-modal,
+    .delete-folder-modal {
+        border-radius: 20px;
+    }
+}

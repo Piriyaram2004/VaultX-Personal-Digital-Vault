@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>VaultX | Admin Dashboard</title>
+
+    <!-- CSS Files -->
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/admin.css">
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- ==============================
+             ADMIN SIDEBAR
+        =============================== -->
+
+        <aside class="sidebar admin-sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="logo-icon">
+                    V
+                </div>
+
+                <h2>
+                    Vault<span>X</span>
+                </h2>
+
+            </div>
+
+            <div class="admin-label">
+                Administrator
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a
+                    href="admin-dashboard.html"
+                    class="menu-link active">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>Admin Dashboard</span>
+
+                </a>
+
+                <a
+                    href="#userManagement"
+                    class="menu-link">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>User Management</span>
+
+                </a>
+
+     
+
+
+            </nav>
+
+            <a
+                href="login.html"
+                class="logout-link">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </aside>
+
+
+        <!-- ==============================
+             MAIN CONTENT
+        =============================== -->
+
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="adminSearch"
+                        placeholder="Search users...">
+
+                </div>
+
+                <div class="topbar-right">
+
+                  
+
+                    <div class="user-info">
+
+                    <div
+    class="user-avatar admin-avatar"
+    id="adminAvatar">
+    AD
+</div>
+
+<div class="user-details">
+
+    <strong id="adminName">
+        Administrator
+    </strong>
+
+    <span>Administrator</span>
+
+</div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==============================
+                 ADMIN PAGE
+            =============================== -->
+
+            <section class="admin-page">
+
+                <!-- Header -->
+                <div class="admin-page-header">
+
+                    <div>
+
+                        <h1>Admin Dashboard</h1>
+
+                        <p>
+                            Monitor system usage and manage user accounts.
+                        </p>
+
+                    </div>
+
+ 
+
+                </div>
+
+
+                <!-- ==============================
+                     SUMMARY CARDS
+                =============================== -->
+
+                <div class="admin-summary-grid">
+
+                    <div class="admin-summary-card">
+
+                        <div class="admin-summary-icon purple-admin-icon">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <div>
+
+          <p>Total Users</p>
+
+<h2 id="totalUsers">
+    0
+</h2>
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="admin-summary-card">
+
+                        <div class="admin-summary-icon green-admin-icon">
+
+                            <i class="fa-solid fa-file-shield"></i>
+
+                        </div>
+
+                        <div>
+
+                          <p>Total Documents</p>
+
+<h2 id="totalDocuments">0</h2>
+
+<span>
+    Stored documents
+</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-summary-card">
+
+                        <div class="admin-summary-icon orange-admin-icon">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <div>
+
+ <p>Active Users</p>
+
+<h2 id="activeUsers">0</h2>
+
+<span id="activeUsersPercent">
+    0% active
+</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==============================
+                     ADMIN CONTENT GRID
+                =============================== -->
+
+
+                <!-- ==============================
+                     USER MANAGEMENT
+                =============================== -->
+
+                <div
+                    class="admin-table-card"
+                    id="userManagement">
+
+                    <div class="admin-card-header">
+
+                        <div>
+
+                            <h2>User Management</h2>
+
+                            <p>
+                                View and manage registered user accounts
+                            </p>
+
+                        </div>
+
+                        <select id="userStatusFilter">
+
+                            <option value="all">
+                                All Users
+                            </option>
+
+                            <option value="active">
+                                Active
+                            </option>
+
+                            <option value="blocked">
+                                Blocked
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-user-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>User</th>
+
+                                    <th>Role</th>
+
+                                    <th>Documents</th>
+
+                                    <th>Joined Date</th>
+
+                                    <th>Status</th>
+
+                                    <th>Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="userTableBody">
+
+                               
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div
+                        class="empty-user-message"
+                        id="emptyUserMessage">
+
+                        <i class="fa-solid fa-users-slash"></i>
+
+                        <h3>No users found</h3>
+
+                        <p>
+                            Try another search or status filter.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Privacy Notice -->
+                <div class="admin-privacy-notice">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+
+                        <strong>Privacy Protection</strong>
+
+                        <p>
+                            Administrators can manage user accounts, but cannot access users’
+                            decrypted private files or credential values.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+<script src="../js/config.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/admin.js"></script>
+
+
+</body>
+
+</html>

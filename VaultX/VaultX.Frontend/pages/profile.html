@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VaultX | User Profile</title>
+<!-- Main CSS -->
+<link href="../css/style.css" rel="stylesheet"/>
+<!-- Common Dashboard CSS -->
+<link href="../css/dashboard.css" rel="stylesheet"/>
+<!-- Profile CSS -->
+<link href="../css/profile.css" rel="stylesheet"/>
+<!-- Responsive CSS -->
+<link href="../css/responsive.css" rel="stylesheet"/>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="dashboard-layout">
+<!-- ==============================
+             SIDEBAR
+        =============================== -->
+<aside class="sidebar">
+<div class="sidebar-logo">
+<div class="logo-icon">
+                    V
+                </div>
+<h2>
+                    Vault<span>X</span>
+</h2>
+</div>
+<nav class="sidebar-menu">
+<a class="menu-link" href="dashboard.html">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</a>
+<a class="menu-link" href="folders.html">
+<i class="fa-regular fa-folder"></i>
+<span>Folders</span>
+</a>
+<a class="menu-link" href="documents.html">
+<i class="fa-regular fa-file-lines"></i>
+<span>Documents</span>
+</a>
+<a class="menu-link" href="credential-vault.html">
+<i class="fa-solid fa-lock"></i>
+<span>Credentials</span>
+</a>
+<a class="menu-link active" href="profile.html">
+<i class="fa-regular fa-user"></i>
+<span>Profile</span>
+</a>
+<a class="menu-link" href="settings.html">
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</a>
+</nav>
+<a class="logout-link" href="login.html">
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+<span>Logout</span>
+</a>
+</aside>
+<!-- ==============================
+             MAIN CONTENT
+        =============================== -->
+<main class="main-content">
+<!-- Top Bar -->
+<header class="topbar">
+<button class="menu-button" id="menuButton" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input placeholder="Search anything..." type="text"/>
+</div>
+<div class="topbar-right">
+<div class="notification-wrapper">
+<button class="notification-button" id="notificationButton" type="button">
+<i class="fa-regular fa-bell"></i>
+<span class="notification-dot" id="notificationDot">
+</span>
+</button>
+<div class="notification-panel" id="notificationPanel">
+<div class="notification-panel-header">
+<div>
+<h3>Notifications</h3>
+<p>Your latest vault activity</p>
+</div>
+<button id="markAllReadButton" type="button">
+
+                Mark all read
+
+            </button>
+</div>
+<div class="notification-list" id="notificationList">
+</div>
+<div class="notification-panel-footer">
+<button id="clearNotificationsButton" type="button">
+<i class="fa-regular fa-trash-can"></i>
+                Clear All
+
+            </button>
+</div>
+</div>
+</div>
+<a class="user-info user-profile-link" href="profile.html"><div class="user-avatar" id="topUserAvatar">JD</div><div class="user-details"><strong id="topUserName">John Doe</strong><span id="topUserRole">User</span></div></a>
+</div>
+</header>
+<!-- ==============================
+                 PROFILE PAGE
+            =============================== -->
+<section class="profile-page">
+<!-- Page Header -->
+<div class="profile-page-header">
+<div>
+<h1>User Profile</h1>
+<p>
+                            Manage your personal information and account security.
+                        </p>
+</div>
+</div>
+<!-- ==============================
+                     PROFILE GRID
+                =============================== -->
+<div class="profile-layout">
+<!-- Left Profile Card -->
+<div class="profile-summary-card">
+<div class="profile-image-section">
+<div class="large-profile-avatar" id="profileAvatar">
+
+                                JD
+
+                            </div>
+<button class="change-photo-button" id="changePhotoButton" type="button">
+<i class="fa-solid fa-camera"></i>
+</button>
+<input accept="image/*" hidden="" id="profileImageInput" type="file"/>
+</div>
+<h2 id="profileDisplayName">
+                            John Doe
+                        </h2>
+<p id="profileDisplayEmail">
+                            john.doe@gmail.com
+                        </p>
+<span class="account-status">
+<i class="fa-solid fa-circle-check"></i>
+
+                            Active Account
+
+                        </span>
+<div class="profile-stat-list">
+<div class="profile-stat-item">
+<div>
+<i class="fa-regular fa-folder"></i>
+<span>Folders</span>
+</div>
+<strong id="profileFolderCount">0</strong>
+</div>
+<div class="profile-stat-item">
+<div>
+<i class="fa-regular fa-file-lines"></i>
+<span>Documents</span>
+</div>
+<strong id="profileDocumentCount">0</strong>
+</div>
+<div class="profile-stat-item">
+<div>
+<i class="fa-solid fa-key"></i>
+<span>Credentials</span>
+</div>
+<strong id="profileCredentialCount">0</strong>
+</div>
+</div>
+</div>
+<!-- Right Side -->
+<div class="profile-content">
+<!-- Personal Information -->
+<div class="profile-form-card">
+<div class="profile-card-header">
+<div>
+<h2>Personal Information</h2>
+<p>
+                                        Update your personal account details.
+                                    </p>
+</div>
+<button class="edit-profile-button" id="editProfileButton" type="button">
+<i class="fa-regular fa-pen-to-square"></i>
+
+                                    Edit Profile
+
+                                </button>
+</div>
+<form id="profileForm">
+<div class="profile-form-grid">
+<!-- Full Name -->
+<div class="profile-form-group">
+<label for="fullName">
+                                            Full Name
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-regular fa-user"></i>
+<input disabled="" id="fullName" type="text" value="John Doe"/>
+</div>
+</div>
+<!-- Email -->
+<div class="profile-form-group">
+<label for="profileEmail">
+                                            Email Address
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-regular fa-envelope"></i>
+<input disabled="" id="profileEmail" type="email" value="john.doe@gmail.com"/>
+</div>
+</div>
+<!-- Phone -->
+<div class="profile-form-group">
+<label for="phoneNumber">
+                                            Phone Number
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-solid fa-phone"></i>
+<input disabled="" id="phoneNumber" type="tel" value="+94 77 123 4567"/>
+</div>
+</div>
+<!-- Date of Birth -->
+<div class="profile-form-group">
+<label for="dateOfBirth">
+                                            Date of Birth
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-regular fa-calendar"></i>
+<input disabled="" id="dateOfBirth" type="date" value="2000-01-15"/>
+</div>
+</div>
+<!-- Address -->
+<div class="profile-form-group full-width">
+<label for="address">
+                                            Address
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-solid fa-location-dot"></i>
+<input disabled="" id="address" type="text" value="Jaffna, Sri Lanka"/>
+</div>
+</div>
+</div>
+<div class="profile-form-buttons" id="profileFormButtons">
+<button class="cancel-profile-button" id="cancelProfileButton" type="button">
+
+                                        Cancel
+
+                                    </button>
+<button class="save-profile-button" type="submit">
+
+                                        Save Changes
+
+                                    </button>
+</div>
+</form>
+</div>
+<!-- Change Password -->
+<div class="profile-form-card">
+<div class="profile-card-header">
+<div>
+<h2>Change Password</h2>
+<p>
+                                        Use a strong password to protect your account.
+                                    </p>
+</div>
+<div class="security-icon">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+</div>
+<form id="passwordForm">
+<div class="password-form-grid">
+<!-- Current Password -->
+<div class="profile-form-group full-width">
+<label for="currentPassword">
+                                            Current Password
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-solid fa-lock"></i>
+<input id="currentPassword" placeholder="Enter current password" required="" type="password"/>
+<button class="profile-password-toggle" data-target="currentPassword" type="button">
+<i class="fa-regular fa-eye"></i>
+</button>
+</div>
+</div>
+<!-- New Password -->
+<div class="profile-form-group">
+<label for="newPassword">
+                                            New Password
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-solid fa-key"></i>
+<input id="newPassword" placeholder="Enter new password" required="" type="password"/>
+<button class="profile-password-toggle" data-target="newPassword" type="button">
+<i class="fa-regular fa-eye"></i>
+</button>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="profile-form-group">
+<label for="confirmNewPassword">
+                                            Confirm New Password
+                                        </label>
+<div class="profile-input-box">
+<i class="fa-solid fa-key"></i>
+<input id="confirmNewPassword" placeholder="Confirm new password" required="" type="password"/>
+<button class="profile-password-toggle" data-target="confirmNewPassword" type="button">
+<i class="fa-regular fa-eye"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="password-form-button">
+<button class="change-password-button" type="submit">
+<i class="fa-solid fa-lock"></i>
+
+                                        Update Password
+
+                                    </button>
+</div>
+</form>
+</div>
+<!-- Account Information -->
+<div class="profile-form-card">
+<div class="profile-card-header">
+<div>
+<h2>Account Information</h2>
+<p>
+                                        Basic details about your VaultX account.
+                                    </p>
+</div>
+</div>
+<div class="account-info-grid">
+
+    <div class="account-info-item">
+        <span>Account Type</span>
+        <strong id="accountType">User</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Member Since</span>
+        <strong id="memberSince">-</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Last Login</span>
+        <strong id="lastLogin">Current Session</strong>
+    </div>
+
+    <div class="account-info-item">
+        <span>Account Status</span>
+        <strong
+            id="accountStatus"
+            class="active-text">
+            Active
+        </strong>
+    </div>
+
+</div></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- JavaScript -->
+
+
+<script src="../js/config.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/activity.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/profile.js"></script>
+
+</body>
+</html>
